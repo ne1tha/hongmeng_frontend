@@ -1,0 +1,9 @@
+{
+  "name": "harmonyos-next-minimal-poc",
+  "version": "0.1.0-poc",
+  "description": "Minimal HarmonyOS NEXT 5+ frontend PoC for Python Data Nexus — backend communication feasibility probe.",
+  "main": "",
+  "author": "harmonyos-next-porting harness",
+  "license": "UNLICENSED",
+  "dependencies": {}
+}

@@ -1,0 +1,30 @@
+{
+  "artifact_type": "poc_test_results",
+  "task_id": "task-002-minimal-harmonyos-poc-20260630",
+  "workspace": "/mnt/nvme/harmonyos-next-minimal-poc",
+  "timestamp": "2026-06-30T10:10:40Z",
+  "toolchain": {
+    "status": "TOOLCHAIN_MISSING",
+    "hvigor": false,
+    "ohpm": false,
+    "hdc": false,
+    "deveco_studio": false
+  },
+  "host_tests": {
+    "passed": true,
+    "runner": "npx tsx"
+  },
+  "static_checks": {
+    "passed": true,
+    "required_files_count": 14,
+    "missing_files": [],
+    "schema_errors": []
+  },
+  "overall": {
+    "host_tests_pass": true,
+    "static_checks_pass": true,
+    "toolchain_ready": false,
+    "dev_eco_build_not_attempted": true,
+    "real_device_validation_not_done": true
+  }
+}
