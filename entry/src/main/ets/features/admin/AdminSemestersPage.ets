@@ -7,7 +7,7 @@
 // list years → expand year → list semesters → create/edit/delete/set-current.
 // Admin role guard required.
 //
-// Evidence ceiling: shape_validated_host_static.
+// Evidence ceiling: host/static plus W2 live HTTP probe for list endpoint on port 18001.
 
 import { ApiClient, UiErrorState } from '../../common/ApiClient';
 import { AuthClient, SessionStatus } from '../../common/AuthClient';
@@ -69,11 +69,11 @@ export interface SemestersPageState {
 const API_V1 = '/api/v1';
 
 export const SEMESTERS_ENDPOINTS = {
-  LIST: `${API_V1}/admin/semesters`,
-  CREATE: `${API_V1}/admin/semesters`,
-  UPDATE: (semesterId: string) => `${API_V1}/admin/semesters/${encodeURIComponent(semesterId)}`,
-  DELETE: (semesterId: string) => `${API_V1}/admin/semesters/${encodeURIComponent(semesterId)}`,
-  SET_CURRENT: (semesterId: string) => `${API_V1}/admin/semesters/${encodeURIComponent(semesterId)}/set-current`,
+  LIST: `${API_V1}/semesters`,
+  CREATE: `${API_V1}/semesters`,
+  UPDATE: (semesterId: string) => `${API_V1}/semesters/${encodeURIComponent(semesterId)}`,
+  DELETE: (semesterId: string) => `${API_V1}/semesters/${encodeURIComponent(semesterId)}`,
+  CURRENT: `${API_V1}/semesters/current`,
 } as const;
 
 // ============================================================================

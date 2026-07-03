@@ -6,7 +6,7 @@
 // CRUD for academic years: list, create, edit name/dates, set current, delete.
 // Admin role guard required.
 //
-// Evidence ceiling: shape_validated_host_static.
+// Evidence ceiling: host/static plus W2 live HTTP probe for list endpoint on port 18001.
 
 import { ApiClient, UiErrorState } from '../../common/ApiClient';
 import { AuthClient, SessionStatus } from '../../common/AuthClient';
@@ -61,11 +61,11 @@ export interface AcademicYearsPageState {
 const API_V1 = '/api/v1';
 
 export const ACADEMIC_YEARS_ENDPOINTS = {
-  LIST: `${API_V1}/admin/academic-years`,
-  CREATE: `${API_V1}/admin/academic-years`,
-  UPDATE: (yearId: string) => `${API_V1}/admin/academic-years/${encodeURIComponent(yearId)}`,
-  DELETE: (yearId: string) => `${API_V1}/admin/academic-years/${encodeURIComponent(yearId)}`,
-  SET_CURRENT: (yearId: string) => `${API_V1}/admin/academic-years/${encodeURIComponent(yearId)}/set-current`,
+  LIST: `${API_V1}/academic-years`,
+  CREATE: `${API_V1}/academic-years`,
+  UPDATE: (yearId: string) => `${API_V1}/academic-years/${encodeURIComponent(yearId)}`,
+  DELETE: (yearId: string) => `${API_V1}/academic-years/${encodeURIComponent(yearId)}`,
+  YEAR_SEMESTERS: (yearId: string) => `${API_V1}/academic-years/${encodeURIComponent(yearId)}/semesters`,
 } as const;
 
 // ============================================================================
