@@ -5,6 +5,7 @@
 // Evidence ceiling: shape_validated_host_static.
 
 import { ApiClient, ErrorDisplayTier } from '../../common/ApiClient';
+import { RuntimeConfig } from '../../common/RuntimeConfig';
 
 @Component
 export struct AuthVerifyEmailPage {
@@ -12,21 +13,81 @@ export struct AuthVerifyEmailPage {
   @State isVerified: boolean = false;
   @State errorMessage: string = '';
   @State email: string = '';
+  @State verificationToken: string = '';
   @State statusMessage: string = '';
 
   private apiClient: ApiClient | null = null;
 
   aboutToAppear(): void {
     this.apiClient = new ApiClient();
-    // In real runtime: read verification token from route/deep-link params
-    // PUT/POST /api/auth/verify-email { token }
+    // In real runtime: read verification token from route/deep-link params.
+    this.isVerifying = false;
   }
 
-  private handleResend(): void {
-    // In real runtime: POST /api/auth/send-verification-email
+  private async handleVerify(): Promise<void> {
+    if (this.verificationToken.length === 0) {
+      this.errorMessage = 'Verification token is required.';
+      return;
+    }
+    this.isVerifying = true;
     this.errorMessage = '';
-    this.statusMessage = '验证邮件已重新发送，请查看邮箱。';
+    this.statusMessage = 'Verifying email...';
+    if (RuntimeConfig.shouldUseMockData()) {
+      this.isVerified = true;
+      this.statusMessage = '本地预览：未调用真实 /api/v1/auth/verify-email。';
+      this.isVerifying = false;
+      return;
+    }
+    try {
+      if (!this.apiClient) { throw new Error('api client missing'); }
+      const req = this.apiClient.buildVerifyEmailRequest(this.verificationToken);
+      const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, req.body);
+      if (resp !== null && resp.status >= 200 && resp.status < 300) {
+        this.isVerified = true;
+        this.statusMessage = 'Email verified by backend.';
+      } else if (resp !== null) {
+        this.errorMessage = `Verification failed with backend status ${resp.status}.`;
+        this.statusMessage = '';
+      } else {
+        this.errorMessage = 'Unable to reach verification service.';
+        this.statusMessage = '';
+      }
+    } catch (_) {
+      this.errorMessage = 'Unable to reach verification service.';
+      this.statusMessage = '';
+    }
+    this.isVerifying = false;
   }
+
+  private async handleResend(): Promise<void> {
+    this.errorMessage = '';
+    this.statusMessage = 'Sending verification email...';
+    if (RuntimeConfig.shouldUseMockData()) {
+      this.statusMessage = '本地预览：验证邮件未由真实后端发送。';
+      return;
+    }
+    try {
+      if (!this.apiClient) { throw new Error('api client missing'); }
+      const req = this.apiClient.buildSendVerificationEmailRequest();
+      const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, req.body);
+      if (resp !== null && resp.status >= 200 && resp.status < 300) {
+        this.statusMessage = 'Verification email request accepted by backend.';
+      } else if (resp !== null && resp.status === 401) {
+        this.statusMessage = '';
+        this.errorMessage = 'Please sign in before resending verification email.';
+      } else if (resp !== null) {
+        this.statusMessage = '';
+        this.errorMessage = `Resend failed with backend status ${resp.status}.`;
+      } else {
+        this.statusMessage = '';
+        this.errorMessage = 'Unable to reach verification email service.';
+      }
+    } catch (_) {
+      this.statusMessage = '';
+      this.errorMessage = 'Unable to reach verification email service.';
+    }
+  }
+
 
   build() {
     Column() {
@@ -51,10 +112,20 @@ export struct AuthVerifyEmailPage {
           .fontWeight(FontWeight.Bold)
           .margin({ bottom: 8 });
 
-        Text('We sent a verification link to your email. Please check your inbox and click the link.')
+        Text('We sent a verification link to your email. Paste the token if the deep link opened this page directly.')
           .fontSize(14)
           .fontColor('#666666')
-          .margin({ bottom: 24 });
+          .margin({ bottom: 16 });
+
+        TextInput({ placeholder: 'Verification token', text: this.verificationToken })
+          .onChange((value: string) => { this.verificationToken = value; })
+          .margin({ bottom: 12 });
+
+        Button('Verify Email Token')
+          .type(ButtonType.Capsule)
+          .enabled(!this.isVerifying)
+          .onClick(() => { this.handleVerify(); })
+          .margin({ bottom: 12 });
 
         if (this.errorMessage) {
           Text(this.errorMessage)

@@ -5,6 +5,7 @@
 // Evidence ceiling: shape_validated_host_static.
 
 import { ApiClient, ErrorDisplayTier } from '../../common/ApiClient';
+import { RuntimeConfig } from '../../common/RuntimeConfig';
 
 @Component
 export struct AuthForgotPasswordPage {
@@ -20,19 +21,43 @@ export struct AuthForgotPasswordPage {
     this.apiClient = new ApiClient();
   }
 
-  private handleSubmit(): void {
+  private async handleSubmit(): Promise<void> {
     if (!this.email || !this.email.includes('@')) {
       this.errorMessage = 'Please enter a valid email address.';
       return;
     }
 
     this.isSubmitting = true;
-    // In real runtime: POST /api/auth/forgot-password { email }
-    // On success: show confirmation; on failure: show error
-    // Mirror web behavior: always show success to avoid email enumeration
-    this.isSent = true;
+    this.errorMessage = '';
+    if (RuntimeConfig.shouldUseMockData()) {
+      this.isSent = true;
+      this.navigationMessage = '本地预览：未调用真实 /api/v1/auth/forgot-password；邮件不会发送。';
+      this.isSubmitting = false;
+      return;
+    }
+
+    try {
+      if (!this.apiClient) { throw new Error('api client missing'); }
+      const req = this.apiClient.buildForgotPasswordRequest(this.email);
+      const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, req.body);
+      if (resp !== null && resp.status >= 200 && resp.status < 300) {
+        this.isSent = true;
+        this.navigationMessage = 'If an account exists, the backend accepted the reset request.';
+      } else if (resp !== null && resp.status === 422) {
+        this.errorMessage = 'Email format was rejected by the backend validator.';
+      } else if (resp !== null) {
+        // Avoid email enumeration: show neutral state for normal service errors.
+        this.isSent = true;
+        this.navigationMessage = `Request submitted; backend status ${resp.status}.`;
+      } else {
+        this.errorMessage = 'Unable to reach password reset service. Please retry.';
+      }
+    } catch (_) {
+      this.errorMessage = 'Unable to reach password reset service. Please retry.';
+    }
     this.isSubmitting = false;
   }
+
 
   build() {
     Column() {

@@ -44,6 +44,7 @@ struct Index {
   @State debugTapCount: number = 0;
   @State debugUnlocked: boolean = false;
   @State activeSection: string = 'overview';
+  @State identitySource: string = 'anonymous';
 
   private apiClient: ApiClient = new ApiClient(RuntimeConfig.getDefaultBackendBaseUrl());
 
@@ -78,7 +79,8 @@ struct Index {
       if (mockAccount !== null) {
         this.selectedRole = this.normalizeRole(mockAccount.role);
         this.currentUserName = mockAccount.name;
-        this.currentUserSubtitle = mockAccount.subtitle;
+        this.currentUserSubtitle = `${mockAccount.subtitle} · LOCAL_PREVIEW`;
+        this.identitySource = 'LOCAL_PREVIEW';
         this.shellMode = ShellMode.APP;
         this.authMessage = '';
         return;
@@ -93,8 +95,11 @@ struct Index {
       if (resp !== null && resp.status >= 200 && resp.status < 300) {
         const roleValue = resp.body !== null && resp.body.role.length > 0 ? resp.body.role : `${this.selectedRole}`;
         this.selectedRole = this.normalizeRole(roleValue);
-        this.currentUserName = resp.body !== null && resp.body.student_id.length > 0 ? resp.body.student_id : '当前用户';
-        this.currentUserSubtitle = `${this.selectedRole}`;
+        const backendUserId = resp.body !== null && resp.body.user_id.length > 0 ? resp.body.user_id : (resp.body !== null ? resp.body.student_id : '');
+        const backendName = resp.body !== null && resp.body.full_name.length > 0 ? resp.body.full_name : backendUserId;
+        this.currentUserName = backendName.length > 0 ? backendName : '当前用户';
+        this.currentUserSubtitle = `${this.selectedRole} · LIVE_BACKEND_IDENTITY`;
+        this.identitySource = 'LIVE_BACKEND_IDENTITY';
         this.shellMode = ShellMode.APP;
         this.authMessage = '';
         return;
@@ -304,6 +309,7 @@ struct Index {
               this.shellMode = ShellMode.AUTH;
               this.currentUserName = '';
               this.currentUserSubtitle = '';
+              this.identitySource = 'anonymous';
               this.password = '';
             })
         }
@@ -357,7 +363,23 @@ struct Index {
   @Builder
   buildMockDashboard(): void {
     Column() {
-      Row() {
+      if (!RuntimeConfig.shouldUseMockData()) {
+        Text('Live identity session')
+          .fontSize(16)
+          .fontWeight(FontWeight.Medium)
+          .fontColor(BRAND_DARK)
+          .alignSelf(ItemAlign.Start)
+        Text('Role entry is based on backend login identity. This shell does not synthesize live metrics; open a role lane page to fetch backend data.')
+          .fontSize(13)
+          .fontColor(TEXT_MUTED)
+          .lineHeight(20)
+          .margin({ top: 8 })
+        Text(this.identitySource)
+          .fontSize(11)
+          .fontColor(BRAND_PRIMARY)
+          .margin({ top: 8 })
+      } else {
+        Row() {
         Text('数据概览')
           .fontSize(16)
           .fontWeight(FontWeight.Medium)
@@ -381,9 +403,10 @@ struct Index {
         .alignSelf(ItemAlign.Start)
         .margin({ top: 14, bottom: 10 })
 
-      ForEach(MockDataStore.getFeed(`${this.selectedRole}`), (item: MockFeedItem) => {
-        this.buildFeedRow(item)
-      })
+        ForEach(MockDataStore.getFeed(`${this.selectedRole}`), (item: MockFeedItem) => {
+          this.buildFeedRow(item)
+        })
+      }
     }
     .width('100%')
     .padding(16)

@@ -5,9 +5,12 @@
 // Evidence ceiling: shape_validated_host_static.
 
 import { ApiClient, ErrorDisplayTier } from '../../common/ApiClient';
+import { RuntimeConfig } from '../../common/RuntimeConfig';
 
 @Component
 export struct AuthResetPasswordPage {
+  @State email: string = '';
+  @State resetToken: string = '';
   @State password: string = '';
   @State confirmPassword: string = '';
   @State isSubmitting: boolean = false;
@@ -35,14 +38,42 @@ export struct AuthResetPasswordPage {
     return true;
   }
 
-  private handleSubmit(): void {
+  private async handleSubmit(): Promise<void> {
     if (!this.validate()) { return; }
+    if (this.resetToken.length === 0) {
+      this.errorMessage = 'Reset token is required. Open the reset link or paste the token.';
+      return;
+    }
 
     this.isSubmitting = true;
-    // In real runtime: POST /api/auth/reset-password { token, password }
-    this.isComplete = true;
+    this.errorMessage = '';
+    if (RuntimeConfig.shouldUseMockData()) {
+      this.isComplete = true;
+      this.navigationMessage = '本地预览：未调用真实 /api/v1/auth/reset-password；密码未被服务端修改。';
+      this.isSubmitting = false;
+      return;
+    }
+
+    try {
+      if (!this.apiClient) { throw new Error('api client missing'); }
+      const req = this.apiClient.buildResetPasswordRequest(this.resetToken, this.password, this.email);
+      const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, req.body);
+      if (resp !== null && resp.status >= 200 && resp.status < 300) {
+        this.isComplete = true;
+        this.navigationMessage = 'Password reset was accepted by the backend.';
+      } else if (resp !== null && resp.status === 422) {
+        this.errorMessage = 'The reset token/email/password shape was rejected by the backend validator.';
+      } else if (resp !== null) {
+        this.errorMessage = `Reset failed with backend status ${resp.status}.`;
+      } else {
+        this.errorMessage = 'Unable to reach reset service. Please retry.';
+      }
+    } catch (_) {
+      this.errorMessage = 'Unable to reach reset service. Please retry.';
+    }
     this.isSubmitting = false;
   }
+
 
   build() {
     Column() {
@@ -67,7 +98,16 @@ export struct AuthResetPasswordPage {
         Text('Reset Password')
           .fontSize(28)
           .fontWeight(FontWeight.Bold)
-          .margin({ bottom: 24 });
+          .margin({ bottom: 16 });
+
+        TextInput({ placeholder: 'Email (if required by backend)', text: this.email })
+          .type(InputType.Email)
+          .onChange((value: string) => { this.email = value; })
+          .margin({ bottom: 12 });
+
+        TextInput({ placeholder: 'Reset token from email link', text: this.resetToken })
+          .onChange((value: string) => { this.resetToken = value; })
+          .margin({ bottom: 12 });
 
         TextInput({ placeholder: 'New password (min 8 characters)', text: this.password })
           .type(this.showPassword ? InputType.Normal : InputType.Password)
