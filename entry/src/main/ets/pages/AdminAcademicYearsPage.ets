@@ -1,81 +1,149 @@
-// AdminAcademicYearsPage.ets — native academic-year CRUD interaction surface with state.
+// AdminAcademicYearsPage.ets — W2 contract-backed academic year management.
+// Live endpoint: /api/v1/academic-years (no /admin prefix).
+
+import { ApiClient } from '../common/ApiClient';
+import { RuntimeConfig } from '../common/RuntimeConfig';
+import { AdminApiService, AcademicYear, AdminDataState } from '../features/admin/AdminApiService';
 
 @Entry
 @Component
 struct AdminAcademicYearsPage {
-  @State yearName: string = '';
-  @State years: string[] = ['2025-2026 · current', '2024-2025 · archived'];
-  @State actionMessage: string = '';
+  private apiClient: ApiClient = new ApiClient();
+  private adminApi: AdminApiService = new AdminApiService(this.apiClient);
 
-  private createYear(): void {
-    const name = this.yearName.trim();
-    if (name.length === 0) {
-      this.actionMessage = '请先填写学年名称。';
+  @State loadState: AdminDataState = AdminDataState.LOADING;
+  @State years: AcademicYear[] = [];
+  @State yearName: string = '';
+  @State startDate: string = '';
+  @State endDate: string = '';
+  @State currentFlag: boolean = false;
+  @State message: string = 'Loading academic years…';
+
+  aboutToAppear(): void {
+    this.loadYears();
+  }
+
+  private async loadYears(): Promise<void> {
+    if (RuntimeConfig.shouldUseMockData()) {
+      this.loadState = AdminDataState.MOCK_ONLY;
+      this.message = 'Academic year management requires mockDataMode=false; fake local CRUD is disabled.';
       return;
     }
-    this.years = [`${name} · draft`, ...this.years];
-    this.yearName = '';
-    this.actionMessage = `已创建学年：${name}`;
+    this.loadState = AdminDataState.LOADING;
+    this.message = 'Loading /api/v1/academic-years…';
+    const result = await this.adminApi.fetchAcademicYears();
+    if (result.ok && result.data !== null) {
+      this.years = result.data.items;
+      this.loadState = this.years.length === 0 ? AdminDataState.EMPTY : AdminDataState.SUCCESS;
+      this.message = result.message;
+      return;
+    }
+    this.years = [];
+    this.loadState = result.state;
+    this.message = result.message;
   }
 
-  private setCurrentYear(year: string): void {
-    const target = year.replace(' · current', '').replace(' · archived', '').replace(' · draft', '');
-    this.years = this.years.map((item: string) => {
-      const base = item.replace(' · current', '').replace(' · archived', '').replace(' · draft', '');
-      return base === target ? `${base} · current` : `${base} · archived`;
-    });
-    this.actionMessage = `当前学年已切换为：${target}`;
+  private validYearName(name: string): boolean {
+    return /^\d{4}-\d{4}$/.test(name);
   }
 
-  private editYear(year: string): void {
-    this.yearName = year.replace(' · current', '').replace(' · archived', '').replace(' · draft', '');
-    this.actionMessage = '已载入学年名称，可修改后点击 Create 保存记录。';
-  }
-
-  private deleteYear(year: string): void {
-    this.years = this.years.filter((item: string) => item !== year);
-    this.actionMessage = `已删除学年：${year}`;
+  private async createYear(): Promise<void> {
+    const name = this.yearName.trim();
+    if (!this.validYearName(name)) {
+      this.message = 'Year name must be YYYY-YYYY, for example 2026-2027.';
+      return;
+    }
+    if (this.startDate.trim().length === 0 || this.endDate.trim().length === 0 || this.endDate <= this.startDate) {
+      this.message = 'Start/end dates are required and end date must be later.';
+      return;
+    }
+    if (RuntimeConfig.shouldUseMockData()) {
+      this.loadState = AdminDataState.MOCK_ONLY;
+      this.message = 'Create is not simulated in mockDataMode=true.';
+      return;
+    }
+    const result = await this.adminApi.createAcademicYear({ name: name, start_date: this.startDate.trim(), end_date: this.endDate.trim(), is_current: this.currentFlag });
+    this.message = result.message;
+    if (result.ok) {
+      this.yearName = '';
+      this.startDate = '';
+      this.endDate = '';
+      this.currentFlag = false;
+      await this.loadYears();
+    } else {
+      this.loadState = result.state;
+    }
   }
 
   build(): void {
     Scroll() {
       Column() {
-        Text('Academic Years').fontSize(24).fontWeight(FontWeight.Bold).margin({ bottom: 12 });
-        TextInput({ text: this.yearName, placeholder: '2026-2027 academic year' })
-          .onChange((v: string) => { this.yearName = v; })
-          .width('100%').margin({ bottom: 8 });
-        Row() {
-          Button('Create')
-            .layoutWeight(1)
-            .margin({ right: 6 })
-            .onClick(() => { this.createYear(); });
-          Button('Set current')
-            .layoutWeight(1)
-            .margin({ left: 6 })
-            .onClick(() => {
-              const target = this.yearName.trim().length > 0 ? `${this.yearName.trim()} · draft` : this.years[0];
-              this.setCurrentYear(target);
-            });
-        }.width('100%').margin({ bottom: 12 });
-        if (this.actionMessage.length > 0) {
-          Text(this.actionMessage).fontSize(13).fontColor('#1976D2').margin({ bottom: 12 });
+        Text('Academic Years').fontSize(24).fontWeight(FontWeight.Bold).margin({ bottom: 8 })
+        Text(this.message).fontSize(13).fontColor(this.loadState === AdminDataState.ERROR ? '#C62828' : '#666666').margin({ bottom: 12 })
+
+        this.CreateYearForm()
+
+        if (this.loadState === AdminDataState.LOADING) {
+          LoadingProgress().width(40).height(40).margin({ bottom: 12 })
+        } else if (this.loadState === AdminDataState.MOCK_ONLY) {
+          Text('Mock-only boundary: no local year records are created.').fontSize(14).fontColor('#B26A00').padding(12).backgroundColor('#FFF8E1').borderRadius(10)
+        } else if (this.loadState === AdminDataState.EMPTY) {
+          Text('No academic years configured on the backend yet.').fontSize(14).fontColor('#666666').padding(16).backgroundColor('#F8FAFC').borderRadius(10)
+        } else if (this.loadState === AdminDataState.ERROR || this.loadState === AdminDataState.OFFLINE || this.loadState === AdminDataState.PERMISSION) {
+          Button('Retry live load').onClick(() => { this.loadYears(); })
+        } else {
+          ForEach(this.years, (year: AcademicYear) => {
+            Column() {
+              Row() {
+                Text(year.name).fontSize(17).fontWeight(FontWeight.Medium).layoutWeight(1)
+                Text(year.is_current ? 'Current' : 'Archived').fontSize(12).fontColor(year.is_current ? '#2E7D32' : '#666666')
+              }.width('100%')
+              Text(`${year.start_date} → ${year.end_date}`).fontSize(13).fontColor('#666666').margin({ top: 4 })
+              Text(`id: ${year.academic_year_id}`).fontSize(11).fontColor('#999999').margin({ top: 2 })
+            }
+            .width('100%')
+            .padding(12)
+            .margin({ bottom: 8 })
+            .backgroundColor('#F6F8FB')
+            .borderRadius(10)
+          })
         }
-        ForEach(this.years, (year: string) => {
-          Column() {
-            Text(year).fontSize(16).fontWeight(FontWeight.Medium);
-            Row() {
-              Button('Edit')
-                .layoutWeight(1)
-                .margin({ right: 4 })
-                .onClick(() => { this.editYear(year); });
-              Button('Delete')
-                .layoutWeight(1)
-                .margin({ left: 4 })
-                .onClick(() => { this.deleteYear(year); });
-            }.width('100%').margin({ top: 6 });
-          }.width('100%').padding(12).margin({ bottom: 8 }).backgroundColor('#f6f8fb').borderRadius(10);
-        });
-      }.padding(16).width('100%');
-    }.width('100%').height('100%');
+      }
+      .padding(16)
+      .width('100%')
+    }
+    .width('100%')
+    .height('100%')
+  }
+
+  @Builder
+  CreateYearForm(): void {
+    Column() {
+      Text('Create academic year').fontSize(17).fontWeight(FontWeight.Medium).margin({ bottom: 8 })
+      TextInput({ text: this.yearName, placeholder: '2026-2027' })
+        .onChange((v: string) => { this.yearName = v; })
+        .width('100%')
+        .margin({ bottom: 8 })
+      TextInput({ text: this.startDate, placeholder: 'Start date YYYY-MM-DD' })
+        .onChange((v: string) => { this.startDate = v; })
+        .width('100%')
+        .margin({ bottom: 8 })
+      TextInput({ text: this.endDate, placeholder: 'End date YYYY-MM-DD' })
+        .onChange((v: string) => { this.endDate = v; })
+        .width('100%')
+        .margin({ bottom: 8 })
+      Row() {
+        Toggle({ type: ToggleType.Checkbox, isOn: this.currentFlag })
+          .onChange((checked: boolean) => { this.currentFlag = checked; })
+        Text('Set as current').fontSize(13).fontColor('#666666').margin({ left: 8 })
+        Blank()
+        Button('Create via backend').onClick(() => { this.createYear(); })
+      }.width('100%')
+    }
+    .width('100%')
+    .padding(12)
+    .margin({ bottom: 16 })
+    .backgroundColor('#F8FAFC')
+    .borderRadius(12)
   }
 }
