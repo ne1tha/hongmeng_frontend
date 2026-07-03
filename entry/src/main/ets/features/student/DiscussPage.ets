@@ -6,8 +6,10 @@
 // Evidence ceiling: shape_validated_host_static.
 
 import { ApiClient } from '../../common/ApiClient';
+import { RuntimeConfig } from '../../common/RuntimeConfig';
+import { StudentLaneApi, StudentDataState, StudentBackendBoundary } from './StudentLaneApi';
 
-enum LoadState { LOADING = 'LOADING', LOADED = 'LOADED', EMPTY = 'EMPTY', ERROR = 'ERROR' }
+enum LoadState { LOADING = 'LOADING', LOADED = 'LOADED', EMPTY = 'EMPTY', ERROR = 'ERROR', UNSUPPORTED = 'UNSUPPORTED' }
 
 interface ForumThread {
   id: string;
@@ -48,21 +50,42 @@ export struct DiscussPage {
   @State actionMessage: string = '';
 
   private apiClient: ApiClient | null = null;
+  private studentLaneApi: StudentLaneApi | null = null;
 
   aboutToAppear(): void {
     this.apiClient = new ApiClient();
+    this.studentLaneApi = new StudentLaneApi(this.apiClient);
     this.loadDiscussions();
   }
 
   private loadDiscussions(): void {
     this.loadState = LoadState.LOADING;
-    this.threads = MOCK_THREADS;
-    this.errorMessage = '';
-    if (this.threads.length > 0) {
-      this.loadState = LoadState.LOADED;
-    } else {
-      this.loadState = LoadState.EMPTY;
+    if (RuntimeConfig.shouldUseMockData()) {
+      this.threads = MOCK_THREADS;
+      this.errorMessage = '';
+      if (this.threads.length > 0) {
+        this.loadState = LoadState.LOADED;
+      } else {
+        this.loadState = LoadState.EMPTY;
+      }
+      return;
     }
+
+    // Contract-backed boundary: web discuss uses communityApi against the
+    // community/discussion service. W2 live backend 18001 is lms-core only;
+    // direct probes return 404, so show a finite SERVICE_UNAVAILABLE state.
+    if (this.studentLaneApi !== null) {
+      const boundary = this.studentLaneApi.getBoundary('discuss');
+      if (boundary.boundary === StudentBackendBoundary.SERVICE_UNAVAILABLE) {
+        this.errorMessage = this.studentLaneApi.boundaryMessage('discuss');
+        this.threads = [];
+        this.loadState = LoadState.UNSUPPORTED;
+        return;
+      }
+    }
+    this.errorMessage = 'Discussion service unavailable in live backend mode.';
+    this.threads = [];
+    this.loadState = LoadState.UNSUPPORTED;
   }
 
   build() {
@@ -73,6 +96,11 @@ export struct DiscussPage {
 
       if (this.loadState === LoadState.LOADING) {
         LoadingProgress();
+      } else if (this.loadState === LoadState.UNSUPPORTED) {
+        Text(this.errorMessage).fontColor('#F57C00').margin(16);
+        Text('No app-local discussion data is shown as backend integration in live mode.')
+          .fontSize(12).fontColor('#666666').padding({ left: 16, right: 16 });
+        Button('Retry service').onClick(() => { this.loadDiscussions(); });
       } else if (this.loadState === LoadState.ERROR) {
         Text(this.errorMessage).fontColor('#D32F2F').margin(16);
         Button('Retry').onClick(() => { this.loadDiscussions(); });

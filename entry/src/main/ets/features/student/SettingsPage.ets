@@ -9,6 +9,8 @@
 
 import { AuthClient, SessionStatus } from '../../common/AuthClient';
 import { ApiClient } from '../../common/ApiClient';
+import { RuntimeConfig } from '../../common/RuntimeConfig';
+import { StudentLaneApi, StudentDataState } from './StudentLaneApi';
 
 interface SettingsSection {
   title: string;
@@ -31,27 +33,56 @@ export struct SettingsPage {
   @State isSoundEnabled: boolean = true;
   @State isLoading: boolean = false;
   @State actionMessage: string = '';
+  @State profileStatus: string = 'Not loaded';
+  @State profileEmail: string = '';
 
   private authClient: AuthClient | null = null;
   private apiClient: ApiClient | null = null;
+  private studentLaneApi: StudentLaneApi | null = null;
 
   aboutToAppear(): void {
     this.apiClient = new ApiClient();
     this.authClient = new AuthClient(this.apiClient);
+    this.studentLaneApi = new StudentLaneApi(this.apiClient);
+    this.loadProfileStatus();
+  }
+
+
+  private async loadProfileStatus(): Promise<void> {
+    if (RuntimeConfig.shouldUseMockData()) {
+      this.profileStatus = 'Mock profile mode';
+      this.profileEmail = 'student@example.com';
+      return;
+    }
+    if (this.studentLaneApi === null) {
+      this.profileStatus = 'Student API adapter is not ready';
+      return;
+    }
+    const state = await this.studentLaneApi.fetchProfile();
+    if (state.state === StudentDataState.SUCCESS && state.data !== null) {
+      this.profileStatus = 'Live profile loaded from /api/v1/profile/me';
+      this.profileEmail = state.data.email;
+      return;
+    }
+    if (state.state === StudentDataState.UNAUTHORIZED) {
+      this.profileStatus = 'Sign in required for live profile';
+      return;
+    }
+    this.profileStatus = state.errorMessage ?? 'Live profile unavailable';
   }
 
   private handleLogout(): void {
     if (this.authClient) {
       this.authClient.clearSession();
     }
-    // In real runtime: POST /api/auth/logout → clear token store → navigate to login
-    this.actionMessage = '已退出当前会话，请返回登录页重新进入。';
+    // /api/auth/logout is local-BFF-only in the W0 contract; native clears the in-memory bearer session here.
+    this.actionMessage = '已清理本地会话；/api/auth/logout 是 BFF-only，不作为直接后端集成证据。';
   }
 
   private handleDeleteAccount(): void {
-    // Requires confirmation dialog + re-authentication
-    // In real runtime: DELETE /api/v1/students/{id}
-    this.actionMessage = '账号删除需要二次确认，请联系管理员处理。';
+    // Requires confirmation dialog + re-authentication. No student self-delete
+    // endpoint is confirmed in W2, so live mode exposes an explicit unsupported state.
+    this.actionMessage = '账号删除没有已确认学生端后端合同；需要二次确认和管理员流程，未发出假成功。';
   }
 
   @Builder
@@ -93,6 +124,13 @@ export struct SettingsPage {
         .fontWeight(FontWeight.Bold)
         .padding(16);
 
+      Text(this.profileStatus)
+        .fontSize(12)
+        .fontColor('#666666')
+        .padding({ left: 16, right: 16, bottom: 4 });
+      if (this.profileEmail.length > 0) {
+        Text(this.profileEmail).fontSize(12).fontColor('#999999').padding({ left: 16, right: 16, bottom: 8 });
+      }
       if (this.actionMessage.length > 0) {
         Text(this.actionMessage).fontSize(13).fontColor('#1976D2').padding({ left: 16, right: 16, bottom: 8 });
       }

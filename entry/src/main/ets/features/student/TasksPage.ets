@@ -7,8 +7,9 @@
 import { ApiClient, TaskDTO } from '../../common/ApiClient';
 import { MockDataStore } from '../../common/MockData';
 import { RuntimeConfig } from '../../common/RuntimeConfig';
+import { StudentLaneApi, StudentDataState } from './StudentLaneApi';
 
-enum LoadState { LOADING = 'LOADING', LOADED = 'LOADED', EMPTY = 'EMPTY', ERROR = 'ERROR' }
+enum LoadState { LOADING = 'LOADING', LOADED = 'LOADED', EMPTY = 'EMPTY', ERROR = 'ERROR', OFFLINE = 'OFFLINE', UNAUTHORIZED = 'UNAUTHORIZED' }
 
 @Component
 export struct TasksPage {
@@ -18,13 +19,15 @@ export struct TasksPage {
   @State actionMessage: string = '';
 
   private apiClient: ApiClient | null = null;
+  private studentLaneApi: StudentLaneApi | null = null;
 
   aboutToAppear(): void {
     this.apiClient = new ApiClient();
+    this.studentLaneApi = new StudentLaneApi(this.apiClient);
     this.loadTasks();
   }
 
-  private loadTasks(): void {
+  private async loadTasks(): Promise<void> {
     this.loadState = LoadState.LOADING;
     if (RuntimeConfig.shouldUseMockData()) {
       this.tasks = MockDataStore.getStudentTasks();
@@ -37,10 +40,49 @@ export struct TasksPage {
       return;
     }
 
-    // In real runtime: GET /api/v1/tasks. Until live backend credentials are
-    // injected, render an actionable error instead of spinning forever.
-    this.errorMessage = '任务中心需要真实后端连接；当前未配置有效服务。';
-    this.loadState = LoadState.ERROR;
+    if (this.studentLaneApi === null) {
+      this.errorMessage = 'Student API adapter is not ready.';
+      this.loadState = LoadState.ERROR;
+      return;
+    }
+
+    // Web parity: tasks page first loads enrolled courses, then fetches
+    // /api/v1/tasks?course_id=... for each course. Direct /api/v1/tasks without
+    // course_id is a 422 by backend contract, so do not call it as a fake global list.
+    const coursesState = await this.studentLaneApi.fetchCourses();
+    if (coursesState.state === StudentDataState.UNAUTHORIZED) {
+      this.tasks = [];
+      this.errorMessage = coursesState.errorMessage ?? '登录后才能加载任务。';
+      this.loadState = LoadState.UNAUTHORIZED;
+      return;
+    }
+    if (coursesState.state === StudentDataState.OFFLINE) {
+      this.tasks = [];
+      this.errorMessage = coursesState.errorMessage ?? '任务服务不可达。';
+      this.loadState = LoadState.OFFLINE;
+      return;
+    }
+    if (coursesState.state === StudentDataState.ERROR) {
+      this.tasks = [];
+      this.errorMessage = coursesState.errorMessage ?? '无法加载课程，任务列表未请求。';
+      this.loadState = LoadState.ERROR;
+      return;
+    }
+    const courses = coursesState.data === null ? [] : coursesState.data;
+    const tasksState = await this.studentLaneApi.fetchTasksAcrossCourses(courses);
+    this.tasks = tasksState.data === null ? [] : tasksState.data;
+    if (tasksState.state === StudentDataState.SUCCESS) {
+      this.errorMessage = '';
+      this.loadState = this.tasks.length > 0 ? LoadState.LOADED : LoadState.EMPTY;
+      return;
+    }
+    if (tasksState.state === StudentDataState.EMPTY) {
+      this.errorMessage = '';
+      this.loadState = LoadState.EMPTY;
+      return;
+    }
+    this.errorMessage = tasksState.errorMessage ?? '任务列表加载失败。';
+    this.loadState = tasksState.state === StudentDataState.OFFLINE ? LoadState.OFFLINE : LoadState.ERROR;
   }
 
   build() {
@@ -52,6 +94,12 @@ export struct TasksPage {
 
       if (this.loadState === LoadState.LOADING) {
         LoadingProgress();
+      } else if (this.loadState === LoadState.UNAUTHORIZED) {
+        Text(this.errorMessage).fontColor('#F57C00').margin(16);
+        Button('Go to Login').onClick(() => { this.actionMessage = '请先登录，再返回任务中心刷新。'; });
+      } else if (this.loadState === LoadState.OFFLINE) {
+        Text(this.errorMessage).fontColor('#D32F2F').margin(16);
+        Button('Retry').onClick(() => { this.loadTasks(); });
       } else if (this.loadState === LoadState.ERROR) {
         Text(this.errorMessage).fontColor('#D32F2F').margin(16);
         Button('Retry').onClick(() => { this.loadTasks(); });
