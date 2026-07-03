@@ -13,6 +13,7 @@ import { ApiClient, StudentDTO, CourseDTO, TaskDTO } from '../../common/ApiClien
 import { AuthClient, MeHydrationStatus } from '../../common/AuthClient';
 import { MockDataStore } from '../../common/MockData';
 import { RuntimeConfig } from '../../common/RuntimeConfig';
+import { StudentLaneApi, StudentDataState, StudentDashboardSnapshot } from './StudentLaneApi';
 
 // ============================================================================
 // Dashboard sub-sections (split from massive 2290 LOC web page)
@@ -156,9 +157,11 @@ export struct DashboardUpcomingTasks {
 enum DashboardLoadState {
   LOADING = 'LOADING',
   LOADED = 'LOADED',
+  EMPTY = 'EMPTY',
   ERROR = 'ERROR',
   STALE = 'STALE',
   OFFLINE = 'OFFLINE',
+  UNAUTHORIZED = 'UNAUTHORIZED',
 }
 
 @Component
@@ -171,14 +174,16 @@ export struct DashboardPage {
 
   private apiClient: ApiClient | null = null;
   private authClient: AuthClient | null = null;
+  private studentLaneApi: StudentLaneApi | null = null;
 
   aboutToAppear(): void {
     this.apiClient = new ApiClient();
     this.authClient = new AuthClient(this.apiClient);
+    this.studentLaneApi = new StudentLaneApi(this.apiClient);
     this.loadDashboard();
   }
 
-  private loadDashboard(): void {
+  private async loadDashboard(): Promise<void> {
     this.loadState = DashboardLoadState.LOADING;
 
     if (RuntimeConfig.shouldUseMockData()) {
@@ -186,7 +191,7 @@ export struct DashboardPage {
       this.courses = MockDataStore.getStudentCourses();
       this.tasks = MockDataStore.getStudentTasks();
       this.errorMessage = '';
-      this.loadState = DashboardLoadState.LOADED;
+      this.loadState = this.courses.length === 0 && this.tasks.length === 0 ? DashboardLoadState.EMPTY : DashboardLoadState.LOADED;
       return;
     }
 
@@ -196,10 +201,33 @@ export struct DashboardPage {
       return;
     }
 
-    // Real backend loading is wired through ApiClient/AuthClient in the next
-    // integration pass. Until a backend token is injected, fail visibly instead
-    // of leaving the page in an infinite loading state.
-    this.errorMessage = '当前服务连接不可用，请检查网络或稍后重试。';
+    if (this.studentLaneApi === null) {
+      this.errorMessage = 'Student API adapter is not ready.';
+      this.loadState = DashboardLoadState.ERROR;
+      return;
+    }
+
+    const state = await this.studentLaneApi.fetchDashboard();
+    if (state.state === StudentDataState.SUCCESS || state.state === StudentDataState.EMPTY) {
+      const snapshot: StudentDashboardSnapshot | null = state.data;
+      this.student = snapshot === null ? null : snapshot.profile;
+      this.courses = snapshot === null ? [] : snapshot.courses;
+      this.tasks = snapshot === null ? [] : snapshot.tasks;
+      this.errorMessage = '';
+      this.loadState = state.state === StudentDataState.EMPTY ? DashboardLoadState.EMPTY : DashboardLoadState.LOADED;
+      return;
+    }
+    if (state.state === StudentDataState.UNAUTHORIZED) {
+      this.errorMessage = state.errorMessage ?? 'Please sign in to load the dashboard.';
+      this.loadState = DashboardLoadState.UNAUTHORIZED;
+      return;
+    }
+    if (state.state === StudentDataState.OFFLINE) {
+      this.errorMessage = state.errorMessage ?? 'Backend is unreachable. Retry when online.';
+      this.loadState = DashboardLoadState.OFFLINE;
+      return;
+    }
+    this.errorMessage = state.errorMessage ?? 'Dashboard failed to load from the live backend.';
     this.loadState = DashboardLoadState.ERROR;
   }
 
@@ -213,10 +241,29 @@ export struct DashboardPage {
           .fontSize(14)
           .fontColor('#999999')
           .margin({ top: 8 });
+      } else if (this.loadState === DashboardLoadState.UNAUTHORIZED) {
+        Text(this.errorMessage)
+          .fontColor('#F57C00')
+          .margin({ bottom: 16 });
+        Button('Go to Login')
+          .onClick(() => { this.errorMessage = '请先登录，登录成功后再次进入 Dashboard。'; });
+      } else if (this.loadState === DashboardLoadState.OFFLINE) {
+        Text(this.errorMessage)
+          .fontColor('#D32F2F')
+          .margin({ bottom: 16 });
+        Button('Retry')
+          .onClick(() => { this.loadDashboard(); });
       } else if (this.loadState === DashboardLoadState.ERROR) {
         Text(this.errorMessage)
           .fontColor('#D32F2F')
           .margin({ bottom: 16 });
+        Button('Retry')
+          .onClick(() => { this.loadDashboard(); });
+      } else if (this.loadState === DashboardLoadState.EMPTY) {
+        Text('No enrolled courses or active tasks were returned by the live backend.')
+          .fontSize(15)
+          .fontColor('#666666')
+          .padding(24);
         Button('Retry')
           .onClick(() => { this.loadDashboard(); });
       } else {

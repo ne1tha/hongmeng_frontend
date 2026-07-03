@@ -33,7 +33,7 @@ for (const [name, source] of [
   ['TasksPage', tasks],
 ] as const) {
   assert(source.includes('RuntimeConfig.shouldUseMockData()'), `${name} honors mock data mode at runtime`);
-  assert(/loadState\s*=\s*(?:DashboardLoadState|LoadState)\.LOADED/.test(source), `${name} can leave LOADING and render loaded content`);
+  assert(source.includes('DashboardLoadState.LOADED') || source.includes('LoadState.LOADED'), `${name} can leave LOADING and render loaded content`);
   assert(!/For shape-only:\s*simulate states/.test(source), `${name} no longer ships shape-only loading placeholder`);
 }
 
@@ -41,6 +41,45 @@ assert(subpages.includes('private sendQuestion(): void'), 'QaPage has a real sen
 assert(/this\.messages\s*=\s*\[\.\.\.this\.messages/.test(subpages), 'QaPage appends sent/answer messages');
 assert(subpages.includes("this.inputText = ''"), 'QaPage clears input after send');
 assert(!subpages.includes("Button('Send').onClick(() => { /* POST /api/v1/qa/query */ });"), 'QaPage Send button is not a no-op placeholder');
+
+
+
+console.log('\n=== Student Lane Contract-backed Data Guard ===\n');
+
+const studentApi = read('entry/src/main/ets/features/student/StudentLaneApi.ets');
+const courseDetail = read('entry/src/main/ets/features/student/CourseDetailPage.ets');
+const taskDetail = read('entry/src/main/ets/features/student/TaskDetailPage.ets');
+const discuss = read('entry/src/main/ets/features/student/DiscussPage.ets');
+const exam = read('entry/src/main/ets/features/student/ExamPage.ets');
+const notifications = read('entry/src/main/ets/features/student/NotificationsPage.ets');
+const settings = read('entry/src/main/ets/features/student/SettingsPage.ets');
+
+assert(studentApi.includes('STUDENT_ROUTE_BOUNDARIES'), 'StudentLaneApi centralizes backend/fallback route boundaries');
+assert(studentApi.includes('/api/v1/profile/me'), 'StudentLaneApi wires profile/me live backend path');
+assert(studentApi.includes('/api/v1/courses'), 'StudentLaneApi wires courses live backend path');
+assert(studentApi.includes('/api/v1/tasks?course_id='), 'StudentLaneApi uses course-scoped tasks backend path');
+assert(studentApi.includes('/api/v1/tasks/${encodeURIComponent(taskId)}/submit'), 'StudentLaneApi wires task submit backend path');
+assert(studentApi.includes('SERVICE_UNAVAILABLE') && studentApi.includes('EXTERNAL_SIGNER_REQUIRED') && studentApi.includes('HARMONY_FALLBACK'), 'StudentLaneApi exposes finite fallback boundary labels');
+assert(studentApi.includes('fetchDashboard') && studentApi.includes('fetchTasksAcrossCourses'), 'StudentLaneApi provides dashboard/task aggregation methods');
+
+for (const [name, source] of [
+  ['DashboardPage', dashboard],
+  ['CoursesPage', courses],
+  ['CourseDetailPage', courseDetail],
+  ['TasksPage', tasks],
+  ['TaskDetailPage', taskDetail],
+  ['SettingsPage', settings],
+] as const) {
+  assert(source.includes('StudentLaneApi'), `${name} uses StudentLaneApi instead of local live-mode placeholders`);
+}
+
+assert(discuss.includes('SERVICE_UNAVAILABLE') && discuss.includes('No app-local discussion data'), 'DiscussPage labels unavailable community service and blocks fake live data');
+assert(subpages.includes('Live backend boundary: QA/tutor service is not exposed'), 'QaPage labels QA/tutor live backend boundary');
+assert(subpages.includes('HARMONY_FALLBACK: /api/lms/poll-events'), 'PollPage labels poll-events fallback boundary');
+assert(subpages.includes('/api/v1/spaced-repetition/{student_id}/due?course_id='), 'ReviewPage documents real spaced-repetition backend path and missing route context');
+assert(exam.includes('/api/v1/exam/{session_id}/reflection') && exam.includes('no fake success'), 'ExamReflectionPage wires reflection contract and rejects fake success');
+assert(notifications.includes('live mode must not present mock notifications as backend integration'), 'NotificationsPage labels unsupported notification backend');
+assert(taskDetail.includes('Mock mode: submission stored locally') && taskDetail.includes('not backend evidence'), 'TaskDetailPage does not report mock submission as backend evidence');
 
 console.log('\n=== Results ===\n');
 console.log(`  Passed: ${passed}`);

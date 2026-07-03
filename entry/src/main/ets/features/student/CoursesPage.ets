@@ -9,12 +9,15 @@ import { ApiClient, CourseDTO, ErrorDisplayTier } from '../../common/ApiClient';
 import { AuthClient } from '../../common/AuthClient';
 import { MockDataStore } from '../../common/MockData';
 import { RuntimeConfig } from '../../common/RuntimeConfig';
+import { StudentLaneApi, StudentDataState } from './StudentLaneApi';
 
 enum LoadState {
   LOADING = 'LOADING',
   LOADED = 'LOADED',
   EMPTY = 'EMPTY',
   ERROR = 'ERROR',
+  OFFLINE = 'OFFLINE',
+  UNAUTHORIZED = 'UNAUTHORIZED',
 }
 
 @Component
@@ -26,14 +29,16 @@ export struct CoursesPage {
 
   private apiClient: ApiClient | null = null;
   private authClient: AuthClient | null = null;
+  private studentLaneApi: StudentLaneApi | null = null;
 
   aboutToAppear(): void {
     this.apiClient = new ApiClient();
     this.authClient = new AuthClient(this.apiClient);
+    this.studentLaneApi = new StudentLaneApi(this.apiClient);
     this.loadCourses();
   }
 
-  private loadCourses(): void {
+  private async loadCourses(): Promise<void> {
     this.loadState = LoadState.LOADING;
     if (RuntimeConfig.shouldUseMockData()) {
       this.courses = MockDataStore.getStudentCourses();
@@ -46,10 +51,33 @@ export struct CoursesPage {
       return;
     }
 
-    // Real runtime: GET /api/v1/courses (auth-gated) or /api/auth/courses.
-    // Avoid an infinite spinner when the app is launched without live backend
-    // credentials.
-    this.errorMessage = '课程列表需要真实后端连接；当前未配置有效服务。';
+    if (this.studentLaneApi === null) {
+      this.errorMessage = 'Student API adapter is not ready.';
+      this.loadState = LoadState.ERROR;
+      return;
+    }
+
+    const state = await this.studentLaneApi.fetchCourses();
+    if (state.state === StudentDataState.SUCCESS || state.state === StudentDataState.EMPTY) {
+      this.courses = state.data === null ? [] : state.data;
+      this.errorMessage = '';
+      this.loadState = this.courses.length > 0 ? LoadState.LOADED : LoadState.EMPTY;
+      return;
+    }
+    if (state.state === StudentDataState.UNAUTHORIZED) {
+      this.courses = [];
+      this.errorMessage = state.errorMessage ?? '登录后才能加载课程。';
+      this.loadState = LoadState.UNAUTHORIZED;
+      return;
+    }
+    if (state.state === StudentDataState.OFFLINE) {
+      this.courses = [];
+      this.errorMessage = state.errorMessage ?? '课程服务不可达，请稍后重试。';
+      this.loadState = LoadState.OFFLINE;
+      return;
+    }
+    this.courses = [];
+    this.errorMessage = state.errorMessage ?? '课程列表加载失败。';
     this.loadState = LoadState.ERROR;
   }
 
@@ -63,6 +91,12 @@ export struct CoursesPage {
       if (this.loadState === LoadState.LOADING) {
         LoadingProgress().width(36).height(36);
         Text('Loading courses...').fontSize(14).fontColor('#999999').margin({ top: 8 });
+      } else if (this.loadState === LoadState.UNAUTHORIZED) {
+        Text(this.errorMessage).fontColor('#F57C00').margin(16);
+        Button('Go to Login').onClick(() => { this.actionMessage = '请先登录，再返回课程页刷新。'; });
+      } else if (this.loadState === LoadState.OFFLINE) {
+        Text(this.errorMessage).fontColor('#D32F2F').margin(16);
+        Button('Retry').onClick(() => { this.loadCourses(); });
       } else if (this.loadState === LoadState.ERROR) {
         Text(this.errorMessage).fontColor('#D32F2F').margin(16);
         Button('Retry').onClick(() => { this.loadCourses(); });
@@ -108,14 +142,16 @@ export struct PublicCoursesPage {
   @State actionMessage: string = '';
 
   private apiClient: ApiClient | null = null;
+  private studentLaneApi: StudentLaneApi | null = null;
 
   aboutToAppear(): void {
     this.apiClient = new ApiClient();
+    this.studentLaneApi = new StudentLaneApi(this.apiClient);
     // Public listing may use different endpoint or show limited data
     this.loadCourses();
   }
 
-  private loadCourses(): void {
+  private async loadCourses(): Promise<void> {
     this.loadState = LoadState.LOADING;
     if (RuntimeConfig.shouldUseMockData()) {
       this.courses = MockDataStore.getStudentCourses();
@@ -127,9 +163,25 @@ export struct PublicCoursesPage {
       return;
     }
 
-    // In real runtime: GET /api/v1/courses (public listing if endpoint supports)
-    this.courses = [];
-    this.loadState = LoadState.EMPTY;
+    if (this.studentLaneApi === null) {
+      this.courses = [];
+      this.loadState = LoadState.ERROR;
+      return;
+    }
+    // Real runtime: GET /api/v1/courses via ApiClient. W2 probes show this
+    // endpoint is auth-gated, so live unauthenticated users see a finite
+    // permission state instead of local fake courses.
+    const state = await this.studentLaneApi.fetchCourses();
+    this.courses = state.data === null ? [] : state.data;
+    if (state.state === StudentDataState.SUCCESS && this.courses.length > 0) {
+      this.loadState = LoadState.LOADED;
+    } else if (state.state === StudentDataState.UNAUTHORIZED) {
+      this.loadState = LoadState.UNAUTHORIZED;
+    } else if (state.state === StudentDataState.OFFLINE) {
+      this.loadState = LoadState.OFFLINE;
+    } else {
+      this.loadState = LoadState.EMPTY;
+    }
   }
 
   build() {

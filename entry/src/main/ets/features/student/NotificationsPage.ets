@@ -8,8 +8,10 @@
 // Evidence ceiling: shape_validated_host_static.
 
 import { ApiClient } from '../../common/ApiClient';
+import { RuntimeConfig } from '../../common/RuntimeConfig';
+import { StudentLaneApi, StudentDataState } from './StudentLaneApi';
 
-enum LoadState { LOADING = 'LOADING', LOADED = 'LOADED', EMPTY = 'EMPTY', ERROR = 'ERROR' }
+enum LoadState { LOADING = 'LOADING', LOADED = 'LOADED', EMPTY = 'EMPTY', ERROR = 'ERROR', UNSUPPORTED = 'UNSUPPORTED' }
 
 interface NotificationItem {
   id: string;
@@ -60,21 +62,32 @@ export struct NotificationsPage {
   @State actionMessage: string = '';
 
   private apiClient: ApiClient | null = null;
+  private studentLaneApi: StudentLaneApi | null = null;
 
   aboutToAppear(): void {
     this.apiClient = new ApiClient();
+    this.studentLaneApi = new StudentLaneApi(this.apiClient);
     this.loadNotifications();
   }
 
   private loadNotifications(): void {
     this.loadState = LoadState.LOADING;
-    this.notifications = MOCK_NOTIFICATIONS;
-    this.errorMessage = '';
-    if (this.notifications.length > 0) {
-      this.loadState = LoadState.LOADED;
-    } else {
-      this.loadState = LoadState.EMPTY;
+    if (RuntimeConfig.shouldUseMockData()) {
+      this.notifications = MOCK_NOTIFICATIONS;
+      this.errorMessage = '';
+      if (this.notifications.length > 0) {
+        this.loadState = LoadState.LOADED;
+      } else {
+        this.loadState = LoadState.EMPTY;
+      }
+      return;
     }
+    // Student notification backend is not confirmed in W2 contract. The web
+    // page mixes localStorage/read state and announcement/notification APIs;
+    // live mode must not present mock notifications as backend integration.
+    this.notifications = [];
+    this.errorMessage = this.studentLaneApi === null ? 'Notification service unsupported in live mode.' : this.studentLaneApi.boundaryMessage('notifications');
+    this.loadState = LoadState.UNSUPPORTED;
   }
 
   private visibleNotifications(): NotificationItem[] {
@@ -121,6 +134,11 @@ export struct NotificationsPage {
 
       if (this.loadState === LoadState.LOADING) {
         LoadingProgress();
+      } else if (this.loadState === LoadState.UNSUPPORTED) {
+        Text(this.errorMessage).fontColor('#F57C00').margin(16);
+        Text('Live mode does not show local mock notifications as backend data.')
+          .fontSize(12).fontColor('#666666').padding({ left: 16, right: 16 });
+        Button('Retry service').onClick(() => { this.loadNotifications(); });
       } else if (this.loadState === LoadState.ERROR) {
         Text(this.errorMessage).fontColor('#D32F2F').margin(16);
         Button('Retry').onClick(() => { this.loadNotifications(); });
