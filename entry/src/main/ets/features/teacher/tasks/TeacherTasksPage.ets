@@ -30,6 +30,13 @@ struct TeacherTasksPage {
       }.width('100%').justifyContent(FlexAlign.SpaceBetween).padding(16)
 
       if (this.actionMessage.length > 0) { Text(this.actionMessage).fontSize(13).fontColor('#1976D2').padding({ left: 16, right: 16, bottom: 8 }) }
+      TextInput({ text: this.selectedCourseId, placeholder: 'Course ID required by live /api/v1/tasks?course_id=' })
+        .onChange(v => this.selectedCourseId = v)
+        .width('100%')
+        .margin({ left: 16, right: 16, bottom: 8 })
+      Button('Load tasks from backend')
+        .width('90%')
+        .onClick(() => { this.loadData(); })
 
       if (this.isLoading) { LoadingProgress().width(40).height(40) }
       else if (this.model.getState().state === DataState.EMPTY) {

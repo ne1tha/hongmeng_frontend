@@ -9,6 +9,7 @@
 
 import { ApiClient, BasicRequest } from '../../../common/ApiClient';
 import { DataState, AsyncPageState, CommunityResourceDTO, defaultTeacherFilters, TeacherListFilters, copyAsyncPageState, TeacherResourceReviewBody, TeacherResourceUploadBody, TeacherCreatedIdDTO } from '../TeacherTypes';
+import { TeacherLiveEndpoints, TeacherUnsupportedBoundaries } from '../TeacherLiveContract';
 
 export class TeacherResourcesModel {
   resources: AsyncPageState<CommunityResourceDTO[]>;
@@ -34,7 +35,7 @@ export class TeacherResourcesModel {
   async loadResources(): Promise<void> {
     this.resources.state = DataState.LOADING;
     try {
-      const req = this.apiClient.buildGetResourcesRequest();
+      const req: BasicRequest = { url: this.apiClient.buildUrl(TeacherLiveEndpoints.RESOURCES()), headers: this.apiClient.buildHeaders() };
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
       if (resp === null) {
         this.resources.state = DataState.OFFLINE;
@@ -80,58 +81,26 @@ export class TeacherResourcesReviewModel {
   }
 
   async loadReviewQueue(courseId?: string): Promise<void> {
-    this.reviewQueue.state = DataState.LOADING;
-    try {
-      const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/resources/review-queue${courseId ? `?course_id=${encodeURIComponent(courseId)}` : ''}`),
-        headers: this.apiClient.buildHeaders(),
-      };
-      const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
-      if (resp === null) {
-        this.reviewQueue.state = DataState.OFFLINE;
-        return;
-      }
-      if (resp.status === 200 && resp.body) {
-        this.reviewQueue.data = resp.body.data === null ? [] : resp.body.data as CommunityResourceDTO[];
-        this.reviewQueue.state = DataState.SUCCESS;
-        this.reviewQueue.lastUpdatedAt = Date.now();
-      } else {
-        this.reviewQueue.state = DataState.ERROR;
-        this.reviewQueue.errorMessage = 'Failed to load review queue.';
-      }
-    } catch (_e) {
-      this.reviewQueue.state = DataState.ERROR;
-      this.reviewQueue.errorMessage = 'Network error loading review queue.';
-    }
+    void courseId;
+    this.reviewQueue.data = [];
+    this.reviewQueue.state = DataState.ERROR;
+    this.reviewQueue.errorMessage = TeacherUnsupportedBoundaries.RESOURCE_REVIEW_QUEUE;
+    this.reviewQueue.retryCount += 1;
   }
 
   async approveResource(resourceId: string): Promise<boolean> {
-    try {
-      const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/resources/${resourceId}/review`),
-        headers: this.apiClient.buildHeaders(),
-      };
-      const body: TeacherResourceReviewBody = { action: 'approve' };
-      const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, body);
-      return resp !== null && resp.status === 200;
-    } catch {
-      return false;
-    }
+    const body: TeacherResourceReviewBody = { action: 'approve' };
+    void resourceId;
+    void body;
+    return false;
   }
 
   async rejectResource(resourceId: string, reason?: string): Promise<boolean> {
-    try {
-      const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/resources/${resourceId}/review`),
-        headers: this.apiClient.buildHeaders(),
-      };
-      const body: TeacherResourceReviewBody = { action: 'reject' };
-      if (reason) { body.reason = reason; }
-      const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, body);
-      return resp !== null && resp.status === 200;
-    } catch {
-      return false;
-    }
+    const body: TeacherResourceReviewBody = { action: 'reject' };
+    if (reason) { body.reason = reason; }
+    void resourceId;
+    void body;
+    return false;
   }
 }
 
@@ -163,7 +132,7 @@ export class TeacherResourcesUploadModel {
     this.uploadError = null;
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl('/api/v1/resources'),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.RESOURCES()),
         headers: this.apiClient.buildHeaders({ contentType: 'multipart/form-data' }),
       };
       const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, formData);

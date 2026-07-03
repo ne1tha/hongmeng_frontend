@@ -7,9 +7,10 @@
 // Evidence ceiling: shape_validated_host_static.
 // Charts/analytics and real-time data require W1-BACKEND-ORCH runtime.
 
-import { ApiClient, BasicRequest } from '../../../common/ApiClient';
+import { ApiClient } from '../../../common/ApiClient';
 import { AuthClient } from '../../../common/AuthClient';
 import { DataState, AsyncPageState, TeacherCourseDTO, copyAsyncPageState } from '../TeacherTypes';
+import { TeacherUnsupportedBoundaries } from '../TeacherLiveContract';
 
 export interface DashboardStats {
   totalCourses: number;
@@ -41,11 +42,6 @@ export interface Intervention {
   created_at: string;
 }
 
-interface DashboardStatsBackendData {
-  pending_reviews: number;
-  pending_kg_reviews: number;
-  active_exams: number;
-}
 
 export class TeacherDashboardModel {
   stats: AsyncPageState<DashboardStats>;
@@ -165,77 +161,33 @@ export class TeacherDashboardModel {
   }
 
   private async loadStats(): Promise<void> {
-    // Dashboard stats may be available via /api/v1/teacher/dashboard endpoint
-    // This is a best-effort call; if it fails, stats are derived from course data above.
-    try {
-      const req: BasicRequest = {
-        url: this.apiClient.buildUrl('/api/v1/teacher/dashboard'),
-        headers: this.apiClient.buildHeaders(),
-      };
-      const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
-      if (resp !== null && resp.status === 200 && resp.body) {
-        const stats = resp.body.data === null ? null : resp.body.data as DashboardStatsBackendData;
-        if (stats === null) { return; }
-        this.pendingReviewsCount = stats.pending_reviews || 0;
-        this.pendingKgReviewsCount = stats.pending_kg_reviews || 0;
-        // Merge into existing stats data
-        if (this.stats.data) {
-          this.stats.data.pendingReviews = this.pendingReviewsCount;
-          this.stats.data.pendingKgReviews = this.pendingKgReviewsCount;
-          this.stats.data.activeExams = stats.active_exams || 0;
-        }
-      }
-    } catch {
-      // Non-fatal — dashboard degrades gracefully.
+    // Dedicated /api/v1/teacher/dashboard is absent on W2 live backend.
+    // Keep derived stats from courses instead of calling a mock-only endpoint.
+    void this.authClient;
+    if (this.stats.data) {
+      this.stats.data.pendingReviews = this.pendingReviewsCount;
+      this.stats.data.pendingKgReviews = this.pendingKgReviewsCount;
+      this.stats.data.activeExams = 0;
     }
   }
 
   private async loadAtRiskStudents(): Promise<void> {
-    this.atRiskStudents.state = DataState.LOADING;
-    try {
-      const req: BasicRequest = {
-        url: this.apiClient.buildUrl('/api/v1/teacher/at-risk-students'),
-        headers: this.apiClient.buildHeaders(),
-      };
-      const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
-      if (resp === null) {
-        this.atRiskStudents.state = DataState.OFFLINE;
-        return;
-      }
-      if (resp.status === 200 && resp.body) {
-        const data = resp.body.data === null ? [] : resp.body.data as AtRiskStudent[];
-        this.atRiskStudents.data = data;
-        this.atRiskStudents.state = DataState.SUCCESS;
-        this.atRiskStudents.lastUpdatedAt = Date.now();
-        if (this.stats.data) {
-          this.stats.data.atRiskStudentCount = data.length;
-        }
-      }
-    } catch {
-      this.atRiskStudents.state = DataState.ERROR;
+    // No lane-level at-risk aggregate endpoint is live on W2. Student-detail can
+    // call /api/v1/analytics/student/{id}; dashboard must not fake a risk list.
+    this.atRiskStudents.data = [];
+    this.atRiskStudents.state = DataState.EMPTY;
+    this.atRiskStudents.errorMessage = TeacherUnsupportedBoundaries.DASHBOARD_TEACHER_SUMMARY;
+    this.atRiskStudents.lastUpdatedAt = Date.now();
+    if (this.stats.data) {
+      this.stats.data.atRiskStudentCount = 0;
     }
   }
 
   private async loadInterventions(): Promise<void> {
-    this.interventions.state = DataState.LOADING;
-    try {
-      const req: BasicRequest = {
-        url: this.apiClient.buildUrl('/api/v1/teacher/interventions'),
-        headers: this.apiClient.buildHeaders(),
-      };
-      const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
-      if (resp === null) {
-        this.interventions.state = DataState.OFFLINE;
-        return;
-      }
-      if (resp.status === 200 && resp.body) {
-        const data = resp.body.data === null ? [] : resp.body.data as Intervention[];
-        this.interventions.data = data;
-        this.interventions.state = DataState.SUCCESS;
-        this.interventions.lastUpdatedAt = Date.now();
-      }
-    } catch {
-      this.interventions.state = DataState.ERROR;
-    }
+    // Intervention list endpoint is absent on W2 live backend; do not show local fake entries.
+    this.interventions.data = [];
+    this.interventions.state = DataState.EMPTY;
+    this.interventions.errorMessage = TeacherUnsupportedBoundaries.DASHBOARD_TEACHER_SUMMARY;
+    this.interventions.lastUpdatedAt = Date.now();
   }
 }

@@ -24,16 +24,16 @@ const API_V1 = '/api/v1';
 
 export const TEACHER_ENDPOINTS = {
   // LMS — video upload (teacher only)
-  LMS_VIDEO_UPLOAD: `${API_V1}/lms/video-upload`,
+  LMS_VIDEO_UPLOAD: `${API_V1}/resources`,
 
   // LMS — exam session lookup
-  LMS_EXAM_SESSIONS_LOOKUP: (examId: string) => `${API_V1}/lms/exam/${examId}/sessions/lookup`,
+  LMS_EXAM_SESSIONS_LOOKUP: (taskId: string, studentId: string) => `${API_V1}/exam/sessions/lookup?task_id=${encodeURIComponent(taskId)}&student_id=${encodeURIComponent(studentId)}`,
 
   // Exam — delegate
-  EXAM_DELEGATE: (examId: string) => `${API_V1}/exam/${examId}/delegate`,
+  EXAM_DELEGATE: (examId: string) => `${API_V1}/exam/${examId}/grading/delegate`,
 
   // Exam — analytics
-  EXAM_ANALYTICS: (examId: string) => `${API_V1}/exam/${examId}/analytics`,
+  EXAM_ANALYTICS: (examId: string) => `${API_V1}/exam/${examId}/grading/overview`,
 
   // Exam — grading overview
   EXAM_GRADING_OVERVIEW: (examId: string) => `${API_V1}/exam/${examId}/grading/overview`,
@@ -59,7 +59,7 @@ export const TEACHER_ENDPOINTS = {
   EXAM_MONITOR_NOTIFY: (sessionId: string) => `${API_V1}/exam/${sessionId}/monitor/notify`,
 
   // Exam — monitor live
-  EXAM_MONITOR_LIVE: (taskId: string) => `${API_V1}/exam/monitor/${taskId}/live`,
+  EXAM_MONITOR_LIVE: (taskId: string, studentId: string) => `${API_V1}/exam/sessions/lookup?task_id=${encodeURIComponent(taskId)}&student_id=${encodeURIComponent(studentId)}`,
 
   // KG — materials list
   KG_MATERIALS: `${API_V1}/kg/materials`,
@@ -77,13 +77,13 @@ export const TEACHER_ENDPOINTS = {
   KG_UPLOAD_MATERIAL: `${API_V1}/kg/upload-material`,
 
   // Community — resources (list)
-  COMMUNITY_RESOURCES: `${API_V1}/community/resources`,
+  COMMUNITY_RESOURCES: `${API_V1}/resources`,
 
   // Community — resource detail
-  COMMUNITY_RESOURCE_DETAIL: (resourceId: string) => `${API_V1}/community/resources/${resourceId}`,
+  COMMUNITY_RESOURCE_DETAIL: (resourceId: string) => `${API_V1}/resources/${resourceId}`,
 
   // Community — review queue
-  COMMUNITY_RESOURCES_REVIEW_QUEUE: `${API_V1}/community/resources/review-queue`,
+  COMMUNITY_RESOURCES_REVIEW_QUEUE: `${API_V1}/resources/review-queue`,
 } as const;
 
 // ============================================================================
@@ -118,11 +118,11 @@ export class TeacherApiClient {
   }
 
   // P1: Exam sessions lookup
-  buildExamSessionsLookupRequest(examId: string): {
+  buildExamSessionsLookupRequest(taskId: string, studentId: string): {
     url: string; headers: Record<string, string>;
   } {
     return {
-      url: this.apiClient.buildUrl(TEACHER_ENDPOINTS.LMS_EXAM_SESSIONS_LOOKUP(examId)),
+      url: this.apiClient.buildUrl(TEACHER_ENDPOINTS.LMS_EXAM_SESSIONS_LOOKUP(taskId, studentId)),
       headers: this.apiClient.buildHeaders(),
     };
   }
@@ -228,11 +228,11 @@ export class TeacherApiClient {
   }
 
   // P2: Exam monitor live
-  buildExamMonitorLiveRequest(taskId: string): {
+  buildExamMonitorLiveRequest(taskId: string, studentId: string): {
     url: string; headers: Record<string, string>;
   } {
     return {
-      url: this.apiClient.buildUrl(TEACHER_ENDPOINTS.EXAM_MONITOR_LIVE(taskId)),
+      url: this.apiClient.buildUrl(TEACHER_ENDPOINTS.EXAM_MONITOR_LIVE(taskId, studentId)),
       headers: this.apiClient.buildHeaders({ 'Accept': 'text/event-stream' }),
     };
   }

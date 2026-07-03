@@ -3,6 +3,7 @@
 import { ApiClient } from '../../../common/ApiClient';
 import { TeacherTaskNewModel } from './TeacherTasksModel';
 import { TeacherTaskCreateBody } from '../TeacherTypes';
+import { TeacherUnsupportedBoundaries } from '../TeacherLiveContract';
 
 @Entry @Component
 struct TeacherTaskNewPage {
@@ -66,10 +67,11 @@ struct TeacherTaskNewPage {
         TextInput({ text: this.title, placeholder: 'Task title' }).onChange(v => this.title = v).width('100%').margin({ top: 4, bottom: 12 })
         Text('Type').fontSize(14).fontColor('#666')
         Row() {
-          ForEach(['assignment', 'quiz', 'video', 'document', 'report', 'exam'], (t: string) => {
+          ForEach(['assignment', 'quiz', 'video', 'document', 'report'], (t: string) => {
             Button(t).fontSize(12).type(this.type === t ? ButtonType.Normal : ButtonType.Capsule).onClick(() => this.type = t)
           })
         }.margin({ top: 4, bottom: 12 })
+        Text(TeacherUnsupportedBoundaries.TASK_EXAM_TYPE).fontSize(12).fontColor('#92400E').margin({ bottom: 8 })
         Text('Description').fontSize(14).fontColor('#666')
         TextArea({ text: this.description }).onChange(v => this.description = v).width('100%').height(100).margin({ top: 4, bottom: 12 })
         Text('Deadline').fontSize(14).fontColor('#666')

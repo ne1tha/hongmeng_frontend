@@ -16,6 +16,8 @@ struct TeacherTaskGradePage {
   @State isLoading: boolean = false;
   @State taskId: string = '';
   @State actionMessage: string = '';
+  @State scoreText: string = '0';
+  @State feedbackText: string = '';
 
   aboutToAppear(): void { this.loadData(); }
   async loadData(): Promise<void> {
@@ -24,12 +26,17 @@ struct TeacherTaskGradePage {
     this.isLoading = false;
   }
 
-  private submitSelectedGrade(): void {
+  private async submitSelectedGrade(): Promise<void> {
     if (this.model.selectedSubmission === null) {
       this.actionMessage = '请先选择一条提交记录。';
       return;
     }
-    this.actionMessage = `已提交 ${this.model.selectedSubmission.student_name} 的评分。`;
+    const score = Number(this.scoreText.trim());
+    this.actionMessage = '正在提交评分到后端 /api/v1/submissions/{submission_id}/grade ...';
+    const ok = await this.model.submitGrade(this.model.selectedSubmission.id, score, 100, this.feedbackText);
+    this.actionMessage = ok
+      ? `评分已由后端接受：${this.model.selectedSubmission.student_name}`
+      : '评分提交失败；未写入本地假成绩。';
   }
 
   build() {
@@ -68,9 +75,9 @@ struct TeacherTaskGradePage {
           Column() {
             Text(`Grading: ${this.model.selectedSubmission.student_name}`).fontSize(14).padding(8)
             // Native text area for code review (not Monaco — widget debt)
-            Text('Score:').fontSize(12)
-            // Score input would go here
-            Button('Submit Grade').onClick(() => { this.submitSelectedGrade(); })
+            TextInput({ text: this.scoreText, placeholder: 'Score 0-100' }).onChange(v => this.scoreText = v).width('100%').margin({ bottom: 6 })
+            TextInput({ text: this.feedbackText, placeholder: 'Feedback' }).onChange(v => this.feedbackText = v).width('100%').margin({ bottom: 6 })
+            Button('Submit backend grade').onClick(() => { this.submitSelectedGrade(); })
           }.padding(12).backgroundColor('#f8f9fa').width('100%')
         }
       }

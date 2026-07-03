@@ -11,6 +11,7 @@
 import { ApiClient, BasicRequest } from '../../../common/ApiClient';
 import { AuthClient } from '../../../common/AuthClient';
 import { DataState, AsyncPageState, TeacherCourseDTO, SectionDTO, SectionStudentDTO, MaterialDTO, defaultTeacherFilters, TeacherListFilters, copyAsyncPageState, copyTeacherListFilters, setTeacherListFilter, TeacherCourseCreateBody, TeacherCourseStatusBody, TeacherAttendanceMarkBody } from '../TeacherTypes';
+import { TeacherLiveEndpoints, TeacherUnsupportedBoundaries } from '../TeacherLiveContract';
 
 // ============================================================================
 // TeacherCoursesModel — course list page state
@@ -74,14 +75,23 @@ export class TeacherCoursesModel {
 
   /** Create a new course. */
   async createCourse(name: string, status: string = 'draft'): Promise<boolean> {
-    const body: TeacherCourseCreateBody = { name: name, status: status };
+    // W2 live contract: POST /courses accepts only { name }.
+    // If the teacher selected published, PATCH status after creation when an id is returned.
+    const body: Record<string, Object> = { name: name };
     const req: BasicRequest = {
-      url: this.apiClient.buildUrl('/api/v1/courses'),
+      url: this.apiClient.buildUrl(TeacherLiveEndpoints.COURSES),
       headers: this.apiClient.buildHeaders(),
     };
     try {
       const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, body);
       if (resp !== null && resp.status === 201) {
+        if (status === 'published' && resp.body !== null && resp.body.data !== null) {
+          const created = resp.body.data as Record<string, Object>;
+          const createdId = `${created['course_id'] || created['id'] || ''}`;
+          if (createdId.length > 0) {
+            await this.updateCourseStatus(createdId, 'published');
+          }
+        }
         await this.loadCourses();
         return true;
       }
@@ -95,7 +105,7 @@ export class TeacherCoursesModel {
   async updateCourseStatus(courseId: string, status: string): Promise<boolean> {
     const body: TeacherCourseStatusBody = { status: status };
     const req: BasicRequest = {
-      url: this.apiClient.buildUrl(`/api/v1/courses/${courseId}`),
+      url: this.apiClient.buildUrl(TeacherLiveEndpoints.COURSE_DETAIL(courseId)),
       headers: this.apiClient.buildHeaders(),
     };
     try {
@@ -109,7 +119,7 @@ export class TeacherCoursesModel {
   /** Delete a course. */
   async deleteCourse(courseId: string): Promise<boolean> {
     const req: BasicRequest = {
-      url: this.apiClient.buildUrl(`/api/v1/courses/${courseId}`),
+      url: this.apiClient.buildUrl(TeacherLiveEndpoints.COURSE_DETAIL(courseId)),
       headers: this.apiClient.buildHeaders(),
     };
     try {
@@ -198,7 +208,7 @@ export class TeacherCourseMaterialsModel {
     this.materials.state = DataState.LOADING;
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/courses/${courseId}/materials`),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.RESOURCES(courseId)),
         headers: this.apiClient.buildHeaders(),
       };
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
@@ -248,7 +258,7 @@ export class TeacherCourseSectionsModel {
     this.sections.state = DataState.LOADING;
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/courses/${courseId}/sections`),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.COURSE_SECTIONS(courseId)),
         headers: this.apiClient.buildHeaders(),
       };
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
@@ -310,7 +320,7 @@ export class TeacherCourseSectionDetailModel {
     this.section.state = DataState.LOADING;
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/courses/${courseId}/sections/${sectionId}`),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.SECTION_DETAIL(sectionId)),
         headers: this.apiClient.buildHeaders(),
       };
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
@@ -339,7 +349,7 @@ export class TeacherCourseSectionDetailModel {
     this.students.state = DataState.LOADING;
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/courses/${courseId}/sections/${sectionId}/students`),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.SECTION_ENROLLMENTS(sectionId)),
         headers: this.apiClient.buildHeaders(),
       };
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
@@ -383,40 +393,26 @@ export class TeacherCourseAttendanceModel {
   }
 
   async loadAttendance(courseId: string, sectionId: string): Promise<void> {
-    this.attendance.state = DataState.LOADING;
-    try {
-      const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/courses/${courseId}/sections/${sectionId}/attendance`),
-        headers: this.apiClient.buildHeaders(),
-      };
-      const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
-      if (resp === null) {
-        this.attendance.state = DataState.OFFLINE;
-        return;
-      }
-      if (resp.status === 200 && resp.body) {
-        this.attendance.data = resp.body.data === null ? null : resp.body.data as Record<string, string>;
-        this.attendance.state = this.attendance.data === null ? DataState.EMPTY : DataState.SUCCESS;
-        this.attendance.lastUpdatedAt = Date.now();
-      } else {
-        this.attendance.state = DataState.ERROR;
-        this.attendance.errorMessage = 'Failed to load attendance.';
-      }
-    } catch (_e) {
-      this.attendance.state = DataState.ERROR;
-      this.attendance.errorMessage = 'Network error loading attendance.';
-    }
+    void courseId;
+    void sectionId;
+    // W2 backend exposes attendance session create/checkin/close but no safe GET
+    // list endpoint in the live OpenAPI. Keep this explicit instead of faking rows.
+    this.attendance.data = null;
+    this.attendance.state = DataState.ERROR;
+    this.attendance.errorMessage = TeacherUnsupportedBoundaries.ATTENDANCE_RECORD_LIST;
+    this.attendance.retryCount += 1;
   }
 
   async markAttendance(courseId: string, sectionId: string, studentIds: string[], status: string): Promise<boolean> {
+    void courseId;
     const body: TeacherAttendanceMarkBody = { student_ids: studentIds, status: status };
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/courses/${courseId}/sections/${sectionId}/attendance`),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.SECTION_ATTENDANCE_SESSIONS(sectionId)),
         headers: this.apiClient.buildHeaders(),
       };
       const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, body);
-      return resp !== null && resp.status === 200;
+      return resp !== null && (resp.status === 200 || resp.status === 201);
     } catch {
       return false;
     }

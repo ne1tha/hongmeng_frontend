@@ -4,6 +4,7 @@
 import { ApiClient } from '../../../common/ApiClient';
 import { TeacherCourseAttendanceModel } from './TeacherCoursesModel';
 import { DataState } from '../TeacherTypes';
+import { TeacherUnsupportedBoundaries } from '../TeacherLiveContract';
 
 @Entry @Component
 struct TeacherCourseAttendancePage {
@@ -27,8 +28,8 @@ struct TeacherCourseAttendancePage {
       if (this.viewVersion < 0) { Text('') }
       Text('Attendance').fontSize(20).fontWeight(FontWeight.Bold).padding(16)
       Row() {
-        Button('Mark All Present').onClick(() => { this.actionMessage = '已将当前名单标记为全员出勤。'; });
-        Button('Mark All Absent').onClick(() => { this.actionMessage = '已将当前名单标记为全员缺勤。'; })
+        Button('Mark All Present').onClick(() => { this.actionMessage = TeacherUnsupportedBoundaries.ATTENDANCE_RECORD_LIST; });
+        Button('Mark All Absent').onClick(() => { this.actionMessage = TeacherUnsupportedBoundaries.ATTENDANCE_RECORD_LIST; })
       }.padding(8)
       if (this.actionMessage.length > 0) { Text(this.actionMessage).fontSize(13).fontColor('#1976D2').padding(8) }
       if (this.model.getState().state === DataState.SUCCESS) {
@@ -37,7 +38,8 @@ struct TeacherCourseAttendancePage {
             ListItem() { Text(`${entry[0]}: ${entry[1]}`).fontSize(14).padding(12) }
           })
         }.width('100%').layoutWeight(1)
-      } else { Text('Loading attendance...').fontSize(14).fontColor('#999').padding(16) }
+      } else if (this.model.getState().state === DataState.ERROR) { Text(this.model.getState().errorMessage || TeacherUnsupportedBoundaries.ATTENDANCE_RECORD_LIST).fontSize(14).fontColor('#e74c3c').padding(16) }
+      else { Text('Loading attendance...').fontSize(14).fontColor('#999').padding(16) }
     }.width('100%').height('100%')
   }
 }

@@ -4,6 +4,7 @@
 import { ApiClient } from '../../../common/ApiClient';
 import { TeacherCourseSectionsModel } from './TeacherCoursesModel';
 import { DataState, SectionDTO } from '../TeacherTypes';
+import { TeacherLiveEndpoints, teacherBackendActionMessage, teacherMissingIdMessage } from '../TeacherLiveContract';
 
 @Entry @Component
 struct TeacherCourseSectionsPage {
@@ -25,7 +26,7 @@ struct TeacherCourseSectionsPage {
   build() {
     Column() {
       if (this.viewVersion < 0) { Text('') }
-      Row() { Text('Sections').fontSize(20).fontWeight(FontWeight.Bold); Button('+ Add').onClick(() => { this.actionMessage = '已创建章节：数据结构 C 班。'; }) }
+      Row() { Text('Sections').fontSize(20).fontWeight(FontWeight.Bold); Button('+ Add').onClick(() => { this.actionMessage = this.courseId.length > 0 ? teacherBackendActionMessage('POST', TeacherLiveEndpoints.COURSE_SECTIONS(this.courseId)) : teacherMissingIdMessage('创建章节'); }) }
         .width('100%').justifyContent(FlexAlign.SpaceBetween).padding(16)
       if (this.actionMessage.length > 0) { Text(this.actionMessage).fontSize(13).fontColor('#1976D2').padding({ left: 16, right: 16, bottom: 8 }) }
       if (this.model.getState().state === DataState.EMPTY) { Text('No sections').fontSize(14).fontColor('#999').padding(16) }

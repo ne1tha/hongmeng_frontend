@@ -1,26 +1,27 @@
-// TeacherAnnouncementsPage.ets — native announcement management with local runtime data.
+// TeacherAnnouncementsPage.ets — explicit unsupported announcement boundary.
+
+import { TeacherUnsupportedBoundaries, teacherUnsupportedMessage } from '../TeacherLiveContract';
 
 @Entry
 @Component
 struct TeacherAnnouncementsPage {
   @State title: string = '';
-  @State announcements: string[] = ['考试调整到周五 14:00', '图算法讲义已上传', '本周答疑改为线上会议'];
-  @State statusMessage: string = '';
+  @State announcements: string[] = [];
+  @State statusMessage: string = TeacherUnsupportedBoundaries.ANNOUNCEMENTS;
 
   private publishAnnouncement(): void {
     const text = this.title.trim();
     if (text.length === 0) {
-      this.statusMessage = '请先填写公告标题。';
+      this.statusMessage = '请先填写公告标题；未发送请求。';
       return;
     }
-    this.announcements = [`${text} · 已发布`, ...this.announcements];
-    this.title = '';
-    this.statusMessage = `公告“${text}”已发布到当前班级。`;
+    this.statusMessage = teacherUnsupportedMessage('发布公告', TeacherUnsupportedBoundaries.ANNOUNCEMENTS);
   }
 
   build(): void {
     Column() {
       Text('Announcements').fontSize(22).fontWeight(FontWeight.Bold).margin({ bottom: 12 });
+      Text(TeacherUnsupportedBoundaries.ANNOUNCEMENTS).fontSize(12).fontColor('#92400E').margin({ bottom: 8 });
       TextInput({ text: this.title, placeholder: 'Announcement title' })
         .onChange((v: string) => { this.title = v; })
         .width('100%')
@@ -32,9 +33,9 @@ struct TeacherAnnouncementsPage {
       if (this.statusMessage.length > 0) {
         Text(this.statusMessage).fontSize(13).fontColor('#1976D2').margin({ bottom: 12 });
       }
-      ForEach(this.announcements, (item: string) => {
-        Text(item).fontSize(15).padding(10).width('100%').backgroundColor('#f6f8fb').margin({ bottom: 8 });
-      });
+      if (this.announcements.length === 0) {
+        Text('未展示本地假公告列表；等待课堂公告后端接入。').fontSize(14).fontColor('#666666').padding(10).width('100%').backgroundColor('#f6f8fb');
+      }
     }.padding(16).width('100%').height('100%');
   }
 }

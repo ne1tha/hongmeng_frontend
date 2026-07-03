@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
 // host-tests/teacherTests.ts — W2 Teacher Lane Host Tests
 //
 // Covers all 48 assigned row IDs from row-slice.json:
@@ -75,10 +78,10 @@ const ALL_TEACHER_ROUTES = [...TEACHER_ROUTES_P1, ...TEACHER_ROUTES_P2];
 // --- Teacher API endpoints (19 rows) ---
 const API_V1 = '/api/v1';
 const TEACHER_ENDPOINTS = {
-  LMS_VIDEO_UPLOAD: `${API_V1}/lms/video-upload`,
-  LMS_EXAM_SESSIONS_LOOKUP: (examId: string) => `${API_V1}/lms/exam/${examId}/sessions/lookup`,
-  EXAM_DELEGATE: (examId: string) => `${API_V1}/exam/${examId}/delegate`,
-  EXAM_ANALYTICS: (examId: string) => `${API_V1}/exam/${examId}/analytics`,
+  LMS_VIDEO_UPLOAD: `${API_V1}/resources`,
+  LMS_EXAM_SESSIONS_LOOKUP: (taskId: string, studentId: string) => `${API_V1}/exam/sessions/lookup?task_id=${encodeURIComponent(taskId)}&student_id=${encodeURIComponent(studentId)}`,
+  EXAM_DELEGATE: (examId: string) => `${API_V1}/exam/${examId}/grading/delegate`,
+  EXAM_ANALYTICS: (examId: string) => `${API_V1}/exam/${examId}/grading/overview`,
   EXAM_GRADING_OVERVIEW: (examId: string) => `${API_V1}/exam/${examId}/grading/overview`,
   EXAM_GRADING_PUBLISH: (examId: string) => `${API_V1}/exam/${examId}/grading/publish`,
   EXAM_GRADING_QUESTION_GRADE: (examId: string, questionId: string) => `${API_V1}/exam/${examId}/grading/question/${questionId}/grade`,
@@ -86,15 +89,15 @@ const TEACHER_ENDPOINTS = {
   EXAM_MONITOR_EXTEND: (sessionId: string) => `${API_V1}/exam/${sessionId}/monitor/extend`,
   EXAM_MONITOR_FORCE_SUBMIT: (sessionId: string) => `${API_V1}/exam/${sessionId}/monitor/force-submit`,
   EXAM_MONITOR_NOTIFY: (sessionId: string) => `${API_V1}/exam/${sessionId}/monitor/notify`,
-  EXAM_MONITOR_LIVE: (taskId: string) => `${API_V1}/exam/monitor/${taskId}/live`,
+  EXAM_MONITOR_LIVE: (taskId: string, studentId: string) => `${API_V1}/exam/sessions/lookup?task_id=${encodeURIComponent(taskId)}&student_id=${encodeURIComponent(studentId)}`,
   KG_MATERIALS: `${API_V1}/kg/materials`,
   KG_NODES: `${API_V1}/kg/nodes`,
   KG_REVIEW_QUEUE: `${API_V1}/kg/review-queue`,
   KG_STATUS: (trackId: string) => `${API_V1}/kg/status/${trackId}`,
   KG_UPLOAD_MATERIAL: `${API_V1}/kg/upload-material`,
-  COMMUNITY_RESOURCES: `${API_V1}/community/resources`,
-  COMMUNITY_RESOURCE_DETAIL: (resourceId: string) => `${API_V1}/community/resources/${resourceId}`,
-  COMMUNITY_RESOURCES_REVIEW_QUEUE: `${API_V1}/community/resources/review-queue`,
+  COMMUNITY_RESOURCES: `${API_V1}/resources`,
+  COMMUNITY_RESOURCE_DETAIL: (resourceId: string) => `${API_V1}/resources/${resourceId}`,
+  COMMUNITY_RESOURCES_REVIEW_QUEUE: `${API_V1}/resources/review-queue`,
 };
 
 // --- API Client stub for testing (shape validation only) ---
@@ -134,6 +137,10 @@ function assertEq<T>(actual: T, expected: T, label: string): void {
 
 function countBy<T>(items: T[], predicate: (item: T) => boolean): number {
   return items.filter(predicate).length;
+}
+
+function readSource(rel: string): string {
+  return fs.readFileSync(path.join(process.cwd(), rel), 'utf8');
 }
 
 // ============================================================================
@@ -237,25 +244,25 @@ console.log('\n=== Teacher API Request Shape Tests ===\n');
   // P1: Video upload
   {
     const url = api.buildUrl(TEACHER_ENDPOINTS.LMS_VIDEO_UPLOAD);
-    assert(url.endsWith('/api/v1/lms/video-upload'), 'LMS_VIDEO_UPLOAD path correct');
+    assert(url.endsWith('/api/v1/resources'), 'LMS_VIDEO_UPLOAD maps to live /resources upload path');
   }
 
   // P1: Exam sessions lookup
   {
-    const url = api.buildUrl(TEACHER_ENDPOINTS.LMS_EXAM_SESSIONS_LOOKUP('exam-123'));
-    assert(url.endsWith('/api/v1/lms/exam/exam-123/sessions/lookup'), 'EXAM_SESSIONS_LOOKUP path correct');
+    const url = api.buildUrl(TEACHER_ENDPOINTS.LMS_EXAM_SESSIONS_LOOKUP('task-123', 'student-456'));
+    assert(url.includes('/api/v1/exam/sessions/lookup?task_id=task-123&student_id=student-456'), 'EXAM_SESSIONS_LOOKUP query path correct');
   }
 
   // P1: Exam delegate
   {
     const url = api.buildUrl(TEACHER_ENDPOINTS.EXAM_DELEGATE('exam-123'));
-    assert(url.endsWith('/api/v1/exam/exam-123/delegate'), 'EXAM_DELEGATE path correct');
+    assert(url.endsWith('/api/v1/exam/exam-123/grading/delegate'), 'EXAM_DELEGATE grading path correct');
   }
 
   // P2: Exam analytics
   {
     const url = api.buildUrl(TEACHER_ENDPOINTS.EXAM_ANALYTICS('exam-456'));
-    assert(url.endsWith('/api/v1/exam/exam-456/analytics'), 'EXAM_ANALYTICS path correct');
+    assert(url.endsWith('/api/v1/exam/exam-456/grading/overview'), 'EXAM_ANALYTICS uses live grading overview fallback');
   }
 
   // P2: Exam grading overview
@@ -302,8 +309,8 @@ console.log('\n=== Teacher API Request Shape Tests ===\n');
 
   // P2: Exam monitor live
   {
-    const url = api.buildUrl(TEACHER_ENDPOINTS.EXAM_MONITOR_LIVE('task-1'));
-    assert(url.includes('/exam/monitor/task-1/live'), 'MONITOR_LIVE path correct');
+    const url = api.buildUrl(TEACHER_ENDPOINTS.EXAM_MONITOR_LIVE('task-1', 'student-1'));
+    assert(url.includes('/exam/sessions/lookup?task_id=task-1&student_id=student-1'), 'MONITOR_LIVE uses live sessions lookup fallback');
   }
 
   // P1: KG materials
@@ -339,19 +346,19 @@ console.log('\n=== Teacher API Request Shape Tests ===\n');
   // P1: Community resources
   {
     const url = api.buildUrl(TEACHER_ENDPOINTS.COMMUNITY_RESOURCES);
-    assert(url.includes('/api/v1/community/resources'), 'COMMUNITY_RESOURCES path correct');
+    assert(url.endsWith('/api/v1/resources'), 'COMMUNITY_RESOURCES maps to live /resources path');
   }
 
   // P1: Community resource detail
   {
     const url = api.buildUrl(TEACHER_ENDPOINTS.COMMUNITY_RESOURCE_DETAIL('res-1'));
-    assert(url.endsWith('/api/v1/community/resources/res-1'), 'RESOURCE_DETAIL path correct');
+    assert(url.endsWith('/api/v1/resources/res-1'), 'RESOURCE_DETAIL path correct');
   }
 
   // P1: Community review queue
   {
     const url = api.buildUrl(TEACHER_ENDPOINTS.COMMUNITY_RESOURCES_REVIEW_QUEUE);
-    assert(url.includes('/community/resources/review-queue'), 'REVIEW_QUEUE path correct');
+    assert(url.includes('/api/v1/resources/review-queue'), 'REVIEW_QUEUE path retained but marked unsupported in contract');
   }
 }
 
@@ -497,6 +504,64 @@ console.log('\n=== Widget Debt Tests ===\n');
   const p2WidgetDebt = ['teacherKnowledgeGraphEdit', 'teacherKnowledgeGraphReview'];
   const p2WidgetCount = TEACHER_ROUTES_P2.filter(r => p2WidgetDebt.includes(r.id)).length;
   assertEq(p2WidgetCount, 2, '2 P2 routes with widget debt');
+}
+
+
+// ============================================================================
+// Tests: Contract-backed data and unsupported-boundary markers
+// ============================================================================
+
+console.log('\n=== Teacher Contract-Backed Boundary Tests ===\n');
+
+{
+  const contract = readSource('entry/src/main/ets/features/teacher/TeacherLiveContract.ets');
+  assert(contract.includes('TeacherLiveEndpoints'), 'TeacherLiveContract centralizes live endpoint helpers');
+  assert(contract.includes('TeacherUnsupportedBoundaries'), 'TeacherLiveContract centralizes unsupported backend gaps');
+  assert(contract.includes('POLL_REALTIME'), 'poll unsupported boundary is explicit');
+  assert(contract.includes('ANNOUNCEMENTS'), 'announcement unsupported boundary is explicit');
+  assert(contract.includes('KNOWLEDGE_GRAPH_EDIT'), 'KG unsupported boundary is explicit');
+  assert(contract.includes('EXAM_PASSKEY_PROCTORING'), 'exam passkey/proctoring gap is explicit');
+  assert(contract.includes('TASK_EXAM_TYPE'), 'exam task creation schema gap is explicit');
+}
+
+{
+  const livePages = [
+    'entry/src/main/ets/features/teacher/exams/TeacherExamsGeneratePage.ets',
+    'entry/src/main/ets/features/teacher/exams/TeacherExamsGradePage.ets',
+    'entry/src/main/ets/features/teacher/exams/TeacherExamsMonitorPage.ets',
+    'entry/src/main/ets/features/teacher/grades/TeacherGradesPage.ets',
+    'entry/src/main/ets/features/teacher/question-banks/TeacherQuestionBanksPage.ets',
+    'entry/src/main/ets/features/teacher/question-banks/TeacherQuestionBankDetailPage.ets',
+    'entry/src/main/ets/features/teacher/students/TeacherStudentDetailPage.ets',
+  ];
+  for (const rel of livePages) {
+    const text = readSource(rel);
+    assert(text.includes('TeacherLiveEndpoints'), `${rel} uses centralized live endpoints`);
+    assert(text.includes('sendHttpRequest'), `${rel} contains real backend request path`);
+    assert(text.includes('未') || text.includes('失败') || text.includes('Missing') || text.includes('teacherMissingIdMessage'), `${rel} has finite failure/unsupported feedback`);
+  }
+}
+
+{
+  const unsupportedPages = [
+    'entry/src/main/ets/features/teacher/knowledge-graph/TeacherKnowledgeGraphEditPage.ets',
+    'entry/src/main/ets/features/teacher/knowledge-graph/TeacherKnowledgeGraphReviewPage.ets',
+    'entry/src/main/ets/features/teacher/poll/TeacherPollPage.ets',
+    'entry/src/main/ets/features/teacher/announcements/TeacherAnnouncementsPage.ets',
+  ];
+  for (const rel of unsupportedPages) {
+    const text = readSource(rel);
+    assert(text.includes('TeacherUnsupportedBoundaries'), `${rel} imports explicit unsupported boundary`);
+    assert(text.includes('本地假') || text.includes('not live') || text.includes('unsupported'), `${rel} refuses fake local success`);
+  }
+}
+
+{
+  const modelText = readSource('entry/src/main/ets/features/teacher/courses/TeacherCoursesModel.ets');
+  assert(modelText.includes('TeacherLiveEndpoints.RESOURCES(courseId)'), 'course materials use live /resources?course_id path');
+  assert(modelText.includes('TeacherLiveEndpoints.SECTION_DETAIL(sectionId)'), 'section detail uses live /sections/{section_id} path');
+  assert(modelText.includes('TeacherLiveEndpoints.SECTION_ENROLLMENTS(sectionId)'), 'section students use live /sections/{section_id}/enrollments path');
+  assert(modelText.includes('TeacherUnsupportedBoundaries.ATTENDANCE_RECORD_LIST'), 'attendance list gap is explicit');
 }
 
 // ============================================================================
