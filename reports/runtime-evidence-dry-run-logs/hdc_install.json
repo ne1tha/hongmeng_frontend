@@ -1,0 +1,10 @@
+{
+  "name": "hdc_install",
+  "status": "DRY_RUN",
+  "command": "<hdc> install /mnt/nvme/harmonyos-worktrees/w4-http-runtime-20260703-0340/entry/build/default/outputs/default/entry-default-signed.hap",
+  "startedAt": "2026-07-03T02:44:53.376Z",
+  "endedAt": "2026-07-03T02:44:53.376Z",
+  "stdout": "",
+  "stderr": "",
+  "exitCode": null
+}

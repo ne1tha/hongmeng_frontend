@@ -1,0 +1,118 @@
+
+=== Teacher Route Registration Tests ===
+
+  PASS: 16 P1 teacher routes defined
+  PASS: 12 P2/deferred teacher routes defined
+  PASS: 28 total teacher route rows accounted for
+  PASS: all route IDs are unique
+  PASS: all P1 routes require minimum TEACHER role
+  PASS: all P1 routes require authentication
+  PASS: all P2 routes require minimum TEACHER role
+  PASS: all P2 routes require authentication
+  PASS: 4+ routes shown in navigation, got 5
+  PASS: dashboard is in nav
+  PASS: courses is in nav
+  PASS: tasks is in nav
+  PASS: resources is in nav
+
+=== Teacher Role Guard Tests ===
+
+  PASS: teacher can access all TEACHER routes when authenticated
+  PASS: teacher without auth cannot access any TEACHER route
+  PASS: student cannot access any TEACHER route
+  PASS: anonymous cannot access any TEACHER route
+  PASS: admin can access all TEACHER routes
+  PASS: teacher can access teacher-level
+  PASS: teacher can access student-level
+  PASS: teacher cannot access admin-level
+  PASS: student cannot access teacher-level
+
+=== Teacher API Request Shape Tests ===
+
+  PASS: LMS_VIDEO_UPLOAD path correct
+  PASS: EXAM_SESSIONS_LOOKUP path correct
+  PASS: EXAM_DELEGATE path correct
+  PASS: EXAM_ANALYTICS path correct
+  PASS: GRADING_OVERVIEW path correct
+  PASS: GRADING_PUBLISH path correct
+  PASS: QUESTION_GRADE path correct
+  PASS: QUESTION_SUBMISSIONS path correct
+  PASS: MONITOR_EXTEND path correct
+  PASS: FORCE_SUBMIT path correct
+  PASS: MONITOR_NOTIFY path correct
+  PASS: MONITOR_LIVE path correct
+  PASS: KG_MATERIALS path correct
+  PASS: KG_NODES path correct
+  PASS: KG_REVIEW_QUEUE path correct
+  PASS: KG_STATUS path correct
+  PASS: KG_UPLOAD path correct
+  PASS: COMMUNITY_RESOURCES path correct
+  PASS: RESOURCE_DETAIL path correct
+  PASS: REVIEW_QUEUE path correct
+
+=== Teacher API Auth/Header Tests ===
+
+  PASS: no Authorization header without token
+  PASS: Bearer token injected in headers
+  PASS: Content-Type is application/json
+  PASS: Accept is application/json
+
+=== Row Count Coverage Tests ===
+
+  PASS: 28 routes + 19 APIs = 47 (1 shared row: api-kg-nodes counted once)
+  PASS: route teacherDashboard starts with 'teacher'
+  PASS: route teacherCourses starts with 'teacher'
+  PASS: route teacherCourseDetail starts with 'teacher'
+  PASS: route teacherCourseMaterials starts with 'teacher'
+  PASS: route teacherCourseSections starts with 'teacher'
+  PASS: route teacherCourseSectionDetail starts with 'teacher'
+  PASS: route teacherCourseAttendance starts with 'teacher'
+  PASS: route teacherCourseNew starts with 'teacher'
+  PASS: route teacherTasks starts with 'teacher'
+  PASS: route teacherTaskDetail starts with 'teacher'
+  PASS: route teacherTaskEdit starts with 'teacher'
+  PASS: route teacherTaskGrade starts with 'teacher'
+  PASS: route teacherTaskNew starts with 'teacher'
+  PASS: route teacherResources starts with 'teacher'
+  PASS: route teacherResourcesReview starts with 'teacher'
+  PASS: route teacherResourcesUpload starts with 'teacher'
+  PASS: route teacherAnnouncements starts with 'teacher'
+  PASS: route teacherExamsGenerate starts with 'teacher'
+  PASS: route teacherExamsAnalytics starts with 'teacher'
+  PASS: route teacherExamsGrade starts with 'teacher'
+  PASS: route teacherExamsMonitor starts with 'teacher'
+  PASS: route teacherGrades starts with 'teacher'
+  PASS: route teacherKnowledgeGraphEdit starts with 'teacher'
+  PASS: route teacherKnowledgeGraphReview starts with 'teacher'
+  PASS: route teacherPoll starts with 'teacher'
+  PASS: route teacherQuestionBanks starts with 'teacher'
+  PASS: route teacherQuestionBankDetail starts with 'teacher'
+  PASS: route teacherStudentDetail starts with 'teacher'
+  PASS: 20 API row IDs defined (note: api-lms-exam-monitor-extend is P1, others mixed)
+  PASS: 16 P1 route rows
+  PASS: 12 P2/deferred route rows
+
+=== State Pattern Tests ===
+
+  PASS: 6 data states defined (IDLE, LOADING, SUCCESS, EMPTY, ERROR, OFFLINE)
+  PASS: IDLE state initial shape
+  PASS: IDLE has null data
+  PASS: IDLE has 0 retries
+  PASS: LOADING state shape
+  PASS: ERROR state has message
+  PASS: ERROR state tracks retry count
+  PASS: EMPTY state has empty array
+  PASS: EMPTY state has timestamp
+
+=== Widget Debt Tests ===
+
+  PASS: 4 routes with high-risk widget dependencies (Monaco/G6)
+  PASS: 2 P1 routes with widget debt
+  PASS: 2 P2 routes with widget debt
+
+=== Results ===
+
+  Passed: 90
+  Failed: 0
+
+  All teacher lane tests PASSED (shape_validated_host_static).

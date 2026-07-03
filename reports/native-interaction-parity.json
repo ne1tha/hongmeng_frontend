@@ -1,0 +1,15 @@
+{
+  "artifact_type": "native_interaction_parity_static_report",
+  "evidence_level": "native_interaction_shape_static",
+  "claim_ceiling": "not_emulator_runtime_or_full_parity",
+  "mapped_pages": 67,
+  "interactive_pages": 67,
+  "residual_rows": [],
+  "runtime_evidence": {
+    "hap_build": false,
+    "hdc_install": false,
+    "emulator_launch": false,
+    "hot_start": false,
+    "app_runtime_backend_call": false
+  }
+}

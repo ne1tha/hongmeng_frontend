@@ -1,0 +1,21 @@
+{
+  "artifact_type": "api_direct_backend_parity_report",
+  "evidence_level": "method_level_mapping_static",
+  "claim_ceiling": "not_runtime_backend_call_or_full_parity",
+  "counts": {
+    "webApiRouteHandlers": 58,
+    "byStatus": {
+      "DIRECT_BACKEND_BUILDER": 49,
+      "NATIVE_SESSION_LOCAL": 2,
+      "MOBILE_BACKEND_ADAPTER_READY": 5,
+      "MOBILE_LOCAL_ADAPTER": 1,
+      "WEB_ONLY_NO_MOBILE_EQUIVALENT": 1
+    }
+  },
+  "blockers": [],
+  "runtime_evidence": {
+    "app_runtime_backend_call": false,
+    "emulator_launch": false,
+    "backend_adapter_unit_tests": true
+  }
+}

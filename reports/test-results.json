@@ -1,8 +1,8 @@
 {
-  "artifact_type": "poc_test_results",
-  "task_id": "task-002-minimal-harmonyos-poc-20260630",
-  "workspace": "/mnt/nvme/harmonyos-next-minimal-poc",
-  "timestamp": "2026-06-30T10:10:40Z",
+  "artifact_type": "integrated_harmonyos_test_results",
+  "task_id": "W5-INTEGRATED-HOST-STATIC-PARITY-GUARD",
+  "workspace": "/mnt/c/users/23242/desktop/my_project/shixun2",
+  "timestamp": "2026-07-03T12:09:06Z",
   "toolchain": {
     "status": "TOOLCHAIN_MISSING",
     "hvigor": false,
@@ -11,20 +11,38 @@
     "deveco_studio": false
   },
   "host_tests": {
-    "passed": true,
-    "runner": "npx tsx"
+    "passed": false,
+    "runner": "npx tsx",
+    "files": [
+      "adminTests.ts",
+      "apiClient.ts",
+      "apiDirectBackendParity.ts",
+      "authClient.ts",
+      "foundationTests.ts",
+      "mockDataMode.ts",
+      "nativeInteractionParity.ts",
+      "productAppShell.ts",
+      "runtimeEvidenceRunner.ts",
+      "runtimeRouteRegistration.ts",
+      "studentLaneTests.ts",
+      "studentRuntimeSmoke.ts",
+      "teacherTests.ts",
+      "webParityCoverage.ts",
+      "widgetTests.ts"
+    ]
   },
   "static_checks": {
     "passed": true,
-    "required_files_count": 14,
+    "required_files_count": 107,
     "missing_files": [],
     "schema_errors": []
   },
   "overall": {
-    "host_tests_pass": true,
+    "host_tests_pass": false,
     "static_checks_pass": true,
     "toolchain_ready": false,
     "dev_eco_build_not_attempted": true,
-    "real_device_validation_not_done": true
+    "real_device_validation_not_done": true,
+    "evidence_level": "shape_validated_host_static"
   }
 }

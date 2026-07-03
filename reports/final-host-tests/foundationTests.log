@@ -1,0 +1,87 @@
+
+=== Base URL Override / No Hard-Coded 10.0.2.2 Tests ===
+
+  PASS: default config is placeholder
+  PASS: default is NOT an Android emulator convention
+  PASS: default URL is NOT 10.0.2.2
+  PASS: 10.0.2.2 detected as Android emulator convention
+  PASS: 10.0.2.2 detected as placeholder (not verified)
+  PASS: build config sets source correctly
+  PASS: real URL is not placeholder
+  PASS: real URL is not Android convention
+  PASS: runtime config sets source
+  PASS: user URL is not placeholder
+  PASS: emulator evidence source
+  PASS: emulator evidence marks URL as verified
+  PASS: verifiedAt timestamp set
+
+=== API Contract Drift Snapshot / Checklist Tests ===
+
+  PASS: initial drift report is NOT_CHECKED
+  PASS: unchecked count > 0 initially
+  PASS: zero matches initially
+  PASS: zero blocking initially
+  PASS: MATCH status defined
+  PASS: FIELD_ADDED status defined
+  PASS: NOT_CHECKED status defined
+
+=== Passkey Spike Is Not Completion Tests ===
+
+  PASS: NOT_CHECKED → not complete
+  PASS: NOT_CHECKED is not an exception (yet)
+  PASS: IMPLEMENTED → complete
+  PASS: IMPLEMENTED does not need exception
+  PASS: PLATFORM_NOT_SUPPORTED → not complete
+  PASS: PLATFORM_NOT_SUPPORTED requires explicit exception
+  PASS: BLOCKED → not complete
+  PASS: BLOCKED requires explicit exception
+
+=== ErrorMapper Integration Tests ===
+
+  PASS: network error source
+  PASS: network error → full_screen
+  PASS: network errors should retry
+  PASS: bridge error source
+  PASS: bridge load fail → full_screen
+  PASS: secure store error source
+  PASS: secure store error → banner
+  PASS: secure store error should NOT retry
+  PASS: security violation → full_screen
+  PASS: security violation should NOT retry
+
+=== Navigation Shell / Role Guard Tests ===
+
+  PASS: admin can access student route
+  PASS: teacher can access student route
+  PASS: student can access student route
+  PASS: anonymous cannot access student route
+  PASS: student cannot access admin route
+  PASS: student cannot access admin route
+  PASS: admin can access admin route
+  PASS: anonymous can access public route
+  PASS: student without auth cannot access auth route
+  PASS: student with auth can access auth route
+
+=== TokenStore Lifecycle Tests ===
+
+
+=== Emulator Host Network Configuration Tests ===
+
+  PASS: 10.0.2.2 flagged
+  PASS: 10.0.2.2 counted as placeholder
+  PASS: 10.0.2.x subnet flagged
+  PASS: store is available
+  PASS: saveTokens succeeds
+  PASS: access token retrieved
+  PASS: refresh token retrieved
+  PASS: session meta retrieved
+  PASS: access token cleared
+  PASS: refresh token cleared
+  PASS: unavailable store reports correctly
+  PASS: save returns false when unavailable
+  PASS: get returns null when unavailable
+
+=== Results ===
+
+  Passed: 61
+  Failed: 0

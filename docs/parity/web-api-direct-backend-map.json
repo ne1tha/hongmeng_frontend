@@ -1,0 +1,1369 @@
+{
+  "artifact_type": "web_api_direct_backend_parity_map",
+  "schema_version": "1.0",
+  "claim_ceiling": "method_level_mapping_static_plus_backend_adapter_unit_tests_until_deveco_emulator_runtime",
+  "counts": {
+    "webApiRouteHandlers": 58,
+    "byStatus": {
+      "DIRECT_BACKEND_BUILDER": 49,
+      "NATIVE_SESSION_LOCAL": 2,
+      "MOBILE_BACKEND_ADAPTER_READY": 5,
+      "MOBILE_LOCAL_ADAPTER": 1,
+      "WEB_ONLY_NO_MOBILE_EQUIVALENT": 1
+    }
+  },
+  "entries": [
+    {
+      "webRoute": "/api/admin/audit-log",
+      "webFile": "app/api/admin/audit-log/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/admin/audit-log",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/admin/audit-log"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/admin/stats",
+      "webFile": "app/api/admin/stats/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/admin/stats",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/admin/stats"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/admin/users",
+      "webFile": "app/api/admin/users/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/admin/users",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/admin/users"
+        },
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/admin/users"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/admin/users/[id]",
+      "webFile": "app/api/admin/users/[id]/route.ts",
+      "methods": [
+        "DELETE",
+        "GET"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/admin/users/{id}",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "DELETE",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/admin/users/{id}"
+        },
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/admin/users/{id}"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/admin/users/[id]/reset-password",
+      "webFile": "app/api/admin/users/[id]/reset-password/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/admin/users/{id}/reset-password",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/admin/users/{id}/reset-password"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/admin/users/[id]/role",
+      "webFile": "app/api/admin/users/[id]/role/route.ts",
+      "methods": [
+        "PATCH"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/admin/users/{id}/role",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "PATCH",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/admin/users/{id}/role"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/admin/users/[id]/status",
+      "webFile": "app/api/admin/users/[id]/status/route.ts",
+      "methods": [
+        "PATCH"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/admin/users/{id}/status",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "PATCH",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/admin/users/{id}/status"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/ai-tutor/health",
+      "webFile": "app/api/ai-tutor/health/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "ai-tutor",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/health",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/health"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/ai-tutor/misconception/diagnose",
+      "webFile": "app/api/ai-tutor/misconception/diagnose/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "ai-tutor",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/misconception/diagnose",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/misconception/diagnose"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/2fa-verify",
+      "webFile": "app/api/auth/2fa-verify/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/auth/2fa/verify",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/auth/2fa/verify"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/courses",
+      "webFile": "app/api/auth/courses/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/courses?status=published",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/courses?status=published"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/forgot-password",
+      "webFile": "app/api/auth/forgot-password/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/auth/forgot-password",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/auth/forgot-password"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/login",
+      "webFile": "app/api/auth/login/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/auth/login",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/auth/login"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/logout",
+      "webFile": "app/api/auth/logout/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "local-session",
+      "nativeCoverageStatus": "NATIVE_SESSION_LOCAL",
+      "backendPathPattern": "Clear TokenStore/session and navigate to auth login; no backend call required.",
+      "nativeBuilder": "Clear TokenStore/session and navigate to auth login; no backend call required.",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "native_session_local",
+          "target": "Clear TokenStore/session and navigate to auth login; no backend call required."
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/onboarding",
+      "webFile": "app/api/auth/onboarding/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/students/me/profile",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/students/me/profile"
+        }
+      ],
+      "serverCredentialMarkers": [
+        "cookies()"
+      ],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/onboarding-complete",
+      "webFile": "app/api/auth/onboarding-complete/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "local-session",
+      "nativeCoverageStatus": "NATIVE_SESSION_LOCAL",
+      "backendPathPattern": "Set native onboarding-complete flag after profile save; no backend call required.",
+      "nativeBuilder": "Set native onboarding-complete flag after profile save; no backend call required.",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "native_session_local",
+          "target": "Set native onboarding-complete flag after profile save; no backend call required."
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/passkey/login-options",
+      "webFile": "app/api/auth/passkey/login-options/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/auth/passkey/login-options",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/auth/passkey/login-options"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/passkey/login-verify",
+      "webFile": "app/api/auth/passkey/login-verify/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/auth/passkey/login-verify",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/auth/passkey/login-verify"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/refresh",
+      "webFile": "app/api/auth/refresh/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/auth/refresh",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/auth/refresh"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/register",
+      "webFile": "app/api/auth/register/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/auth/register",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/auth/register"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/reset-password",
+      "webFile": "app/api/auth/reset-password/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/auth/reset-password",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/auth/reset-password"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/send-verification-email",
+      "webFile": "app/api/auth/send-verification-email/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/auth/send-verification-email",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/auth/send-verification-email"
+        }
+      ],
+      "serverCredentialMarkers": [
+        "cookies()"
+      ],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/auth/verify-email",
+      "webFile": "app/api/auth/verify-email/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/auth/verify-email",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/auth/verify-email"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/community/health",
+      "webFile": "app/api/community/health/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "community",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/health",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/health"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/community/resources",
+      "webFile": "app/api/community/resources/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "backendService": "lms-core/resources",
+      "nativeCoverageStatus": "MOBILE_BACKEND_ADAPTER_READY",
+      "backendPathPattern": "GET /api/v1/resources direct; POST /api/v1/resources uses existing lms-core backend multipart upload adapter, so phone never signs OBS credentials.",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest for GET; backend multipart adapter for POST",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/resources",
+          "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+          "serverCredentialMarkers": [],
+          "blockerId": "",
+          "reason": "Read-only resource listing can call backend directly with bearer auth and query params."
+        },
+        {
+          "method": "POST",
+          "nativeCall": "backend_multipart_resource_upload",
+          "target": "/api/v1/resources",
+          "nativeCoverageStatus": "MOBILE_BACKEND_ADAPTER_READY",
+          "serverCredentialMarkers": [
+            "OBS_ACCESS_KEY_ID",
+            "OBS_SECRET_ACCESS_KEY",
+            "createHmac"
+          ],
+          "blockerId": "",
+          "reason": "lms-core POST /api/v1/resources accepts multipart file upload and stores server-side resource metadata; mobile does not receive OBS credentials."
+        }
+      ],
+      "serverCredentialMarkers": [
+        "OBS_ACCESS_KEY_ID",
+        "OBS_SECRET_ACCESS_KEY",
+        "createHmac"
+      ],
+      "blockerId": "",
+      "runtimeEvidence": "backend_unit_existing_resource_upload_plus_pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/community/resources/[resourceId]",
+      "webFile": "app/api/community/resources/[resourceId]/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "community",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/resources/{resourceId}",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/resources/{resourceId}"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/community/resources/review-queue",
+      "webFile": "app/api/community/resources/review-queue/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "community",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/resources/review-queue",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/resources/review-queue"
+        }
+      ],
+      "serverCredentialMarkers": [
+        "cookies()"
+      ],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/exam/[id]/analytics",
+      "webFile": "app/api/exam/[id]/analytics/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/exam/{id}/analytics",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/{id}/analytics"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/exam/[id]/delegate",
+      "webFile": "app/api/exam/[id]/delegate/route.ts",
+      "methods": [
+        "DELETE",
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/exam/{id}/delegate",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "DELETE",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/{id}/delegate"
+        },
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/{id}/delegate"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/exam/[id]/grading/overview",
+      "webFile": "app/api/exam/[id]/grading/overview/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/exam/{id}/grading/overview",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/{id}/grading/overview"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/exam/[id]/grading/publish",
+      "webFile": "app/api/exam/[id]/grading/publish/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/exam/{id}/grading/publish",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/{id}/grading/publish"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/exam/[id]/grading/question/[questionId]/grade",
+      "webFile": "app/api/exam/[id]/grading/question/[questionId]/grade/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/exam/{id}/grading/question/{questionId}/grade",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/{id}/grading/question/{questionId}/grade"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/exam/[id]/grading/question/[questionId]/submissions",
+      "webFile": "app/api/exam/[id]/grading/question/[questionId]/submissions/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/exam/{id}/grading/question/{questionId}/submissions",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/{id}/grading/question/{questionId}/submissions"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/exam/[id]/reflection",
+      "webFile": "app/api/exam/[id]/reflection/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/exam/{id}/reflection",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/{id}/reflection"
+        },
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/{id}/reflection"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/exam/monitor/[taskId]/live",
+      "webFile": "app/api/exam/monitor/[taskId]/live/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lms-core/mobile-adapters",
+      "nativeCoverageStatus": "MOBILE_BACKEND_ADAPTER_READY",
+      "backendPathPattern": "GET /api/v1/exam/monitor/{taskId}/live streams backend exam session progress as SSE instead of Web mock data.",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/monitor/{taskId}/live",
+          "nativeCoverageStatus": "MOBILE_BACKEND_ADAPTER_READY",
+          "serverCredentialMarkers": [],
+          "blockerId": "",
+          "reason": "lms-core route emits real ExamSession snapshot rows; not Web mock generator."
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "backend_unit_test:test_mobile_adapters.py::test_exam_monitor_live_adapter_streams_real_session_snapshot; pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/health",
+      "webFile": "app/api/health/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "gateway",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/health",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/health"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/kg/health",
+      "webFile": "app/api/kg/health/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lightrag",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/health",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/health"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/kg/materials",
+      "webFile": "app/api/kg/materials/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lightrag",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/kg/materials",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/kg/materials"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/kg/nodes",
+      "webFile": "app/api/kg/nodes/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lightrag",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/kg/graph",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/kg/graph"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/kg/review-queue",
+      "webFile": "app/api/kg/review-queue/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lightrag",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/kg/review-queue",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/kg/review-queue"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/kg/status/[trackId]",
+      "webFile": "app/api/kg/status/[trackId]/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lightrag",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/kg/status/{trackId}",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/kg/status/{trackId}"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/kg/upload-material",
+      "webFile": "app/api/kg/upload-material/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lightrag",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/kg/upload-material",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/kg/upload-material"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/lms/[...path]",
+      "webFile": "app/api/lms/[...path]/route.ts",
+      "methods": [
+        "DELETE",
+        "GET",
+        "PATCH",
+        "POST",
+        "PUT"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/{...path}",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "DELETE",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/{...path}"
+        },
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/{...path}"
+        },
+        {
+          "method": "PATCH",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/{...path}"
+        },
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/{...path}"
+        },
+        {
+          "method": "PUT",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/{...path}"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/lms/auth/me",
+      "webFile": "app/api/lms/auth/me/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/auth/me",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/auth/me"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/lms/exam/[sessionId]/monitor/extend",
+      "webFile": "app/api/lms/exam/[sessionId]/monitor/extend/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/exam/{sessionId}/monitor/extend",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/{sessionId}/monitor/extend"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/lms/exam/[sessionId]/monitor/force-submit",
+      "webFile": "app/api/lms/exam/[sessionId]/monitor/force-submit/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/exam/{sessionId}/monitor/force-submit",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/{sessionId}/monitor/force-submit"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/lms/exam/[sessionId]/monitor/notify",
+      "webFile": "app/api/lms/exam/[sessionId]/monitor/notify/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/exam/{sessionId}/monitor/notify",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/{sessionId}/monitor/notify"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/lms/exam/sessions/lookup",
+      "webFile": "app/api/lms/exam/sessions/lookup/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/exam/sessions/lookup?task_id={taskId}&student_id={studentId}",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/exam/sessions/lookup?task_id={taskId}&student_id={studentId}"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/lms/health",
+      "webFile": "app/api/lms/health/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/health",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/health"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/lms/judge/execute",
+      "webFile": "app/api/lms/judge/execute/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/judge/execute",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/judge/execute"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/lms/poll-events",
+      "webFile": "app/api/lms/poll-events/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "backendService": "lms-core/mobile-adapters",
+      "nativeCoverageStatus": "MOBILE_BACKEND_ADAPTER_READY",
+      "backendPathPattern": "GET/POST /api/v1/mobile/poll-events provides backend-owned SSE retained event stream and teacher/admin publish endpoint.",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/mobile/poll-events?course_id={courseId}",
+          "nativeCoverageStatus": "MOBILE_BACKEND_ADAPTER_READY",
+          "serverCredentialMarkers": [],
+          "blockerId": "",
+          "reason": "Backend SSE retained stream replaces Next.js in-process subscriber registry."
+        },
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/mobile/poll-events",
+          "nativeCoverageStatus": "MOBILE_BACKEND_ADAPTER_READY",
+          "serverCredentialMarkers": [],
+          "blockerId": "",
+          "reason": "Teacher/admin publish endpoint owns poll broadcast event fanout on backend."
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "backend_unit_test:test_mobile_adapters.py::test_poll_events_adapter_publishes_and_replays_retained_sse; pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/lms/submission-code",
+      "webFile": "app/api/lms/submission-code/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "backendService": "lms-core/mobile-adapters",
+      "nativeCoverageStatus": "MOBILE_BACKEND_ADAPTER_READY",
+      "backendPathPattern": "GET /api/v1/mobile/submission-code?url=... decodes data/mobile-storage URLs and fetches configured object storage server-side without exposing storage credentials.",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/mobile/submission-code?url={encodedContentUrl}",
+          "nativeCoverageStatus": "MOBILE_BACKEND_ADAPTER_READY",
+          "serverCredentialMarkers": [
+            "cookies()"
+          ],
+          "blockerId": "",
+          "reason": "lms-core owns server-side code retrieval; HarmonyOS passes content_url and never handles storage credentials."
+        }
+      ],
+      "serverCredentialMarkers": [
+        "cookies()"
+      ],
+      "blockerId": "",
+      "runtimeEvidence": "backend_unit_test:test_mobile_adapters.py::test_submission_code_adapter_decodes_data_url_without_storage_secret; object_storage_remote_fetch_requires_server_config"
+    },
+    {
+      "webRoute": "/api/lms/submit-code",
+      "webFile": "app/api/lms/submit-code/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/tasks/{taskId}/submit",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/tasks/{taskId}/submit"
+        }
+      ],
+      "serverCredentialMarkers": [
+        "cookies()"
+      ],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/lms/upload-file",
+      "webFile": "app/api/lms/upload-file/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "local-content-url",
+      "nativeCoverageStatus": "MOBILE_LOCAL_ADAPTER",
+      "backendPathPattern": "Generate short obs:// content_url locally then submit through lms-core task submit; does not embed storage credentials.",
+      "nativeBuilder": "Generate short obs:// content_url locally then submit through lms-core task submit; does not embed storage credentials.",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "mobile_local_adapter",
+          "target": "Generate short obs:// content_url locally then submit through lms-core task submit; does not embed storage credentials."
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/lms/video-upload",
+      "webFile": "app/api/lms/video-upload/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "backendService": "lms-core/mobile-adapters",
+      "nativeCoverageStatus": "MOBILE_BACKEND_ADAPTER_READY",
+      "backendPathPattern": "POST/GET /api/v1/mobile/video-upload implements init/presign/complete/abort via backend relay upload, replacing Web OBS signing proxy with mobile-safe lms-core endpoint.",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "GET",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/mobile/video-upload?action=presign",
+          "nativeCoverageStatus": "MOBILE_BACKEND_ADAPTER_READY",
+          "serverCredentialMarkers": [
+            "OBS_ACCESS_KEY_ID",
+            "OBS_SECRET_ACCESS_KEY",
+            "createHmac"
+          ],
+          "blockerId": "",
+          "reason": "lms-core returns backend relay part URL without AccessKeyId/Signature."
+        },
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/mobile/video-upload?action=init|complete|abort",
+          "nativeCoverageStatus": "MOBILE_BACKEND_ADAPTER_READY",
+          "serverCredentialMarkers": [
+            "OBS_ACCESS_KEY_ID",
+            "OBS_SECRET_ACCESS_KEY",
+            "createHmac",
+            "req.cookies.get"
+          ],
+          "blockerId": "",
+          "reason": "lms-core owns multipart state and final storage URL; HarmonyOS never signs OBS requests."
+        }
+      ],
+      "serverCredentialMarkers": [
+        "OBS_ACCESS_KEY_ID",
+        "OBS_SECRET_ACCESS_KEY",
+        "createHmac",
+        "req.cookies.get"
+      ],
+      "blockerId": "",
+      "runtimeEvidence": "backend_unit_test:test_mobile_adapters.py::test_video_upload_adapter_uses_backend_relay_without_client_secret; pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/revalidate/courses",
+      "webFile": "app/api/revalidate/courses/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "next-cache",
+      "nativeCoverageStatus": "WEB_ONLY_NO_MOBILE_EQUIVALENT",
+      "backendPathPattern": "Next.js ISR revalidation; mobile app does not call this route.",
+      "nativeBuilder": "Next.js ISR revalidation; mobile app does not call this route.",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "web_only_no_mobile_equivalent",
+          "target": "Next.js ISR revalidation; mobile app does not call this route."
+        }
+      ],
+      "serverCredentialMarkers": [
+        "REVALIDATE_SECRET"
+      ],
+      "blockerId": "STOP-WEB-ONLY-CACHE-SURFACE",
+      "runtimeEvidence": "not_app_runtime_surface"
+    },
+    {
+      "webRoute": "/api/socratic/[sessionId]",
+      "webFile": "app/api/socratic/[sessionId]/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "ai-tutor",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/socratic/{sessionId}/respond",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/socratic/{sessionId}/respond"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/api/xapi/statements",
+      "webFile": "app/api/xapi/statements/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "backendService": "lms-core",
+      "nativeCoverageStatus": "DIRECT_BACKEND_BUILDER",
+      "backendPathPattern": "/api/v1/video/event",
+      "nativeBuilder": "ApiClient.buildDirectBackendRequest",
+      "methodStrategy": [
+        {
+          "method": "POST",
+          "nativeCall": "buildDirectBackendRequest",
+          "target": "/api/v1/video/event"
+        }
+      ],
+      "serverCredentialMarkers": [],
+      "blockerId": "",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    }
+  ]
+}

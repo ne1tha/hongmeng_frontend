@@ -1,14 +1,17 @@
 // EntryAbility.ets — HarmonyOS NEXT main ability
 // Loads pages/Index as the entry point.
 
-import { UIAbility, Want, window } from '@kit.AbilityKit';
+import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
+import { window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
+import { RuntimeConfig } from '../common/RuntimeConfig';
 
 const TAG = 'EntryAbility';
 const DOMAIN = 0x0001;
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    RuntimeConfig.applyWantParameters(want.parameters);
     hilog.info(DOMAIN, TAG, 'EntryAbility onCreate — Python Data Nexus PoC');
   }
 
@@ -18,13 +21,11 @@ export default class EntryAbility extends UIAbility {
 
   onWindowStageCreate(windowStage: window.WindowStage): void {
     hilog.info(DOMAIN, TAG, 'onWindowStageCreate');
-    windowStage.loadContent('pages/Index', (err, data) => {
-      if (err.code !== 0) {
-        hilog.error(DOMAIN, TAG, `Failed to load pages/Index: ${JSON.stringify(err)}`);
-        return;
-      }
-      hilog.info(DOMAIN, TAG, 'pages/Index loaded successfully');
-    });
+    try {
+      windowStage.loadContent('pages/Index');
+    } catch (error) {
+      hilog.error(DOMAIN, TAG, `loadContent failed: ${error}`);
+    }
   }
 
   onWindowStageDestroy(): void {

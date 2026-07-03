@@ -1,0 +1,10 @@
+{
+  "name": "hdc_hilog_tail",
+  "status": "DRY_RUN",
+  "command": "<hdc> hilog -x",
+  "startedAt": "2026-07-03T02:44:53.377Z",
+  "endedAt": "2026-07-03T02:44:53.377Z",
+  "stdout": "",
+  "stderr": "",
+  "exitCode": null
+}

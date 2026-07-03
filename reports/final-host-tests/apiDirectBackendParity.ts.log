@@ -1,0 +1,761 @@
+
+=== API Direct Backend Parity Guard ===
+
+  PASS: direct backend API map tracks 58 handlers, got 58
+  PASS: direct backend API map count equals entries length
+  PASS: claim ceiling is static, not runtime
+  PASS: direct backend API map exactly covers base 58 API routes
+  PASS: /api/admin/audit-log has allowed native coverage status
+  PASS: /api/admin/audit-log has backend/native service classification
+  PASS: /api/admin/audit-log has backend path/native action pattern
+  PASS: /api/admin/audit-log has one method strategy per Web method
+  PASS: /api/admin/audit-log method GET has native strategy
+  PASS: /api/admin/audit-log uses generic direct backend builder
+  PASS: /api/admin/audit-log direct backend path starts with /
+  PASS: /api/admin/audit-log direct mapping does not hide server credential markers
+  PASS: /api/admin/audit-log GET has allowed method-level status
+  PASS: /api/admin/audit-log GET uses direct backend builder
+  PASS: /api/admin/audit-log GET direct target starts with /
+  PASS: /api/admin/audit-log GET direct method does not carry server credential markers
+  PASS: /api/admin/stats has allowed native coverage status
+  PASS: /api/admin/stats has backend/native service classification
+  PASS: /api/admin/stats has backend path/native action pattern
+  PASS: /api/admin/stats has one method strategy per Web method
+  PASS: /api/admin/stats method GET has native strategy
+  PASS: /api/admin/stats uses generic direct backend builder
+  PASS: /api/admin/stats direct backend path starts with /
+  PASS: /api/admin/stats direct mapping does not hide server credential markers
+  PASS: /api/admin/stats GET has allowed method-level status
+  PASS: /api/admin/stats GET uses direct backend builder
+  PASS: /api/admin/stats GET direct target starts with /
+  PASS: /api/admin/stats GET direct method does not carry server credential markers
+  PASS: /api/admin/users has allowed native coverage status
+  PASS: /api/admin/users has backend/native service classification
+  PASS: /api/admin/users has backend path/native action pattern
+  PASS: /api/admin/users has one method strategy per Web method
+  PASS: /api/admin/users method GET has native strategy
+  PASS: /api/admin/users method POST has native strategy
+  PASS: /api/admin/users uses generic direct backend builder
+  PASS: /api/admin/users direct backend path starts with /
+  PASS: /api/admin/users direct mapping does not hide server credential markers
+  PASS: /api/admin/users GET has allowed method-level status
+  PASS: /api/admin/users GET uses direct backend builder
+  PASS: /api/admin/users GET direct target starts with /
+  PASS: /api/admin/users GET direct method does not carry server credential markers
+  PASS: /api/admin/users POST has allowed method-level status
+  PASS: /api/admin/users POST uses direct backend builder
+  PASS: /api/admin/users POST direct target starts with /
+  PASS: /api/admin/users POST direct method does not carry server credential markers
+  PASS: /api/admin/users/[id] has allowed native coverage status
+  PASS: /api/admin/users/[id] has backend/native service classification
+  PASS: /api/admin/users/[id] has backend path/native action pattern
+  PASS: /api/admin/users/[id] has one method strategy per Web method
+  PASS: /api/admin/users/[id] method DELETE has native strategy
+  PASS: /api/admin/users/[id] method GET has native strategy
+  PASS: /api/admin/users/[id] uses generic direct backend builder
+  PASS: /api/admin/users/[id] direct backend path starts with /
+  PASS: /api/admin/users/[id] direct mapping does not hide server credential markers
+  PASS: /api/admin/users/[id] DELETE has allowed method-level status
+  PASS: /api/admin/users/[id] DELETE uses direct backend builder
+  PASS: /api/admin/users/[id] DELETE direct target starts with /
+  PASS: /api/admin/users/[id] DELETE direct method does not carry server credential markers
+  PASS: /api/admin/users/[id] GET has allowed method-level status
+  PASS: /api/admin/users/[id] GET uses direct backend builder
+  PASS: /api/admin/users/[id] GET direct target starts with /
+  PASS: /api/admin/users/[id] GET direct method does not carry server credential markers
+  PASS: /api/admin/users/[id]/reset-password has allowed native coverage status
+  PASS: /api/admin/users/[id]/reset-password has backend/native service classification
+  PASS: /api/admin/users/[id]/reset-password has backend path/native action pattern
+  PASS: /api/admin/users/[id]/reset-password has one method strategy per Web method
+  PASS: /api/admin/users/[id]/reset-password method POST has native strategy
+  PASS: /api/admin/users/[id]/reset-password uses generic direct backend builder
+  PASS: /api/admin/users/[id]/reset-password direct backend path starts with /
+  PASS: /api/admin/users/[id]/reset-password direct mapping does not hide server credential markers
+  PASS: /api/admin/users/[id]/reset-password POST has allowed method-level status
+  PASS: /api/admin/users/[id]/reset-password POST uses direct backend builder
+  PASS: /api/admin/users/[id]/reset-password POST direct target starts with /
+  PASS: /api/admin/users/[id]/reset-password POST direct method does not carry server credential markers
+  PASS: /api/admin/users/[id]/role has allowed native coverage status
+  PASS: /api/admin/users/[id]/role has backend/native service classification
+  PASS: /api/admin/users/[id]/role has backend path/native action pattern
+  PASS: /api/admin/users/[id]/role has one method strategy per Web method
+  PASS: /api/admin/users/[id]/role method PATCH has native strategy
+  PASS: /api/admin/users/[id]/role uses generic direct backend builder
+  PASS: /api/admin/users/[id]/role direct backend path starts with /
+  PASS: /api/admin/users/[id]/role direct mapping does not hide server credential markers
+  PASS: /api/admin/users/[id]/role PATCH has allowed method-level status
+  PASS: /api/admin/users/[id]/role PATCH uses direct backend builder
+  PASS: /api/admin/users/[id]/role PATCH direct target starts with /
+  PASS: /api/admin/users/[id]/role PATCH direct method does not carry server credential markers
+  PASS: /api/admin/users/[id]/status has allowed native coverage status
+  PASS: /api/admin/users/[id]/status has backend/native service classification
+  PASS: /api/admin/users/[id]/status has backend path/native action pattern
+  PASS: /api/admin/users/[id]/status has one method strategy per Web method
+  PASS: /api/admin/users/[id]/status method PATCH has native strategy
+  PASS: /api/admin/users/[id]/status uses generic direct backend builder
+  PASS: /api/admin/users/[id]/status direct backend path starts with /
+  PASS: /api/admin/users/[id]/status direct mapping does not hide server credential markers
+  PASS: /api/admin/users/[id]/status PATCH has allowed method-level status
+  PASS: /api/admin/users/[id]/status PATCH uses direct backend builder
+  PASS: /api/admin/users/[id]/status PATCH direct target starts with /
+  PASS: /api/admin/users/[id]/status PATCH direct method does not carry server credential markers
+  PASS: /api/ai-tutor/health has allowed native coverage status
+  PASS: /api/ai-tutor/health has backend/native service classification
+  PASS: /api/ai-tutor/health has backend path/native action pattern
+  PASS: /api/ai-tutor/health has one method strategy per Web method
+  PASS: /api/ai-tutor/health method GET has native strategy
+  PASS: /api/ai-tutor/health uses generic direct backend builder
+  PASS: /api/ai-tutor/health direct backend path starts with /
+  PASS: /api/ai-tutor/health direct mapping does not hide server credential markers
+  PASS: /api/ai-tutor/health GET has allowed method-level status
+  PASS: /api/ai-tutor/health GET uses direct backend builder
+  PASS: /api/ai-tutor/health GET direct target starts with /
+  PASS: /api/ai-tutor/health GET direct method does not carry server credential markers
+  PASS: /api/ai-tutor/misconception/diagnose has allowed native coverage status
+  PASS: /api/ai-tutor/misconception/diagnose has backend/native service classification
+  PASS: /api/ai-tutor/misconception/diagnose has backend path/native action pattern
+  PASS: /api/ai-tutor/misconception/diagnose has one method strategy per Web method
+  PASS: /api/ai-tutor/misconception/diagnose method POST has native strategy
+  PASS: /api/ai-tutor/misconception/diagnose uses generic direct backend builder
+  PASS: /api/ai-tutor/misconception/diagnose direct backend path starts with /
+  PASS: /api/ai-tutor/misconception/diagnose direct mapping does not hide server credential markers
+  PASS: /api/ai-tutor/misconception/diagnose POST has allowed method-level status
+  PASS: /api/ai-tutor/misconception/diagnose POST uses direct backend builder
+  PASS: /api/ai-tutor/misconception/diagnose POST direct target starts with /
+  PASS: /api/ai-tutor/misconception/diagnose POST direct method does not carry server credential markers
+  PASS: /api/auth/2fa-verify has allowed native coverage status
+  PASS: /api/auth/2fa-verify has backend/native service classification
+  PASS: /api/auth/2fa-verify has backend path/native action pattern
+  PASS: /api/auth/2fa-verify has one method strategy per Web method
+  PASS: /api/auth/2fa-verify method POST has native strategy
+  PASS: /api/auth/2fa-verify uses generic direct backend builder
+  PASS: /api/auth/2fa-verify direct backend path starts with /
+  PASS: /api/auth/2fa-verify direct mapping does not hide server credential markers
+  PASS: /api/auth/2fa-verify POST has allowed method-level status
+  PASS: /api/auth/2fa-verify POST uses direct backend builder
+  PASS: /api/auth/2fa-verify POST direct target starts with /
+  PASS: /api/auth/2fa-verify POST direct method does not carry server credential markers
+  PASS: /api/auth/courses has allowed native coverage status
+  PASS: /api/auth/courses has backend/native service classification
+  PASS: /api/auth/courses has backend path/native action pattern
+  PASS: /api/auth/courses has one method strategy per Web method
+  PASS: /api/auth/courses method GET has native strategy
+  PASS: /api/auth/courses uses generic direct backend builder
+  PASS: /api/auth/courses direct backend path starts with /
+  PASS: /api/auth/courses direct mapping does not hide server credential markers
+  PASS: /api/auth/courses GET has allowed method-level status
+  PASS: /api/auth/courses GET uses direct backend builder
+  PASS: /api/auth/courses GET direct target starts with /
+  PASS: /api/auth/courses GET direct method does not carry server credential markers
+  PASS: /api/auth/forgot-password has allowed native coverage status
+  PASS: /api/auth/forgot-password has backend/native service classification
+  PASS: /api/auth/forgot-password has backend path/native action pattern
+  PASS: /api/auth/forgot-password has one method strategy per Web method
+  PASS: /api/auth/forgot-password method POST has native strategy
+  PASS: /api/auth/forgot-password uses generic direct backend builder
+  PASS: /api/auth/forgot-password direct backend path starts with /
+  PASS: /api/auth/forgot-password direct mapping does not hide server credential markers
+  PASS: /api/auth/forgot-password POST has allowed method-level status
+  PASS: /api/auth/forgot-password POST uses direct backend builder
+  PASS: /api/auth/forgot-password POST direct target starts with /
+  PASS: /api/auth/forgot-password POST direct method does not carry server credential markers
+  PASS: /api/auth/login has allowed native coverage status
+  PASS: /api/auth/login has backend/native service classification
+  PASS: /api/auth/login has backend path/native action pattern
+  PASS: /api/auth/login has one method strategy per Web method
+  PASS: /api/auth/login method POST has native strategy
+  PASS: /api/auth/login uses generic direct backend builder
+  PASS: /api/auth/login direct backend path starts with /
+  PASS: /api/auth/login direct mapping does not hide server credential markers
+  PASS: /api/auth/login POST has allowed method-level status
+  PASS: /api/auth/login POST uses direct backend builder
+  PASS: /api/auth/login POST direct target starts with /
+  PASS: /api/auth/login POST direct method does not carry server credential markers
+  PASS: /api/auth/logout has allowed native coverage status
+  PASS: /api/auth/logout has backend/native service classification
+  PASS: /api/auth/logout has backend path/native action pattern
+  PASS: /api/auth/logout has one method strategy per Web method
+  PASS: /api/auth/logout method POST has native strategy
+  PASS: /api/auth/logout POST has allowed method-level status
+  PASS: /api/auth/onboarding has allowed native coverage status
+  PASS: /api/auth/onboarding has backend/native service classification
+  PASS: /api/auth/onboarding has backend path/native action pattern
+  PASS: /api/auth/onboarding has one method strategy per Web method
+  PASS: /api/auth/onboarding method POST has native strategy
+  PASS: /api/auth/onboarding uses generic direct backend builder
+  PASS: /api/auth/onboarding direct backend path starts with /
+  PASS: /api/auth/onboarding direct mapping does not hide server credential markers
+  PASS: /api/auth/onboarding POST has allowed method-level status
+  PASS: /api/auth/onboarding POST uses direct backend builder
+  PASS: /api/auth/onboarding POST direct target starts with /
+  PASS: /api/auth/onboarding POST direct method does not carry server credential markers
+  PASS: /api/auth/onboarding-complete has allowed native coverage status
+  PASS: /api/auth/onboarding-complete has backend/native service classification
+  PASS: /api/auth/onboarding-complete has backend path/native action pattern
+  PASS: /api/auth/onboarding-complete has one method strategy per Web method
+  PASS: /api/auth/onboarding-complete method POST has native strategy
+  PASS: /api/auth/onboarding-complete POST has allowed method-level status
+  PASS: /api/auth/passkey/login-options has allowed native coverage status
+  PASS: /api/auth/passkey/login-options has backend/native service classification
+  PASS: /api/auth/passkey/login-options has backend path/native action pattern
+  PASS: /api/auth/passkey/login-options has one method strategy per Web method
+  PASS: /api/auth/passkey/login-options method POST has native strategy
+  PASS: /api/auth/passkey/login-options uses generic direct backend builder
+  PASS: /api/auth/passkey/login-options direct backend path starts with /
+  PASS: /api/auth/passkey/login-options direct mapping does not hide server credential markers
+  PASS: /api/auth/passkey/login-options POST has allowed method-level status
+  PASS: /api/auth/passkey/login-options POST uses direct backend builder
+  PASS: /api/auth/passkey/login-options POST direct target starts with /
+  PASS: /api/auth/passkey/login-options POST direct method does not carry server credential markers
+  PASS: /api/auth/passkey/login-verify has allowed native coverage status
+  PASS: /api/auth/passkey/login-verify has backend/native service classification
+  PASS: /api/auth/passkey/login-verify has backend path/native action pattern
+  PASS: /api/auth/passkey/login-verify has one method strategy per Web method
+  PASS: /api/auth/passkey/login-verify method POST has native strategy
+  PASS: /api/auth/passkey/login-verify uses generic direct backend builder
+  PASS: /api/auth/passkey/login-verify direct backend path starts with /
+  PASS: /api/auth/passkey/login-verify direct mapping does not hide server credential markers
+  PASS: /api/auth/passkey/login-verify POST has allowed method-level status
+  PASS: /api/auth/passkey/login-verify POST uses direct backend builder
+  PASS: /api/auth/passkey/login-verify POST direct target starts with /
+  PASS: /api/auth/passkey/login-verify POST direct method does not carry server credential markers
+  PASS: /api/auth/refresh has allowed native coverage status
+  PASS: /api/auth/refresh has backend/native service classification
+  PASS: /api/auth/refresh has backend path/native action pattern
+  PASS: /api/auth/refresh has one method strategy per Web method
+  PASS: /api/auth/refresh method POST has native strategy
+  PASS: /api/auth/refresh uses generic direct backend builder
+  PASS: /api/auth/refresh direct backend path starts with /
+  PASS: /api/auth/refresh direct mapping does not hide server credential markers
+  PASS: /api/auth/refresh POST has allowed method-level status
+  PASS: /api/auth/refresh POST uses direct backend builder
+  PASS: /api/auth/refresh POST direct target starts with /
+  PASS: /api/auth/refresh POST direct method does not carry server credential markers
+  PASS: /api/auth/register has allowed native coverage status
+  PASS: /api/auth/register has backend/native service classification
+  PASS: /api/auth/register has backend path/native action pattern
+  PASS: /api/auth/register has one method strategy per Web method
+  PASS: /api/auth/register method POST has native strategy
+  PASS: /api/auth/register uses generic direct backend builder
+  PASS: /api/auth/register direct backend path starts with /
+  PASS: /api/auth/register direct mapping does not hide server credential markers
+  PASS: /api/auth/register POST has allowed method-level status
+  PASS: /api/auth/register POST uses direct backend builder
+  PASS: /api/auth/register POST direct target starts with /
+  PASS: /api/auth/register POST direct method does not carry server credential markers
+  PASS: /api/auth/reset-password has allowed native coverage status
+  PASS: /api/auth/reset-password has backend/native service classification
+  PASS: /api/auth/reset-password has backend path/native action pattern
+  PASS: /api/auth/reset-password has one method strategy per Web method
+  PASS: /api/auth/reset-password method POST has native strategy
+  PASS: /api/auth/reset-password uses generic direct backend builder
+  PASS: /api/auth/reset-password direct backend path starts with /
+  PASS: /api/auth/reset-password direct mapping does not hide server credential markers
+  PASS: /api/auth/reset-password POST has allowed method-level status
+  PASS: /api/auth/reset-password POST uses direct backend builder
+  PASS: /api/auth/reset-password POST direct target starts with /
+  PASS: /api/auth/reset-password POST direct method does not carry server credential markers
+  PASS: /api/auth/send-verification-email has allowed native coverage status
+  PASS: /api/auth/send-verification-email has backend/native service classification
+  PASS: /api/auth/send-verification-email has backend path/native action pattern
+  PASS: /api/auth/send-verification-email has one method strategy per Web method
+  PASS: /api/auth/send-verification-email method POST has native strategy
+  PASS: /api/auth/send-verification-email uses generic direct backend builder
+  PASS: /api/auth/send-verification-email direct backend path starts with /
+  PASS: /api/auth/send-verification-email direct mapping does not hide server credential markers
+  PASS: /api/auth/send-verification-email POST has allowed method-level status
+  PASS: /api/auth/send-verification-email POST uses direct backend builder
+  PASS: /api/auth/send-verification-email POST direct target starts with /
+  PASS: /api/auth/send-verification-email POST direct method does not carry server credential markers
+  PASS: /api/auth/verify-email has allowed native coverage status
+  PASS: /api/auth/verify-email has backend/native service classification
+  PASS: /api/auth/verify-email has backend path/native action pattern
+  PASS: /api/auth/verify-email has one method strategy per Web method
+  PASS: /api/auth/verify-email method POST has native strategy
+  PASS: /api/auth/verify-email uses generic direct backend builder
+  PASS: /api/auth/verify-email direct backend path starts with /
+  PASS: /api/auth/verify-email direct mapping does not hide server credential markers
+  PASS: /api/auth/verify-email POST has allowed method-level status
+  PASS: /api/auth/verify-email POST uses direct backend builder
+  PASS: /api/auth/verify-email POST direct target starts with /
+  PASS: /api/auth/verify-email POST direct method does not carry server credential markers
+  PASS: /api/community/health has allowed native coverage status
+  PASS: /api/community/health has backend/native service classification
+  PASS: /api/community/health has backend path/native action pattern
+  PASS: /api/community/health has one method strategy per Web method
+  PASS: /api/community/health method GET has native strategy
+  PASS: /api/community/health uses generic direct backend builder
+  PASS: /api/community/health direct backend path starts with /
+  PASS: /api/community/health direct mapping does not hide server credential markers
+  PASS: /api/community/health GET has allowed method-level status
+  PASS: /api/community/health GET uses direct backend builder
+  PASS: /api/community/health GET direct target starts with /
+  PASS: /api/community/health GET direct method does not carry server credential markers
+  PASS: /api/community/resources has allowed native coverage status
+  PASS: /api/community/resources has backend/native service classification
+  PASS: /api/community/resources has backend path/native action pattern
+  PASS: /api/community/resources has one method strategy per Web method
+  PASS: /api/community/resources method GET has native strategy
+  PASS: /api/community/resources method POST has native strategy
+  PASS: /api/community/resources backend adapter ready has no active blocker id
+  PASS: /api/community/resources backend adapter ready names concrete backend path
+  PASS: /api/community/resources backend adapter ready has backend test/evidence ref
+  PASS: /api/community/resources GET has allowed method-level status
+  PASS: /api/community/resources GET uses direct backend builder
+  PASS: /api/community/resources GET direct target starts with /
+  PASS: /api/community/resources GET direct method does not carry server credential markers
+  PASS: /api/community/resources POST has allowed method-level status
+  PASS: /api/community/resources POST uses backend adapter/direct builder
+  PASS: /api/community/resources POST backend adapter target starts with /api/v1/
+  PASS: /api/community/resources POST backend adapter method has no active blocker id
+  PASS: /api/community/resources/[resourceId] has allowed native coverage status
+  PASS: /api/community/resources/[resourceId] has backend/native service classification
+  PASS: /api/community/resources/[resourceId] has backend path/native action pattern
+  PASS: /api/community/resources/[resourceId] has one method strategy per Web method
+  PASS: /api/community/resources/[resourceId] method GET has native strategy
+  PASS: /api/community/resources/[resourceId] uses generic direct backend builder
+  PASS: /api/community/resources/[resourceId] direct backend path starts with /
+  PASS: /api/community/resources/[resourceId] direct mapping does not hide server credential markers
+  PASS: /api/community/resources/[resourceId] GET has allowed method-level status
+  PASS: /api/community/resources/[resourceId] GET uses direct backend builder
+  PASS: /api/community/resources/[resourceId] GET direct target starts with /
+  PASS: /api/community/resources/[resourceId] GET direct method does not carry server credential markers
+  PASS: /api/community/resources/review-queue has allowed native coverage status
+  PASS: /api/community/resources/review-queue has backend/native service classification
+  PASS: /api/community/resources/review-queue has backend path/native action pattern
+  PASS: /api/community/resources/review-queue has one method strategy per Web method
+  PASS: /api/community/resources/review-queue method GET has native strategy
+  PASS: /api/community/resources/review-queue uses generic direct backend builder
+  PASS: /api/community/resources/review-queue direct backend path starts with /
+  PASS: /api/community/resources/review-queue direct mapping does not hide server credential markers
+  PASS: /api/community/resources/review-queue GET has allowed method-level status
+  PASS: /api/community/resources/review-queue GET uses direct backend builder
+  PASS: /api/community/resources/review-queue GET direct target starts with /
+  PASS: /api/community/resources/review-queue GET direct method does not carry server credential markers
+  PASS: /api/exam/[id]/analytics has allowed native coverage status
+  PASS: /api/exam/[id]/analytics has backend/native service classification
+  PASS: /api/exam/[id]/analytics has backend path/native action pattern
+  PASS: /api/exam/[id]/analytics has one method strategy per Web method
+  PASS: /api/exam/[id]/analytics method GET has native strategy
+  PASS: /api/exam/[id]/analytics uses generic direct backend builder
+  PASS: /api/exam/[id]/analytics direct backend path starts with /
+  PASS: /api/exam/[id]/analytics direct mapping does not hide server credential markers
+  PASS: /api/exam/[id]/analytics GET has allowed method-level status
+  PASS: /api/exam/[id]/analytics GET uses direct backend builder
+  PASS: /api/exam/[id]/analytics GET direct target starts with /
+  PASS: /api/exam/[id]/analytics GET direct method does not carry server credential markers
+  PASS: /api/exam/[id]/delegate has allowed native coverage status
+  PASS: /api/exam/[id]/delegate has backend/native service classification
+  PASS: /api/exam/[id]/delegate has backend path/native action pattern
+  PASS: /api/exam/[id]/delegate has one method strategy per Web method
+  PASS: /api/exam/[id]/delegate method DELETE has native strategy
+  PASS: /api/exam/[id]/delegate method POST has native strategy
+  PASS: /api/exam/[id]/delegate uses generic direct backend builder
+  PASS: /api/exam/[id]/delegate direct backend path starts with /
+  PASS: /api/exam/[id]/delegate direct mapping does not hide server credential markers
+  PASS: /api/exam/[id]/delegate DELETE has allowed method-level status
+  PASS: /api/exam/[id]/delegate DELETE uses direct backend builder
+  PASS: /api/exam/[id]/delegate DELETE direct target starts with /
+  PASS: /api/exam/[id]/delegate DELETE direct method does not carry server credential markers
+  PASS: /api/exam/[id]/delegate POST has allowed method-level status
+  PASS: /api/exam/[id]/delegate POST uses direct backend builder
+  PASS: /api/exam/[id]/delegate POST direct target starts with /
+  PASS: /api/exam/[id]/delegate POST direct method does not carry server credential markers
+  PASS: /api/exam/[id]/grading/overview has allowed native coverage status
+  PASS: /api/exam/[id]/grading/overview has backend/native service classification
+  PASS: /api/exam/[id]/grading/overview has backend path/native action pattern
+  PASS: /api/exam/[id]/grading/overview has one method strategy per Web method
+  PASS: /api/exam/[id]/grading/overview method GET has native strategy
+  PASS: /api/exam/[id]/grading/overview uses generic direct backend builder
+  PASS: /api/exam/[id]/grading/overview direct backend path starts with /
+  PASS: /api/exam/[id]/grading/overview direct mapping does not hide server credential markers
+  PASS: /api/exam/[id]/grading/overview GET has allowed method-level status
+  PASS: /api/exam/[id]/grading/overview GET uses direct backend builder
+  PASS: /api/exam/[id]/grading/overview GET direct target starts with /
+  PASS: /api/exam/[id]/grading/overview GET direct method does not carry server credential markers
+  PASS: /api/exam/[id]/grading/publish has allowed native coverage status
+  PASS: /api/exam/[id]/grading/publish has backend/native service classification
+  PASS: /api/exam/[id]/grading/publish has backend path/native action pattern
+  PASS: /api/exam/[id]/grading/publish has one method strategy per Web method
+  PASS: /api/exam/[id]/grading/publish method POST has native strategy
+  PASS: /api/exam/[id]/grading/publish uses generic direct backend builder
+  PASS: /api/exam/[id]/grading/publish direct backend path starts with /
+  PASS: /api/exam/[id]/grading/publish direct mapping does not hide server credential markers
+  PASS: /api/exam/[id]/grading/publish POST has allowed method-level status
+  PASS: /api/exam/[id]/grading/publish POST uses direct backend builder
+  PASS: /api/exam/[id]/grading/publish POST direct target starts with /
+  PASS: /api/exam/[id]/grading/publish POST direct method does not carry server credential markers
+  PASS: /api/exam/[id]/grading/question/[questionId]/grade has allowed native coverage status
+  PASS: /api/exam/[id]/grading/question/[questionId]/grade has backend/native service classification
+  PASS: /api/exam/[id]/grading/question/[questionId]/grade has backend path/native action pattern
+  PASS: /api/exam/[id]/grading/question/[questionId]/grade has one method strategy per Web method
+  PASS: /api/exam/[id]/grading/question/[questionId]/grade method POST has native strategy
+  PASS: /api/exam/[id]/grading/question/[questionId]/grade uses generic direct backend builder
+  PASS: /api/exam/[id]/grading/question/[questionId]/grade direct backend path starts with /
+  PASS: /api/exam/[id]/grading/question/[questionId]/grade direct mapping does not hide server credential markers
+  PASS: /api/exam/[id]/grading/question/[questionId]/grade POST has allowed method-level status
+  PASS: /api/exam/[id]/grading/question/[questionId]/grade POST uses direct backend builder
+  PASS: /api/exam/[id]/grading/question/[questionId]/grade POST direct target starts with /
+  PASS: /api/exam/[id]/grading/question/[questionId]/grade POST direct method does not carry server credential markers
+  PASS: /api/exam/[id]/grading/question/[questionId]/submissions has allowed native coverage status
+  PASS: /api/exam/[id]/grading/question/[questionId]/submissions has backend/native service classification
+  PASS: /api/exam/[id]/grading/question/[questionId]/submissions has backend path/native action pattern
+  PASS: /api/exam/[id]/grading/question/[questionId]/submissions has one method strategy per Web method
+  PASS: /api/exam/[id]/grading/question/[questionId]/submissions method GET has native strategy
+  PASS: /api/exam/[id]/grading/question/[questionId]/submissions uses generic direct backend builder
+  PASS: /api/exam/[id]/grading/question/[questionId]/submissions direct backend path starts with /
+  PASS: /api/exam/[id]/grading/question/[questionId]/submissions direct mapping does not hide server credential markers
+  PASS: /api/exam/[id]/grading/question/[questionId]/submissions GET has allowed method-level status
+  PASS: /api/exam/[id]/grading/question/[questionId]/submissions GET uses direct backend builder
+  PASS: /api/exam/[id]/grading/question/[questionId]/submissions GET direct target starts with /
+  PASS: /api/exam/[id]/grading/question/[questionId]/submissions GET direct method does not carry server credential markers
+  PASS: /api/exam/[id]/reflection has allowed native coverage status
+  PASS: /api/exam/[id]/reflection has backend/native service classification
+  PASS: /api/exam/[id]/reflection has backend path/native action pattern
+  PASS: /api/exam/[id]/reflection has one method strategy per Web method
+  PASS: /api/exam/[id]/reflection method GET has native strategy
+  PASS: /api/exam/[id]/reflection method POST has native strategy
+  PASS: /api/exam/[id]/reflection uses generic direct backend builder
+  PASS: /api/exam/[id]/reflection direct backend path starts with /
+  PASS: /api/exam/[id]/reflection direct mapping does not hide server credential markers
+  PASS: /api/exam/[id]/reflection GET has allowed method-level status
+  PASS: /api/exam/[id]/reflection GET uses direct backend builder
+  PASS: /api/exam/[id]/reflection GET direct target starts with /
+  PASS: /api/exam/[id]/reflection GET direct method does not carry server credential markers
+  PASS: /api/exam/[id]/reflection POST has allowed method-level status
+  PASS: /api/exam/[id]/reflection POST uses direct backend builder
+  PASS: /api/exam/[id]/reflection POST direct target starts with /
+  PASS: /api/exam/[id]/reflection POST direct method does not carry server credential markers
+  PASS: /api/exam/monitor/[taskId]/live has allowed native coverage status
+  PASS: /api/exam/monitor/[taskId]/live has backend/native service classification
+  PASS: /api/exam/monitor/[taskId]/live has backend path/native action pattern
+  PASS: /api/exam/monitor/[taskId]/live has one method strategy per Web method
+  PASS: /api/exam/monitor/[taskId]/live method GET has native strategy
+  PASS: /api/exam/monitor/[taskId]/live backend adapter ready has no active blocker id
+  PASS: /api/exam/monitor/[taskId]/live backend adapter ready names concrete backend path
+  PASS: /api/exam/monitor/[taskId]/live backend adapter ready has backend test/evidence ref
+  PASS: /api/exam/monitor/[taskId]/live GET has allowed method-level status
+  PASS: /api/exam/monitor/[taskId]/live GET uses backend adapter/direct builder
+  PASS: /api/exam/monitor/[taskId]/live GET backend adapter target starts with /api/v1/
+  PASS: /api/exam/monitor/[taskId]/live GET backend adapter method has no active blocker id
+  PASS: /api/health has allowed native coverage status
+  PASS: /api/health has backend/native service classification
+  PASS: /api/health has backend path/native action pattern
+  PASS: /api/health has one method strategy per Web method
+  PASS: /api/health method GET has native strategy
+  PASS: /api/health uses generic direct backend builder
+  PASS: /api/health direct backend path starts with /
+  PASS: /api/health direct mapping does not hide server credential markers
+  PASS: /api/health GET has allowed method-level status
+  PASS: /api/health GET uses direct backend builder
+  PASS: /api/health GET direct target starts with /
+  PASS: /api/health GET direct method does not carry server credential markers
+  PASS: /api/kg/health has allowed native coverage status
+  PASS: /api/kg/health has backend/native service classification
+  PASS: /api/kg/health has backend path/native action pattern
+  PASS: /api/kg/health has one method strategy per Web method
+  PASS: /api/kg/health method GET has native strategy
+  PASS: /api/kg/health uses generic direct backend builder
+  PASS: /api/kg/health direct backend path starts with /
+  PASS: /api/kg/health direct mapping does not hide server credential markers
+  PASS: /api/kg/health GET has allowed method-level status
+  PASS: /api/kg/health GET uses direct backend builder
+  PASS: /api/kg/health GET direct target starts with /
+  PASS: /api/kg/health GET direct method does not carry server credential markers
+  PASS: /api/kg/materials has allowed native coverage status
+  PASS: /api/kg/materials has backend/native service classification
+  PASS: /api/kg/materials has backend path/native action pattern
+  PASS: /api/kg/materials has one method strategy per Web method
+  PASS: /api/kg/materials method POST has native strategy
+  PASS: /api/kg/materials uses generic direct backend builder
+  PASS: /api/kg/materials direct backend path starts with /
+  PASS: /api/kg/materials direct mapping does not hide server credential markers
+  PASS: /api/kg/materials POST has allowed method-level status
+  PASS: /api/kg/materials POST uses direct backend builder
+  PASS: /api/kg/materials POST direct target starts with /
+  PASS: /api/kg/materials POST direct method does not carry server credential markers
+  PASS: /api/kg/nodes has allowed native coverage status
+  PASS: /api/kg/nodes has backend/native service classification
+  PASS: /api/kg/nodes has backend path/native action pattern
+  PASS: /api/kg/nodes has one method strategy per Web method
+  PASS: /api/kg/nodes method GET has native strategy
+  PASS: /api/kg/nodes uses generic direct backend builder
+  PASS: /api/kg/nodes direct backend path starts with /
+  PASS: /api/kg/nodes direct mapping does not hide server credential markers
+  PASS: /api/kg/nodes GET has allowed method-level status
+  PASS: /api/kg/nodes GET uses direct backend builder
+  PASS: /api/kg/nodes GET direct target starts with /
+  PASS: /api/kg/nodes GET direct method does not carry server credential markers
+  PASS: /api/kg/review-queue has allowed native coverage status
+  PASS: /api/kg/review-queue has backend/native service classification
+  PASS: /api/kg/review-queue has backend path/native action pattern
+  PASS: /api/kg/review-queue has one method strategy per Web method
+  PASS: /api/kg/review-queue method GET has native strategy
+  PASS: /api/kg/review-queue uses generic direct backend builder
+  PASS: /api/kg/review-queue direct backend path starts with /
+  PASS: /api/kg/review-queue direct mapping does not hide server credential markers
+  PASS: /api/kg/review-queue GET has allowed method-level status
+  PASS: /api/kg/review-queue GET uses direct backend builder
+  PASS: /api/kg/review-queue GET direct target starts with /
+  PASS: /api/kg/review-queue GET direct method does not carry server credential markers
+  PASS: /api/kg/status/[trackId] has allowed native coverage status
+  PASS: /api/kg/status/[trackId] has backend/native service classification
+  PASS: /api/kg/status/[trackId] has backend path/native action pattern
+  PASS: /api/kg/status/[trackId] has one method strategy per Web method
+  PASS: /api/kg/status/[trackId] method GET has native strategy
+  PASS: /api/kg/status/[trackId] uses generic direct backend builder
+  PASS: /api/kg/status/[trackId] direct backend path starts with /
+  PASS: /api/kg/status/[trackId] direct mapping does not hide server credential markers
+  PASS: /api/kg/status/[trackId] GET has allowed method-level status
+  PASS: /api/kg/status/[trackId] GET uses direct backend builder
+  PASS: /api/kg/status/[trackId] GET direct target starts with /
+  PASS: /api/kg/status/[trackId] GET direct method does not carry server credential markers
+  PASS: /api/kg/upload-material has allowed native coverage status
+  PASS: /api/kg/upload-material has backend/native service classification
+  PASS: /api/kg/upload-material has backend path/native action pattern
+  PASS: /api/kg/upload-material has one method strategy per Web method
+  PASS: /api/kg/upload-material method POST has native strategy
+  PASS: /api/kg/upload-material uses generic direct backend builder
+  PASS: /api/kg/upload-material direct backend path starts with /
+  PASS: /api/kg/upload-material direct mapping does not hide server credential markers
+  PASS: /api/kg/upload-material POST has allowed method-level status
+  PASS: /api/kg/upload-material POST uses direct backend builder
+  PASS: /api/kg/upload-material POST direct target starts with /
+  PASS: /api/kg/upload-material POST direct method does not carry server credential markers
+  PASS: /api/lms/[...path] has allowed native coverage status
+  PASS: /api/lms/[...path] has backend/native service classification
+  PASS: /api/lms/[...path] has backend path/native action pattern
+  PASS: /api/lms/[...path] has one method strategy per Web method
+  PASS: /api/lms/[...path] method DELETE has native strategy
+  PASS: /api/lms/[...path] method GET has native strategy
+  PASS: /api/lms/[...path] method PATCH has native strategy
+  PASS: /api/lms/[...path] method POST has native strategy
+  PASS: /api/lms/[...path] method PUT has native strategy
+  PASS: /api/lms/[...path] uses generic direct backend builder
+  PASS: /api/lms/[...path] direct backend path starts with /
+  PASS: /api/lms/[...path] direct mapping does not hide server credential markers
+  PASS: /api/lms/[...path] DELETE has allowed method-level status
+  PASS: /api/lms/[...path] DELETE uses direct backend builder
+  PASS: /api/lms/[...path] DELETE direct target starts with /
+  PASS: /api/lms/[...path] DELETE direct method does not carry server credential markers
+  PASS: /api/lms/[...path] GET has allowed method-level status
+  PASS: /api/lms/[...path] GET uses direct backend builder
+  PASS: /api/lms/[...path] GET direct target starts with /
+  PASS: /api/lms/[...path] GET direct method does not carry server credential markers
+  PASS: /api/lms/[...path] PATCH has allowed method-level status
+  PASS: /api/lms/[...path] PATCH uses direct backend builder
+  PASS: /api/lms/[...path] PATCH direct target starts with /
+  PASS: /api/lms/[...path] PATCH direct method does not carry server credential markers
+  PASS: /api/lms/[...path] POST has allowed method-level status
+  PASS: /api/lms/[...path] POST uses direct backend builder
+  PASS: /api/lms/[...path] POST direct target starts with /
+  PASS: /api/lms/[...path] POST direct method does not carry server credential markers
+  PASS: /api/lms/[...path] PUT has allowed method-level status
+  PASS: /api/lms/[...path] PUT uses direct backend builder
+  PASS: /api/lms/[...path] PUT direct target starts with /
+  PASS: /api/lms/[...path] PUT direct method does not carry server credential markers
+  PASS: /api/lms/auth/me has allowed native coverage status
+  PASS: /api/lms/auth/me has backend/native service classification
+  PASS: /api/lms/auth/me has backend path/native action pattern
+  PASS: /api/lms/auth/me has one method strategy per Web method
+  PASS: /api/lms/auth/me method GET has native strategy
+  PASS: /api/lms/auth/me uses generic direct backend builder
+  PASS: /api/lms/auth/me direct backend path starts with /
+  PASS: /api/lms/auth/me direct mapping does not hide server credential markers
+  PASS: /api/lms/auth/me GET has allowed method-level status
+  PASS: /api/lms/auth/me GET uses direct backend builder
+  PASS: /api/lms/auth/me GET direct target starts with /
+  PASS: /api/lms/auth/me GET direct method does not carry server credential markers
+  PASS: /api/lms/exam/[sessionId]/monitor/extend has allowed native coverage status
+  PASS: /api/lms/exam/[sessionId]/monitor/extend has backend/native service classification
+  PASS: /api/lms/exam/[sessionId]/monitor/extend has backend path/native action pattern
+  PASS: /api/lms/exam/[sessionId]/monitor/extend has one method strategy per Web method
+  PASS: /api/lms/exam/[sessionId]/monitor/extend method POST has native strategy
+  PASS: /api/lms/exam/[sessionId]/monitor/extend uses generic direct backend builder
+  PASS: /api/lms/exam/[sessionId]/monitor/extend direct backend path starts with /
+  PASS: /api/lms/exam/[sessionId]/monitor/extend direct mapping does not hide server credential markers
+  PASS: /api/lms/exam/[sessionId]/monitor/extend POST has allowed method-level status
+  PASS: /api/lms/exam/[sessionId]/monitor/extend POST uses direct backend builder
+  PASS: /api/lms/exam/[sessionId]/monitor/extend POST direct target starts with /
+  PASS: /api/lms/exam/[sessionId]/monitor/extend POST direct method does not carry server credential markers
+  PASS: /api/lms/exam/[sessionId]/monitor/force-submit has allowed native coverage status
+  PASS: /api/lms/exam/[sessionId]/monitor/force-submit has backend/native service classification
+  PASS: /api/lms/exam/[sessionId]/monitor/force-submit has backend path/native action pattern
+  PASS: /api/lms/exam/[sessionId]/monitor/force-submit has one method strategy per Web method
+  PASS: /api/lms/exam/[sessionId]/monitor/force-submit method POST has native strategy
+  PASS: /api/lms/exam/[sessionId]/monitor/force-submit uses generic direct backend builder
+  PASS: /api/lms/exam/[sessionId]/monitor/force-submit direct backend path starts with /
+  PASS: /api/lms/exam/[sessionId]/monitor/force-submit direct mapping does not hide server credential markers
+  PASS: /api/lms/exam/[sessionId]/monitor/force-submit POST has allowed method-level status
+  PASS: /api/lms/exam/[sessionId]/monitor/force-submit POST uses direct backend builder
+  PASS: /api/lms/exam/[sessionId]/monitor/force-submit POST direct target starts with /
+  PASS: /api/lms/exam/[sessionId]/monitor/force-submit POST direct method does not carry server credential markers
+  PASS: /api/lms/exam/[sessionId]/monitor/notify has allowed native coverage status
+  PASS: /api/lms/exam/[sessionId]/monitor/notify has backend/native service classification
+  PASS: /api/lms/exam/[sessionId]/monitor/notify has backend path/native action pattern
+  PASS: /api/lms/exam/[sessionId]/monitor/notify has one method strategy per Web method
+  PASS: /api/lms/exam/[sessionId]/monitor/notify method POST has native strategy
+  PASS: /api/lms/exam/[sessionId]/monitor/notify uses generic direct backend builder
+  PASS: /api/lms/exam/[sessionId]/monitor/notify direct backend path starts with /
+  PASS: /api/lms/exam/[sessionId]/monitor/notify direct mapping does not hide server credential markers
+  PASS: /api/lms/exam/[sessionId]/monitor/notify POST has allowed method-level status
+  PASS: /api/lms/exam/[sessionId]/monitor/notify POST uses direct backend builder
+  PASS: /api/lms/exam/[sessionId]/monitor/notify POST direct target starts with /
+  PASS: /api/lms/exam/[sessionId]/monitor/notify POST direct method does not carry server credential markers
+  PASS: /api/lms/exam/sessions/lookup has allowed native coverage status
+  PASS: /api/lms/exam/sessions/lookup has backend/native service classification
+  PASS: /api/lms/exam/sessions/lookup has backend path/native action pattern
+  PASS: /api/lms/exam/sessions/lookup has one method strategy per Web method
+  PASS: /api/lms/exam/sessions/lookup method GET has native strategy
+  PASS: /api/lms/exam/sessions/lookup uses generic direct backend builder
+  PASS: /api/lms/exam/sessions/lookup direct backend path starts with /
+  PASS: /api/lms/exam/sessions/lookup direct mapping does not hide server credential markers
+  PASS: /api/lms/exam/sessions/lookup GET has allowed method-level status
+  PASS: /api/lms/exam/sessions/lookup GET uses direct backend builder
+  PASS: /api/lms/exam/sessions/lookup GET direct target starts with /
+  PASS: /api/lms/exam/sessions/lookup GET direct method does not carry server credential markers
+  PASS: /api/lms/health has allowed native coverage status
+  PASS: /api/lms/health has backend/native service classification
+  PASS: /api/lms/health has backend path/native action pattern
+  PASS: /api/lms/health has one method strategy per Web method
+  PASS: /api/lms/health method GET has native strategy
+  PASS: /api/lms/health uses generic direct backend builder
+  PASS: /api/lms/health direct backend path starts with /
+  PASS: /api/lms/health direct mapping does not hide server credential markers
+  PASS: /api/lms/health GET has allowed method-level status
+  PASS: /api/lms/health GET uses direct backend builder
+  PASS: /api/lms/health GET direct target starts with /
+  PASS: /api/lms/health GET direct method does not carry server credential markers
+  PASS: /api/lms/judge/execute has allowed native coverage status
+  PASS: /api/lms/judge/execute has backend/native service classification
+  PASS: /api/lms/judge/execute has backend path/native action pattern
+  PASS: /api/lms/judge/execute has one method strategy per Web method
+  PASS: /api/lms/judge/execute method POST has native strategy
+  PASS: /api/lms/judge/execute uses generic direct backend builder
+  PASS: /api/lms/judge/execute direct backend path starts with /
+  PASS: /api/lms/judge/execute direct mapping does not hide server credential markers
+  PASS: /api/lms/judge/execute POST has allowed method-level status
+  PASS: /api/lms/judge/execute POST uses direct backend builder
+  PASS: /api/lms/judge/execute POST direct target starts with /
+  PASS: /api/lms/judge/execute POST direct method does not carry server credential markers
+  PASS: /api/lms/poll-events has allowed native coverage status
+  PASS: /api/lms/poll-events has backend/native service classification
+  PASS: /api/lms/poll-events has backend path/native action pattern
+  PASS: /api/lms/poll-events has one method strategy per Web method
+  PASS: /api/lms/poll-events method GET has native strategy
+  PASS: /api/lms/poll-events method POST has native strategy
+  PASS: /api/lms/poll-events backend adapter ready has no active blocker id
+  PASS: /api/lms/poll-events backend adapter ready names concrete backend path
+  PASS: /api/lms/poll-events backend adapter ready has backend test/evidence ref
+  PASS: /api/lms/poll-events GET has allowed method-level status
+  PASS: /api/lms/poll-events GET uses backend adapter/direct builder
+  PASS: /api/lms/poll-events GET backend adapter target starts with /api/v1/
+  PASS: /api/lms/poll-events GET backend adapter method has no active blocker id
+  PASS: /api/lms/poll-events POST has allowed method-level status
+  PASS: /api/lms/poll-events POST uses backend adapter/direct builder
+  PASS: /api/lms/poll-events POST backend adapter target starts with /api/v1/
+  PASS: /api/lms/poll-events POST backend adapter method has no active blocker id
+  PASS: /api/lms/submission-code has allowed native coverage status
+  PASS: /api/lms/submission-code has backend/native service classification
+  PASS: /api/lms/submission-code has backend path/native action pattern
+  PASS: /api/lms/submission-code has one method strategy per Web method
+  PASS: /api/lms/submission-code method GET has native strategy
+  PASS: /api/lms/submission-code backend adapter ready has no active blocker id
+  PASS: /api/lms/submission-code backend adapter ready names concrete backend path
+  PASS: /api/lms/submission-code backend adapter ready has backend test/evidence ref
+  PASS: /api/lms/submission-code GET has allowed method-level status
+  PASS: /api/lms/submission-code GET uses backend adapter/direct builder
+  PASS: /api/lms/submission-code GET backend adapter target starts with /api/v1/
+  PASS: /api/lms/submission-code GET backend adapter method has no active blocker id
+  PASS: /api/lms/submit-code has allowed native coverage status
+  PASS: /api/lms/submit-code has backend/native service classification
+  PASS: /api/lms/submit-code has backend path/native action pattern
+  PASS: /api/lms/submit-code has one method strategy per Web method
+  PASS: /api/lms/submit-code method POST has native strategy
+  PASS: /api/lms/submit-code uses generic direct backend builder
+  PASS: /api/lms/submit-code direct backend path starts with /
+  PASS: /api/lms/submit-code direct mapping does not hide server credential markers
+  PASS: /api/lms/submit-code POST has allowed method-level status
+  PASS: /api/lms/submit-code POST uses direct backend builder
+  PASS: /api/lms/submit-code POST direct target starts with /
+  PASS: /api/lms/submit-code POST direct method does not carry server credential markers
+  PASS: /api/lms/upload-file has allowed native coverage status
+  PASS: /api/lms/upload-file has backend/native service classification
+  PASS: /api/lms/upload-file has backend path/native action pattern
+  PASS: /api/lms/upload-file has one method strategy per Web method
+  PASS: /api/lms/upload-file method POST has native strategy
+  PASS: /api/lms/upload-file POST has allowed method-level status
+  PASS: /api/lms/video-upload has allowed native coverage status
+  PASS: /api/lms/video-upload has backend/native service classification
+  PASS: /api/lms/video-upload has backend path/native action pattern
+  PASS: /api/lms/video-upload has one method strategy per Web method
+  PASS: /api/lms/video-upload method GET has native strategy
+  PASS: /api/lms/video-upload method POST has native strategy
+  PASS: /api/lms/video-upload backend adapter ready has no active blocker id
+  PASS: /api/lms/video-upload backend adapter ready names concrete backend path
+  PASS: /api/lms/video-upload backend adapter ready has backend test/evidence ref
+  PASS: /api/lms/video-upload GET has allowed method-level status
+  PASS: /api/lms/video-upload GET uses backend adapter/direct builder
+  PASS: /api/lms/video-upload GET backend adapter target starts with /api/v1/
+  PASS: /api/lms/video-upload GET backend adapter method has no active blocker id
+  PASS: /api/lms/video-upload POST has allowed method-level status
+  PASS: /api/lms/video-upload POST uses backend adapter/direct builder
+  PASS: /api/lms/video-upload POST backend adapter target starts with /api/v1/
+  PASS: /api/lms/video-upload POST backend adapter method has no active blocker id
+  PASS: /api/revalidate/courses has allowed native coverage status
+  PASS: /api/revalidate/courses has backend/native service classification
+  PASS: /api/revalidate/courses has backend path/native action pattern
+  PASS: /api/revalidate/courses has one method strategy per Web method
+  PASS: /api/revalidate/courses method POST has native strategy
+  PASS: /api/revalidate/courses POST has allowed method-level status
+  PASS: /api/socratic/[sessionId] has allowed native coverage status
+  PASS: /api/socratic/[sessionId] has backend/native service classification
+  PASS: /api/socratic/[sessionId] has backend path/native action pattern
+  PASS: /api/socratic/[sessionId] has one method strategy per Web method
+  PASS: /api/socratic/[sessionId] method POST has native strategy
+  PASS: /api/socratic/[sessionId] uses generic direct backend builder
+  PASS: /api/socratic/[sessionId] direct backend path starts with /
+  PASS: /api/socratic/[sessionId] direct mapping does not hide server credential markers
+  PASS: /api/socratic/[sessionId] POST has allowed method-level status
+  PASS: /api/socratic/[sessionId] POST uses direct backend builder
+  PASS: /api/socratic/[sessionId] POST direct target starts with /
+  PASS: /api/socratic/[sessionId] POST direct method does not carry server credential markers
+  PASS: /api/xapi/statements has allowed native coverage status
+  PASS: /api/xapi/statements has backend/native service classification
+  PASS: /api/xapi/statements has backend path/native action pattern
+  PASS: /api/xapi/statements has one method strategy per Web method
+  PASS: /api/xapi/statements method POST has native strategy
+  PASS: /api/xapi/statements uses generic direct backend builder
+  PASS: /api/xapi/statements direct backend path starts with /
+  PASS: /api/xapi/statements direct mapping does not hide server credential markers
+  PASS: /api/xapi/statements POST has allowed method-level status
+  PASS: /api/xapi/statements POST uses direct backend builder
+  PASS: /api/xapi/statements POST direct target starts with /
+  PASS: /api/xapi/statements POST direct method does not carry server credential markers
+  PASS: route direct count matches summary (49)
+  PASS: route server-adapter count matches summary (0)
+  PASS: route runtime-pending count matches summary (0)
+  PASS: route backend-adapter-ready count matches summary (5)
+  PASS: exactly 49 route handlers map wholly to direct backend builder after mixed upload split, got 49
+  PASS: exactly 5 route handlers have backend mobile adapters ready, got 5
+  PASS: no route handlers still require unresolved mobile server adapter after W5 backend adapter task, got 0
+  PASS: no handlers remain runtime endpoint pending after W5 backend realtime adapters, got 0
+  PASS: exactly 4 handlers are native-local/mobile-local/web-only, got 4
+  PASS: at least 50 individual methods remain direct-backend capable, got 58
+  PASS: exactly 7 individual methods have backend mobile adapters ready, got 7
+  PASS: no individual methods require unresolved mobile server adapter, got 0
+  PASS: no individual methods remain runtime endpoint pending, got 0
+  PASS: /api/community/resources is backend-adapter-ready because POST uses lms-core multipart upload instead of phone-side signing
+  PASS: /api/community/resources GET remains direct-backend mapped
+  PASS: /api/community/resources POST is backend-adapter-ready, not unsafe phone-side OBS upload
+  PASS: ApiClient defines DirectBackendRequest
+  PASS: ApiClient implements buildDirectBackendRequest
+  PASS: ApiClient documents server-only credential boundary
+
+=== Results ===
+  Passed: 750
+  Failed: 0
+  Wrote: reports/api-direct-backend-parity.json
+  Wrote: reports/api-direct-backend-parity.md
+
+  API direct backend parity guard PASSED.

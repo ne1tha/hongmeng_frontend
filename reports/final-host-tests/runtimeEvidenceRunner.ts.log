@@ -1,0 +1,18 @@
+
+=== Runtime Evidence Runner Static Check ===
+
+  ✓ runner passes backendBaseUrl want parameter to aa start
+  ✓ runner enables autoHealthCheck want parameter
+  ✓ runner parses runtime backend-call hilog marker
+  ✓ runner blocks PASS when backend-call marker is missing
+  ✓ runner has command/output sanitization
+  ✓ runner redacts backend URLs in retained reports
+  ✓ RuntimeConfig declares backend URL want key
+  ✓ RuntimeConfig declares auto health want key
+  ✓ EntryAbility consumes launch want parameters
+  ✓ Index auto-runs health check for runtime evidence
+
+=== Results ===
+
+  Passed: 10
+  Failed: 0

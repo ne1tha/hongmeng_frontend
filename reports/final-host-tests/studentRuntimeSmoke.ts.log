@@ -1,0 +1,21 @@
+
+=== Student Runtime Smoke Guard ===
+
+  ✓ DashboardPage honors mock data mode at runtime
+  ✓ DashboardPage can leave LOADING and render loaded content
+  ✓ DashboardPage no longer ships shape-only loading placeholder
+  ✓ CoursesPage honors mock data mode at runtime
+  ✓ CoursesPage can leave LOADING and render loaded content
+  ✓ CoursesPage no longer ships shape-only loading placeholder
+  ✓ TasksPage honors mock data mode at runtime
+  ✓ TasksPage can leave LOADING and render loaded content
+  ✓ TasksPage no longer ships shape-only loading placeholder
+  ✓ QaPage has a real sendQuestion handler
+  ✓ QaPage appends sent/answer messages
+  ✓ QaPage clears input after send
+  ✓ QaPage Send button is not a no-op placeholder
+
+=== Results ===
+
+  Passed: 13
+  Failed: 0

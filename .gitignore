@@ -1,0 +1,12 @@
+# HarmonyOS / hvigor generated state
+.hvigor/*
+build/
+entry/build/
+**/.preview/
+
+# Local dependencies and test outputs
+node_modules/
+oh_modules/
+reports/*.tmp
+.idea/
+.codex_backup/

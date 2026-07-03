@@ -1,0 +1,329 @@
+
+=== Route Coverage: Row ID → Route ID Mapping ===
+
+  PASS: 36 route rows in coverage map (>=34 expected)
+  PASS: Row "route-auth-2fa-verify" → route "auth2faVerify" exists in lane registry
+  PASS: Row "route-auth-forgot-password" → route "authForgotPassword" exists in lane registry
+  PASS: Row "route-auth-login" → route "authLogin" exists in lane registry
+  PASS: Row "route-auth-register" → route "authRegister" exists in lane registry
+  PASS: Row "route-auth-reset-password" → route "authResetPassword" exists in lane registry
+  PASS: Row "route-auth-verify-email" → route "authVerifyEmail" exists in lane registry
+  PASS: Row "route-onboarding" → route "onboarding" exists in lane registry
+  PASS: Row "route-courses" → route "courses" exists in lane registry
+  PASS: Row "route-courses-id" → route "courseDetail" exists in lane registry
+  PASS: Row "route-dashboard" → route "dashboard" exists in lane registry
+  PASS: Row "route-notifications" → route "notifications" exists in lane registry
+  PASS: Row "route-settings" → route "settings" exists in lane registry
+  PASS: Row "route-tasks" → route "tasks" exists in lane registry
+  PASS: Row "route-tasks-id" → route "taskDetail" exists in lane registry
+  PASS: Row "route-courses-id-attendance" → route "courseAttendance" exists in lane registry
+  PASS: Row "route-courses-id-groups" → route "courseGroups" exists in lane registry
+  PASS: Row "route-courses-id-progress" → route "courseProgress" exists in lane registry
+  PASS: Row "route-courses-id-sections" → route "courseSections" exists in lane registry
+  PASS: Row "route-discuss" → route "discuss" exists in lane registry
+  PASS: Row "route-discuss-questions-id" → route "discussQuestion" exists in lane registry
+  PASS: Row "route-discuss-threads-id" → route "discussThread" exists in lane registry
+  PASS: Row "route-exams-id" → route "exam" exists in lane registry
+  PASS: Row "route-exams-id-reflection" → route "examReflection" exists in lane registry
+  PASS: Row "route-knowledge-graph" → route "knowledgeGraph" exists in lane registry
+  PASS: Row "route-knowledge-graph-id" → route "knowledgeGraphDetail" exists in lane registry
+  PASS: Row "route-poll-pollId" → route "poll" exists in lane registry
+  PASS: Row "route-qa" → route "qa" exists in lane registry
+  PASS: Row "route-review" → route "review" exists in lane registry
+  PASS: Row "route-shortcuts" → route "shortcuts" exists in lane registry
+  PASS: Row "route-tasks-id-socratic" → route "socraticSession" exists in lane registry
+  PASS: Row "route-public-index" → route "publicIndex" exists in lane registry
+  PASS: Row "route-legal-privacy" → route "legalPrivacy" exists in lane registry
+  PASS: Row "route-legal-terms" → route "legalTerms" exists in lane registry
+  PASS: Row "route-resources" → route "resources" exists in lane registry
+  PASS: Row "route-resources-id" → route "resourceDetail" exists in lane registry
+  PASS: Row "route-settings-privacy" → route "settingsPrivacy" exists in lane registry
+  PASS: All 38 route IDs unique
+
+=== Route Count by Category ===
+
+  PASS: 6 auth routes defined
+  PASS: >=7 public routes (7)
+  PASS: >=20 authenticated student routes (25)
+
+=== Total Route Count ===
+
+  PASS: 38 total lane routes (34 coverage + 4 sub-pages)
+
+=== Role Guard: Positive Access Checks ===
+
+  PASS: anonymous can access login
+  PASS: student can access login
+  PASS: teacher can access login
+  PASS: anonymous can access landing page
+  PASS: student can access landing
+  PASS: student with auth can access dashboard
+  PASS: teacher can access student dashboard (role hierarchy)
+  PASS: admin can access student dashboard (role hierarchy)
+
+=== Role Guard: Negative Access Checks ===
+
+  PASS: anonymous blocked from dashboard
+  PASS: student without auth blocked from dashboard
+  PASS: anonymous blocked from onboarding
+  PASS: student without auth blocked from onboarding
+  PASS: student cannot access admin role routes
+  PASS: anonymous cannot access student role routes
+
+=== API Row Coverage ===
+
+  PASS: 24 assigned API rows
+  PASS: >=10 auth API rows (14)
+  PASS: >=7 LMS API rows (7)
+  PASS: >=2 other API rows (3)
+  PASS: API row ID "api-auth-2fa-verify" is valid
+  PASS: API row ID "api-auth-forgot-password" is valid
+  PASS: API row ID "api-auth-login" is valid
+  PASS: API row ID "api-auth-logout" is valid
+  PASS: API row ID "api-auth-register" is valid
+  PASS: API row ID "api-auth-reset-password" is valid
+  PASS: API row ID "api-auth-verify-email" is valid
+  PASS: API row ID "api-auth-send-verification-email" is valid
+  PASS: API row ID "api-auth-refresh" is valid
+  PASS: API row ID "api-auth-passkey-login-options" is valid
+  PASS: API row ID "api-auth-passkey-login-verify" is valid
+  PASS: API row ID "api-auth-onboarding" is valid
+  PASS: API row ID "api-auth-onboarding-complete" is valid
+  PASS: API row ID "api-auth-courses" is valid
+  PASS: API row ID "api-lms-auth-me" is valid
+  PASS: API row ID "api-lms-submit-code" is valid
+  PASS: API row ID "api-lms-submission-code" is valid
+  PASS: API row ID "api-lms-upload-file" is valid
+  PASS: API row ID "api-lms-poll-events" is valid
+  PASS: API row ID "api-lms-judge-execute" is valid
+  PASS: API row ID "api-lms-catchall" is valid
+  PASS: API row ID "api-exam-id-reflection" is valid
+  PASS: API row ID "api-ai-tutor-misconception-diagnose" is valid
+  PASS: API row ID "api-socratic-sessionId" is valid
+
+=== Total Coverage: Routes + APIs ===
+
+  PASS: 60 total rows (36 routes + 24 APIs) = assigned 60 row slice
+  PASS: Total coverage >= 58, close to assigned 60 rows
+
+=== Empty/Loading/Error State Coverage ===
+
+  PASS: Route "auth2faVerify" has valid pagePath: pages/Auth2faVerifyPage
+  PASS: Route "auth2faVerify" has valid icon: ic_security
+  PASS: Route "authForgotPassword" has valid pagePath: pages/AuthForgotPasswordPage
+  PASS: Route "authForgotPassword" has valid icon: ic_help
+  PASS: Route "authLogin" has valid pagePath: pages/AuthLoginPage
+  PASS: Route "authLogin" has valid icon: ic_login
+  PASS: Route "authRegister" has valid pagePath: pages/AuthRegisterPage
+  PASS: Route "authRegister" has valid icon: ic_register
+  PASS: Route "authResetPassword" has valid pagePath: pages/AuthResetPasswordPage
+  PASS: Route "authResetPassword" has valid icon: ic_lock
+  PASS: Route "authVerifyEmail" has valid pagePath: pages/AuthVerifyEmailPage
+  PASS: Route "authVerifyEmail" has valid icon: ic_email
+  PASS: Route "onboarding" has valid pagePath: pages/OnboardingPage
+  PASS: Route "onboarding" has valid icon: ic_onboarding
+  PASS: Route "dashboard" has valid pagePath: pages/DashboardPage
+  PASS: Route "dashboard" has valid icon: ic_dashboard
+  PASS: Route "courses" has valid pagePath: pages/CoursesPage
+  PASS: Route "courses" has valid icon: ic_courses
+  PASS: Route "courseDetail" has valid pagePath: pages/CourseDetailPage
+  PASS: Route "courseDetail" has valid icon: ic_course
+  PASS: Route "notifications" has valid pagePath: pages/NotificationsPage
+  PASS: Route "notifications" has valid icon: ic_notifications
+  PASS: Route "settings" has valid pagePath: pages/SettingsPage
+  PASS: Route "settings" has valid icon: ic_settings
+  PASS: Route "tasks" has valid pagePath: pages/TasksPage
+  PASS: Route "tasks" has valid icon: ic_tasks
+  PASS: Route "taskDetail" has valid pagePath: pages/TaskDetailPage
+  PASS: Route "taskDetail" has valid icon: ic_task
+  PASS: Route "courseAttendance" has valid pagePath: pages/CourseAttendancePage
+  PASS: Route "courseAttendance" has valid icon: ic_attendance
+  PASS: Route "courseGroups" has valid pagePath: pages/CourseGroupsPage
+  PASS: Route "courseGroups" has valid icon: ic_groups
+  PASS: Route "courseProgress" has valid pagePath: pages/CourseProgressPage
+  PASS: Route "courseProgress" has valid icon: ic_progress
+  PASS: Route "courseSections" has valid pagePath: pages/CourseSectionsPage
+  PASS: Route "courseSections" has valid icon: ic_sections
+  PASS: Route "discuss" has valid pagePath: pages/DiscussPage
+  PASS: Route "discuss" has valid icon: ic_discuss
+  PASS: Route "discussQuestion" has valid pagePath: pages/DiscussQuestionPage
+  PASS: Route "discussQuestion" has valid icon: ic_question
+  PASS: Route "discussThread" has valid pagePath: pages/DiscussThreadPage
+  PASS: Route "discussThread" has valid icon: ic_thread
+  PASS: Route "exam" has valid pagePath: pages/ExamPage
+  PASS: Route "exam" has valid icon: ic_exam
+  PASS: Route "examReflection" has valid pagePath: pages/ExamReflectionPage
+  PASS: Route "examReflection" has valid icon: ic_reflection
+  PASS: Route "knowledgeGraph" has valid pagePath: pages/KnowledgeGraphPage
+  PASS: Route "knowledgeGraph" has valid icon: ic_graph
+  PASS: Route "knowledgeGraphDetail" has valid pagePath: pages/KnowledgeGraphDetailPage
+  PASS: Route "knowledgeGraphDetail" has valid icon: ic_graph_node
+  PASS: Route "poll" has valid pagePath: pages/PollPage
+  PASS: Route "poll" has valid icon: ic_poll
+  PASS: Route "qa" has valid pagePath: pages/QaPage
+  PASS: Route "qa" has valid icon: ic_qa
+  PASS: Route "review" has valid pagePath: pages/ReviewPage
+  PASS: Route "review" has valid icon: ic_review
+  PASS: Route "shortcuts" has valid pagePath: pages/ShortcutsPage
+  PASS: Route "shortcuts" has valid icon: ic_shortcuts
+  PASS: Route "socraticSession" has valid pagePath: pages/SocraticSessionPage
+  PASS: Route "socraticSession" has valid icon: ic_socratic
+  PASS: Route "publicIndex" has valid pagePath: pages/PublicIndexPage
+  PASS: Route "publicIndex" has valid icon: ic_home
+  PASS: Route "publicCourses" has valid pagePath: pages/PublicCoursesPage
+  PASS: Route "publicCourses" has valid icon: ic_courses
+  PASS: Route "publicCourseDetail" has valid pagePath: pages/PublicCourseDetailPage
+  PASS: Route "publicCourseDetail" has valid icon: ic_course
+  PASS: Route "legalPrivacy" has valid pagePath: pages/LegalPrivacyPage
+  PASS: Route "legalPrivacy" has valid icon: ic_legal
+  PASS: Route "legalTerms" has valid pagePath: pages/LegalTermsPage
+  PASS: Route "legalTerms" has valid icon: ic_legal
+  PASS: Route "resources" has valid pagePath: pages/ResourcesPage
+  PASS: Route "resources" has valid icon: ic_resources
+  PASS: Route "resourceDetail" has valid pagePath: pages/ResourceDetailPage
+  PASS: Route "resourceDetail" has valid icon: ic_resource
+  PASS: Route "settingsPrivacy" has valid pagePath: pages/SettingsPrivacyPage
+  PASS: Route "settingsPrivacy" has valid icon: ic_privacy
+
+=== API Request Shape Mapping ===
+
+  PASS: Endpoint "AUTH_REGISTER" referenced in coverage
+  PASS: Endpoint "AUTH_LOGIN" referenced in coverage
+  PASS: Endpoint "AUTH_REFRESH" referenced in coverage
+  PASS: Endpoint "AUTH_ME" referenced in coverage
+  PASS: Endpoint "COURSES" referenced in coverage
+  PASS: Endpoint "TASKS" referenced in coverage
+  PASS: Endpoint "TASK_SUBMIT" referenced in coverage
+
+=== Widget Debt Identification ===
+
+  PASS: 8 widget-debt routes identified
+  PASS: Widget debt route "taskDetail" exists in registry
+  PASS: Widget debt route "knowledgeGraph" exists in registry
+  PASS: Widget debt route "knowledgeGraphDetail" exists in registry
+  PASS: Widget debt route "courseProgress" exists in registry
+  PASS: Widget debt route "socraticSession" exists in registry
+  PASS: Widget debt route "poll" exists in registry
+  PASS: Widget debt route "qa" exists in registry
+  PASS: Widget debt route "exam" exists in registry
+
+=== Metadata Validation ===
+
+  PASS: Route "auth2faVerify" has title: "Two-Factor Verification"
+  PASS: Route "auth2faVerify" has pagePath
+  PASS: Route "authForgotPassword" has title: "Forgot Password"
+  PASS: Route "authForgotPassword" has pagePath
+  PASS: Route "authLogin" has title: "Login"
+  PASS: Route "authLogin" has pagePath
+  PASS: Route "authRegister" has title: "Register"
+  PASS: Route "authRegister" has pagePath
+  PASS: Route "authResetPassword" has title: "Reset Password"
+  PASS: Route "authResetPassword" has pagePath
+  PASS: Route "authVerifyEmail" has title: "Verify Email"
+  PASS: Route "authVerifyEmail" has pagePath
+  PASS: Route "onboarding" has title: "Onboarding"
+  PASS: Route "onboarding" has pagePath
+  PASS: Route "dashboard" has title: "Dashboard"
+  PASS: Route "dashboard" has pagePath
+  PASS: Route "courses" has title: "Courses"
+  PASS: Route "courses" has pagePath
+  PASS: Route "courseDetail" has title: "Course"
+  PASS: Route "courseDetail" has pagePath
+  PASS: Route "notifications" has title: "Notifications"
+  PASS: Route "notifications" has pagePath
+  PASS: Route "settings" has title: "Settings"
+  PASS: Route "settings" has pagePath
+  PASS: Route "tasks" has title: "Tasks"
+  PASS: Route "tasks" has pagePath
+  PASS: Route "taskDetail" has title: "Task"
+  PASS: Route "taskDetail" has pagePath
+  PASS: Route "courseAttendance" has title: "Attendance"
+  PASS: Route "courseAttendance" has pagePath
+  PASS: Route "courseGroups" has title: "Groups"
+  PASS: Route "courseGroups" has pagePath
+  PASS: Route "courseProgress" has title: "Progress"
+  PASS: Route "courseProgress" has pagePath
+  PASS: Route "courseSections" has title: "Sections"
+  PASS: Route "courseSections" has pagePath
+  PASS: Route "discuss" has title: "Discuss"
+  PASS: Route "discuss" has pagePath
+  PASS: Route "discussQuestion" has title: "Question"
+  PASS: Route "discussQuestion" has pagePath
+  PASS: Route "discussThread" has title: "Thread"
+  PASS: Route "discussThread" has pagePath
+  PASS: Route "exam" has title: "Exam"
+  PASS: Route "exam" has pagePath
+  PASS: Route "examReflection" has title: "Exam Reflection"
+  PASS: Route "examReflection" has pagePath
+  PASS: Route "knowledgeGraph" has title: "Knowledge Graph"
+  PASS: Route "knowledgeGraph" has pagePath
+  PASS: Route "knowledgeGraphDetail" has title: "Graph Node"
+  PASS: Route "knowledgeGraphDetail" has pagePath
+  PASS: Route "poll" has title: "Poll"
+  PASS: Route "poll" has pagePath
+  PASS: Route "qa" has title: "Q&A"
+  PASS: Route "qa" has pagePath
+  PASS: Route "review" has title: "Review"
+  PASS: Route "review" has pagePath
+  PASS: Route "shortcuts" has title: "Shortcuts"
+  PASS: Route "shortcuts" has pagePath
+  PASS: Route "socraticSession" has title: "Socratic Session"
+  PASS: Route "socraticSession" has pagePath
+  PASS: Route "publicIndex" has title: "Home"
+  PASS: Route "publicIndex" has pagePath
+  PASS: Route "publicCourses" has title: "Courses"
+  PASS: Route "publicCourses" has pagePath
+  PASS: Route "publicCourseDetail" has title: "Course"
+  PASS: Route "publicCourseDetail" has pagePath
+  PASS: Route "legalPrivacy" has title: "Privacy Policy"
+  PASS: Route "legalPrivacy" has pagePath
+  PASS: Route "legalTerms" has title: "Terms of Service"
+  PASS: Route "legalTerms" has pagePath
+  PASS: Route "resources" has title: "Resources"
+  PASS: Route "resources" has pagePath
+  PASS: Route "resourceDetail" has title: "Resource"
+  PASS: Route "resourceDetail" has pagePath
+  PASS: Route "settingsPrivacy" has title: "Privacy Settings"
+  PASS: Route "settingsPrivacy" has pagePath
+  PASS: Auth route "auth2faVerify" minRole is ANONYMOUS
+  PASS: Auth route "auth2faVerify" does not require auth
+  PASS: Auth route "authForgotPassword" minRole is ANONYMOUS
+  PASS: Auth route "authForgotPassword" does not require auth
+  PASS: Auth route "authLogin" minRole is ANONYMOUS
+  PASS: Auth route "authLogin" does not require auth
+  PASS: Auth route "authRegister" minRole is ANONYMOUS
+  PASS: Auth route "authRegister" does not require auth
+  PASS: Auth route "authResetPassword" minRole is ANONYMOUS
+  PASS: Auth route "authResetPassword" does not require auth
+  PASS: Auth route "authVerifyEmail" minRole is ANONYMOUS
+  PASS: Auth route "authVerifyEmail" does not require auth
+  PASS: Student route "onboarding" requires auth
+  PASS: Student route "dashboard" requires auth
+  PASS: Student route "courses" requires auth
+  PASS: Student route "courseDetail" requires auth
+  PASS: Student route "notifications" requires auth
+  PASS: Student route "settings" requires auth
+  PASS: Student route "tasks" requires auth
+  PASS: Student route "taskDetail" requires auth
+  PASS: Student route "courseAttendance" requires auth
+  PASS: Student route "courseGroups" requires auth
+  PASS: Student route "courseProgress" requires auth
+  PASS: Student route "courseSections" requires auth
+  PASS: Student route "discuss" requires auth
+  PASS: Student route "discussQuestion" requires auth
+  PASS: Student route "discussThread" requires auth
+  PASS: Student route "exam" requires auth
+  PASS: Student route "examReflection" requires auth
+  PASS: Student route "knowledgeGraph" requires auth
+  PASS: Student route "knowledgeGraphDetail" requires auth
+  PASS: Student route "poll" requires auth
+  PASS: Student route "qa" requires auth
+  PASS: Student route "review" requires auth
+  PASS: Student route "shortcuts" requires auth
+  PASS: Student route "socraticSession" requires auth
+  PASS: Student route "settingsPrivacy" requires auth
+
+=== Results ===
+
+  Passed: 291
+  Failed: 0

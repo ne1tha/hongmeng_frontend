@@ -1,0 +1,546 @@
+
+=== Native Interaction Parity Static Guard ===
+
+  PASS: source exists for /
+  PASS: / source is not route-only placeholder by pattern /native route entry/i
+  PASS: / source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: / source is not route-only placeholder by pattern /route entry shape/i
+  PASS: / source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: / source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: / source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: / has native interaction/fallback marker
+  PASS: source exists for /admin
+  PASS: /admin source is not route-only placeholder by pattern /native route entry/i
+  PASS: /admin source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /admin source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /admin source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /admin source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /admin source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /admin has native interaction/fallback marker
+  PASS: source exists for /admin/academic-years
+  PASS: /admin/academic-years source is not route-only placeholder by pattern /native route entry/i
+  PASS: /admin/academic-years source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /admin/academic-years source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /admin/academic-years source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /admin/academic-years source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /admin/academic-years source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /admin/academic-years has native interaction/fallback marker
+  PASS: source exists for /admin/semesters
+  PASS: /admin/semesters source is not route-only placeholder by pattern /native route entry/i
+  PASS: /admin/semesters source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /admin/semesters source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /admin/semesters source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /admin/semesters source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /admin/semesters source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /admin/semesters has native interaction/fallback marker
+  PASS: source exists for /auth/2fa-verify
+  PASS: /auth/2fa-verify source is not route-only placeholder by pattern /native route entry/i
+  PASS: /auth/2fa-verify source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /auth/2fa-verify source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /auth/2fa-verify source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /auth/2fa-verify source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /auth/2fa-verify source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /auth/2fa-verify has native interaction/fallback marker
+  PASS: source exists for /auth/forgot-password
+  PASS: /auth/forgot-password source is not route-only placeholder by pattern /native route entry/i
+  PASS: /auth/forgot-password source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /auth/forgot-password source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /auth/forgot-password source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /auth/forgot-password source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /auth/forgot-password source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /auth/forgot-password has native interaction/fallback marker
+  PASS: source exists for /auth/login
+  PASS: /auth/login source is not route-only placeholder by pattern /native route entry/i
+  PASS: /auth/login source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /auth/login source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /auth/login source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /auth/login source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /auth/login source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /auth/login has native interaction/fallback marker
+  PASS: source exists for /auth/register
+  PASS: /auth/register source is not route-only placeholder by pattern /native route entry/i
+  PASS: /auth/register source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /auth/register source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /auth/register source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /auth/register source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /auth/register source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /auth/register has native interaction/fallback marker
+  PASS: source exists for /auth/reset-password
+  PASS: /auth/reset-password source is not route-only placeholder by pattern /native route entry/i
+  PASS: /auth/reset-password source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /auth/reset-password source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /auth/reset-password source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /auth/reset-password source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /auth/reset-password source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /auth/reset-password has native interaction/fallback marker
+  PASS: source exists for /auth/verify-email
+  PASS: /auth/verify-email source is not route-only placeholder by pattern /native route entry/i
+  PASS: /auth/verify-email source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /auth/verify-email source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /auth/verify-email source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /auth/verify-email source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /auth/verify-email source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /auth/verify-email has native interaction/fallback marker
+  PASS: source exists for /courses
+  PASS: /courses source is not route-only placeholder by pattern /native route entry/i
+  PASS: /courses source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /courses source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /courses source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /courses source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /courses source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /courses has native interaction/fallback marker
+  PASS: source exists for /courses/[id]
+  PASS: /courses/[id] source is not route-only placeholder by pattern /native route entry/i
+  PASS: /courses/[id] source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /courses/[id] source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /courses/[id] source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /courses/[id] source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /courses/[id] source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /courses/[id] has native interaction/fallback marker
+  PASS: source exists for /courses/[id]/attendance
+  PASS: /courses/[id]/attendance source is not route-only placeholder by pattern /native route entry/i
+  PASS: /courses/[id]/attendance source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /courses/[id]/attendance source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /courses/[id]/attendance source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /courses/[id]/attendance source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /courses/[id]/attendance source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /courses/[id]/attendance has native interaction/fallback marker
+  PASS: source exists for /courses/[id]/groups
+  PASS: /courses/[id]/groups source is not route-only placeholder by pattern /native route entry/i
+  PASS: /courses/[id]/groups source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /courses/[id]/groups source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /courses/[id]/groups source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /courses/[id]/groups source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /courses/[id]/groups source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /courses/[id]/groups has native interaction/fallback marker
+  PASS: source exists for /courses/[id]/progress
+  PASS: /courses/[id]/progress source is not route-only placeholder by pattern /native route entry/i
+  PASS: /courses/[id]/progress source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /courses/[id]/progress source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /courses/[id]/progress source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /courses/[id]/progress source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /courses/[id]/progress source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /courses/[id]/progress has native interaction/fallback marker
+  PASS: source exists for /courses/[id]/sections
+  PASS: /courses/[id]/sections source is not route-only placeholder by pattern /native route entry/i
+  PASS: /courses/[id]/sections source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /courses/[id]/sections source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /courses/[id]/sections source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /courses/[id]/sections source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /courses/[id]/sections source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /courses/[id]/sections has native interaction/fallback marker
+  PASS: source exists for /dashboard
+  PASS: /dashboard source is not route-only placeholder by pattern /native route entry/i
+  PASS: /dashboard source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /dashboard source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /dashboard source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /dashboard source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /dashboard source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /dashboard has native interaction/fallback marker
+  PASS: source exists for /discuss
+  PASS: /discuss source is not route-only placeholder by pattern /native route entry/i
+  PASS: /discuss source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /discuss source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /discuss source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /discuss source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /discuss source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /discuss has native interaction/fallback marker
+  PASS: source exists for /discuss/questions/[id]
+  PASS: /discuss/questions/[id] source is not route-only placeholder by pattern /native route entry/i
+  PASS: /discuss/questions/[id] source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /discuss/questions/[id] source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /discuss/questions/[id] source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /discuss/questions/[id] source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /discuss/questions/[id] source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /discuss/questions/[id] has native interaction/fallback marker
+  PASS: source exists for /discuss/threads/[id]
+  PASS: /discuss/threads/[id] source is not route-only placeholder by pattern /native route entry/i
+  PASS: /discuss/threads/[id] source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /discuss/threads/[id] source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /discuss/threads/[id] source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /discuss/threads/[id] source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /discuss/threads/[id] source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /discuss/threads/[id] has native interaction/fallback marker
+  PASS: source exists for /exams/[id]
+  PASS: /exams/[id] source is not route-only placeholder by pattern /native route entry/i
+  PASS: /exams/[id] source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /exams/[id] source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /exams/[id] source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /exams/[id] source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /exams/[id] source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /exams/[id] has native interaction/fallback marker
+  PASS: source exists for /exams/[id]/reflection
+  PASS: /exams/[id]/reflection source is not route-only placeholder by pattern /native route entry/i
+  PASS: /exams/[id]/reflection source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /exams/[id]/reflection source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /exams/[id]/reflection source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /exams/[id]/reflection source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /exams/[id]/reflection source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /exams/[id]/reflection has native interaction/fallback marker
+  PASS: source exists for /knowledge-graph
+  PASS: /knowledge-graph source is not route-only placeholder by pattern /native route entry/i
+  PASS: /knowledge-graph source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /knowledge-graph source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /knowledge-graph source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /knowledge-graph source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /knowledge-graph source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /knowledge-graph has native interaction/fallback marker
+  PASS: source exists for /knowledge-graph/[id]
+  PASS: /knowledge-graph/[id] source is not route-only placeholder by pattern /native route entry/i
+  PASS: /knowledge-graph/[id] source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /knowledge-graph/[id] source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /knowledge-graph/[id] source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /knowledge-graph/[id] source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /knowledge-graph/[id] source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /knowledge-graph/[id] has native interaction/fallback marker
+  PASS: source exists for /legal/privacy
+  PASS: /legal/privacy source is not route-only placeholder by pattern /native route entry/i
+  PASS: /legal/privacy source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /legal/privacy source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /legal/privacy source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /legal/privacy source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /legal/privacy source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: source exists for /legal/terms
+  PASS: /legal/terms source is not route-only placeholder by pattern /native route entry/i
+  PASS: /legal/terms source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /legal/terms source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /legal/terms source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /legal/terms source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /legal/terms source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: source exists for /notifications
+  PASS: /notifications source is not route-only placeholder by pattern /native route entry/i
+  PASS: /notifications source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /notifications source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /notifications source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /notifications source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /notifications source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /notifications has native interaction/fallback marker
+  PASS: source exists for /onboarding
+  PASS: /onboarding source is not route-only placeholder by pattern /native route entry/i
+  PASS: /onboarding source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /onboarding source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /onboarding source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /onboarding source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /onboarding source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /onboarding has native interaction/fallback marker
+  PASS: source exists for /poll/[pollId]
+  PASS: /poll/[pollId] source is not route-only placeholder by pattern /native route entry/i
+  PASS: /poll/[pollId] source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /poll/[pollId] source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /poll/[pollId] source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /poll/[pollId] source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /poll/[pollId] source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /poll/[pollId] has native interaction/fallback marker
+  PASS: source exists for /qa
+  PASS: /qa source is not route-only placeholder by pattern /native route entry/i
+  PASS: /qa source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /qa source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /qa source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /qa source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /qa source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /qa has native interaction/fallback marker
+  PASS: source exists for /resources
+  PASS: /resources source is not route-only placeholder by pattern /native route entry/i
+  PASS: /resources source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /resources source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /resources source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /resources source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /resources source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /resources has native interaction/fallback marker
+  PASS: source exists for /resources/[id]
+  PASS: /resources/[id] source is not route-only placeholder by pattern /native route entry/i
+  PASS: /resources/[id] source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /resources/[id] source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /resources/[id] source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /resources/[id] source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /resources/[id] source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /resources/[id] has native interaction/fallback marker
+  PASS: source exists for /review
+  PASS: /review source is not route-only placeholder by pattern /native route entry/i
+  PASS: /review source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /review source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /review source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /review source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /review source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /review has native interaction/fallback marker
+  PASS: source exists for /settings
+  PASS: /settings source is not route-only placeholder by pattern /native route entry/i
+  PASS: /settings source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /settings source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /settings source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /settings source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /settings source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /settings has native interaction/fallback marker
+  PASS: source exists for /settings/privacy
+  PASS: /settings/privacy source is not route-only placeholder by pattern /native route entry/i
+  PASS: /settings/privacy source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /settings/privacy source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /settings/privacy source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /settings/privacy source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /settings/privacy source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /settings/privacy has native interaction/fallback marker
+  PASS: source exists for /shortcuts
+  PASS: /shortcuts source is not route-only placeholder by pattern /native route entry/i
+  PASS: /shortcuts source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /shortcuts source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /shortcuts source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /shortcuts source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /shortcuts source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /shortcuts has native interaction/fallback marker
+  PASS: source exists for /tasks
+  PASS: /tasks source is not route-only placeholder by pattern /native route entry/i
+  PASS: /tasks source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /tasks source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /tasks source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /tasks source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /tasks source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /tasks has native interaction/fallback marker
+  PASS: source exists for /tasks/[id]
+  PASS: /tasks/[id] source is not route-only placeholder by pattern /native route entry/i
+  PASS: /tasks/[id] source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /tasks/[id] source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /tasks/[id] source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /tasks/[id] source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /tasks/[id] source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /tasks/[id] has native interaction/fallback marker
+  PASS: source exists for /tasks/[id]/socratic
+  PASS: /tasks/[id]/socratic source is not route-only placeholder by pattern /native route entry/i
+  PASS: /tasks/[id]/socratic source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /tasks/[id]/socratic source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /tasks/[id]/socratic source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /tasks/[id]/socratic source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /tasks/[id]/socratic source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /tasks/[id]/socratic has native interaction/fallback marker
+  PASS: source exists for /teacher/announcements
+  PASS: /teacher/announcements source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/announcements source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/announcements source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/announcements source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/announcements source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/announcements source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/announcements has native interaction/fallback marker
+  PASS: source exists for /teacher/courses
+  PASS: /teacher/courses source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/courses source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/courses source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/courses source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/courses source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/courses source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/courses has native interaction/fallback marker
+  PASS: source exists for /teacher/courses/[id]
+  PASS: /teacher/courses/[id] source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/courses/[id] source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/courses/[id] source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/courses/[id] source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/courses/[id] source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/courses/[id] source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/courses/[id] has native interaction/fallback marker
+  PASS: source exists for /teacher/courses/[id]/materials
+  PASS: /teacher/courses/[id]/materials source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/courses/[id]/materials source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/courses/[id]/materials source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/courses/[id]/materials source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/courses/[id]/materials source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/courses/[id]/materials source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/courses/[id]/materials has native interaction/fallback marker
+  PASS: source exists for /teacher/courses/[id]/sections
+  PASS: /teacher/courses/[id]/sections source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/courses/[id]/sections source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/courses/[id]/sections source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/courses/[id]/sections source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/courses/[id]/sections source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/courses/[id]/sections source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/courses/[id]/sections has native interaction/fallback marker
+  PASS: source exists for /teacher/courses/[id]/sections/[sectionId]
+  PASS: /teacher/courses/[id]/sections/[sectionId] source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/courses/[id]/sections/[sectionId] source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/courses/[id]/sections/[sectionId] source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/courses/[id]/sections/[sectionId] source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/courses/[id]/sections/[sectionId] source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/courses/[id]/sections/[sectionId] source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/courses/[id]/sections/[sectionId] has native interaction/fallback marker
+  PASS: source exists for /teacher/courses/[id]/sections/[sectionId]/attendance
+  PASS: /teacher/courses/[id]/sections/[sectionId]/attendance source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/courses/[id]/sections/[sectionId]/attendance source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/courses/[id]/sections/[sectionId]/attendance source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/courses/[id]/sections/[sectionId]/attendance source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/courses/[id]/sections/[sectionId]/attendance source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/courses/[id]/sections/[sectionId]/attendance source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/courses/[id]/sections/[sectionId]/attendance has native interaction/fallback marker
+  PASS: source exists for /teacher/courses/new
+  PASS: /teacher/courses/new source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/courses/new source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/courses/new source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/courses/new source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/courses/new source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/courses/new source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/courses/new has native interaction/fallback marker
+  PASS: source exists for /teacher/dashboard
+  PASS: /teacher/dashboard source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/dashboard source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/dashboard source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/dashboard source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/dashboard source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/dashboard source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/dashboard has native interaction/fallback marker
+  PASS: source exists for /teacher/exams/[id]/analytics
+  PASS: /teacher/exams/[id]/analytics source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/exams/[id]/analytics source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/exams/[id]/analytics source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/exams/[id]/analytics source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/exams/[id]/analytics source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/exams/[id]/analytics source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/exams/[id]/analytics has native interaction/fallback marker
+  PASS: source exists for /teacher/exams/[id]/grade
+  PASS: /teacher/exams/[id]/grade source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/exams/[id]/grade source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/exams/[id]/grade source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/exams/[id]/grade source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/exams/[id]/grade source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/exams/[id]/grade source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/exams/[id]/grade has native interaction/fallback marker
+  PASS: source exists for /teacher/exams/[id]/monitor
+  PASS: /teacher/exams/[id]/monitor source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/exams/[id]/monitor source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/exams/[id]/monitor source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/exams/[id]/monitor source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/exams/[id]/monitor source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/exams/[id]/monitor source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/exams/[id]/monitor has native interaction/fallback marker
+  PASS: source exists for /teacher/exams/generate
+  PASS: /teacher/exams/generate source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/exams/generate source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/exams/generate source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/exams/generate source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/exams/generate source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/exams/generate source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/exams/generate has native interaction/fallback marker
+  PASS: source exists for /teacher/grades
+  PASS: /teacher/grades source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/grades source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/grades source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/grades source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/grades source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/grades source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/grades has native interaction/fallback marker
+  PASS: source exists for /teacher/knowledge-graph/edit
+  PASS: /teacher/knowledge-graph/edit source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/knowledge-graph/edit source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/knowledge-graph/edit source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/knowledge-graph/edit source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/knowledge-graph/edit source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/knowledge-graph/edit source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/knowledge-graph/edit has native interaction/fallback marker
+  PASS: source exists for /teacher/knowledge-graph/review
+  PASS: /teacher/knowledge-graph/review source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/knowledge-graph/review source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/knowledge-graph/review source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/knowledge-graph/review source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/knowledge-graph/review source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/knowledge-graph/review source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/knowledge-graph/review has native interaction/fallback marker
+  PASS: source exists for /teacher/poll
+  PASS: /teacher/poll source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/poll source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/poll source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/poll source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/poll source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/poll source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/poll has native interaction/fallback marker
+  PASS: source exists for /teacher/question-banks
+  PASS: /teacher/question-banks source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/question-banks source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/question-banks source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/question-banks source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/question-banks source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/question-banks source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/question-banks has native interaction/fallback marker
+  PASS: source exists for /teacher/question-banks/[id]
+  PASS: /teacher/question-banks/[id] source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/question-banks/[id] source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/question-banks/[id] source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/question-banks/[id] source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/question-banks/[id] source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/question-banks/[id] source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/question-banks/[id] has native interaction/fallback marker
+  PASS: source exists for /teacher/resources
+  PASS: /teacher/resources source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/resources source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/resources source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/resources source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/resources source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/resources source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/resources has native interaction/fallback marker
+  PASS: source exists for /teacher/resources/review
+  PASS: /teacher/resources/review source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/resources/review source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/resources/review source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/resources/review source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/resources/review source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/resources/review source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/resources/review has native interaction/fallback marker
+  PASS: source exists for /teacher/resources/upload
+  PASS: /teacher/resources/upload source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/resources/upload source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/resources/upload source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/resources/upload source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/resources/upload source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/resources/upload source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/resources/upload has native interaction/fallback marker
+  PASS: source exists for /teacher/students/[id]
+  PASS: /teacher/students/[id] source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/students/[id] source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/students/[id] source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/students/[id] source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/students/[id] source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/students/[id] source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/students/[id] has native interaction/fallback marker
+  PASS: source exists for /teacher/tasks
+  PASS: /teacher/tasks source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/tasks source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/tasks source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/tasks source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/tasks source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/tasks source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/tasks has native interaction/fallback marker
+  PASS: source exists for /teacher/tasks/[id]
+  PASS: /teacher/tasks/[id] source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/tasks/[id] source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/tasks/[id] source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/tasks/[id] source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/tasks/[id] source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/tasks/[id] source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/tasks/[id] has native interaction/fallback marker
+  PASS: source exists for /teacher/tasks/[id]/edit
+  PASS: /teacher/tasks/[id]/edit source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/tasks/[id]/edit source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/tasks/[id]/edit source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/tasks/[id]/edit source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/tasks/[id]/edit source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/tasks/[id]/edit source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/tasks/[id]/edit has native interaction/fallback marker
+  PASS: source exists for /teacher/tasks/[id]/grade
+  PASS: /teacher/tasks/[id]/grade source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/tasks/[id]/grade source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/tasks/[id]/grade source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/tasks/[id]/grade source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/tasks/[id]/grade source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/tasks/[id]/grade source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/tasks/[id]/grade has native interaction/fallback marker
+  PASS: source exists for /teacher/tasks/new
+  PASS: /teacher/tasks/new source is not route-only placeholder by pattern /native route entry/i
+  PASS: /teacher/tasks/new source is not route-only placeholder by pattern /native shell placeholder/i
+  PASS: /teacher/tasks/new source is not route-only placeholder by pattern /route entry shape/i
+  PASS: /teacher/tasks/new source is not route-only placeholder by pattern /CRUD view-model integration pending runtime/i
+  PASS: /teacher/tasks/new source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+  PASS: /teacher/tasks/new source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+  PASS: /teacher/tasks/new has native interaction/fallback marker
+  PASS: at least 60 mapped pages expose interaction/fallback markers, got 67
+
+=== Results ===
+  Passed: 535
+  Failed: 0
+  Wrote: reports/native-interaction-parity.json
+  Wrote: reports/native-interaction-parity.md
+
+  Native interaction parity static guard PASSED.

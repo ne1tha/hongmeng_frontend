@@ -1,0 +1,681 @@
+{
+  "artifact_type": "web_page_parity_map",
+  "schema_version": "1.0",
+  "source_web_root": "/mnt/nvme/python-data-nexus/apps/web",
+  "claim_ceiling": "route_startable_shape_static_until_emulator_runtime",
+  "counts": {
+    "webPages": 67
+  },
+  "entries": [
+    {
+      "webRoute": "/",
+      "webFile": "app/(public)/page.tsx",
+      "webLoc": 106,
+      "harmonyRouteId": "publicIndex",
+      "harmonyPagePath": "pages/PublicIndexPage",
+      "lane": "public",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/admin",
+      "webFile": "app/(app)/admin/page.tsx",
+      "webLoc": 1441,
+      "harmonyRouteId": "adminDashboard",
+      "harmonyPagePath": "pages/AdminDashboardPage",
+      "lane": "admin",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/admin/academic-years",
+      "webFile": "app/(app)/admin/academic-years/page.tsx",
+      "webLoc": 465,
+      "harmonyRouteId": "adminAcademicYears",
+      "harmonyPagePath": "pages/AdminAcademicYearsPage",
+      "lane": "admin",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/admin/semesters",
+      "webFile": "app/(app)/admin/semesters/page.tsx",
+      "webLoc": 639,
+      "harmonyRouteId": "adminSemesters",
+      "harmonyPagePath": "pages/AdminSemestersPage",
+      "lane": "admin",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/auth/2fa-verify",
+      "webFile": "app/(auth)/auth/2fa-verify/page.tsx",
+      "webLoc": 300,
+      "harmonyRouteId": "auth2faVerify",
+      "harmonyPagePath": "pages/Auth2faVerifyPage",
+      "lane": "auth",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/auth/forgot-password",
+      "webFile": "app/(auth)/auth/forgot-password/page.tsx",
+      "webLoc": 208,
+      "harmonyRouteId": "authForgotPassword",
+      "harmonyPagePath": "pages/AuthForgotPasswordPage",
+      "lane": "auth",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/auth/login",
+      "webFile": "app/(auth)/auth/login/page.tsx",
+      "webLoc": 20,
+      "harmonyRouteId": "authLogin",
+      "harmonyPagePath": "pages/AuthLoginPage",
+      "lane": "auth",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/auth/register",
+      "webFile": "app/(auth)/auth/register/page.tsx",
+      "webLoc": 16,
+      "harmonyRouteId": "authRegister",
+      "harmonyPagePath": "pages/AuthRegisterPage",
+      "lane": "auth",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/auth/reset-password",
+      "webFile": "app/(auth)/auth/reset-password/page.tsx",
+      "webLoc": 397,
+      "harmonyRouteId": "authResetPassword",
+      "harmonyPagePath": "pages/AuthResetPasswordPage",
+      "lane": "auth",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/auth/verify-email",
+      "webFile": "app/(auth)/auth/verify-email/page.tsx",
+      "webLoc": 325,
+      "harmonyRouteId": "authVerifyEmail",
+      "harmonyPagePath": "pages/AuthVerifyEmailPage",
+      "lane": "auth",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/courses",
+      "webFile": "app/(public)/courses/page.tsx",
+      "webLoc": 48,
+      "harmonyRouteId": "publicCourses",
+      "harmonyPagePath": "pages/PublicCoursesPage",
+      "lane": "public",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/courses/[id]",
+      "webFile": "app/(public)/courses/[id]/page.tsx",
+      "webLoc": 30,
+      "harmonyRouteId": "publicCourseDetail",
+      "harmonyPagePath": "pages/PublicCourseDetailPage",
+      "lane": "public",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/courses/[id]/attendance",
+      "webFile": "app/(app)/courses/[id]/attendance/page.tsx",
+      "webLoc": 769,
+      "harmonyRouteId": "courseAttendance",
+      "harmonyPagePath": "pages/CourseAttendancePage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/courses/[id]/groups",
+      "webFile": "app/(app)/courses/[id]/groups/page.tsx",
+      "webLoc": 431,
+      "harmonyRouteId": "courseGroups",
+      "harmonyPagePath": "pages/CourseGroupsPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/courses/[id]/progress",
+      "webFile": "app/(app)/courses/[id]/progress/page.tsx",
+      "webLoc": 566,
+      "harmonyRouteId": "courseProgress",
+      "harmonyPagePath": "pages/CourseProgressPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/courses/[id]/sections",
+      "webFile": "app/(app)/courses/[id]/sections/page.tsx",
+      "webLoc": 878,
+      "harmonyRouteId": "courseSections",
+      "harmonyPagePath": "pages/CourseSectionsPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/dashboard",
+      "webFile": "app/(app)/dashboard/page.tsx",
+      "webLoc": 2289,
+      "harmonyRouteId": "dashboard",
+      "harmonyPagePath": "pages/DashboardPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/discuss",
+      "webFile": "app/(app)/discuss/page.tsx",
+      "webLoc": 967,
+      "harmonyRouteId": "discuss",
+      "harmonyPagePath": "pages/DiscussPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/discuss/questions/[id]",
+      "webFile": "app/(app)/discuss/questions/[id]/page.tsx",
+      "webLoc": 443,
+      "harmonyRouteId": "discussQuestion",
+      "harmonyPagePath": "pages/DiscussQuestionPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/discuss/threads/[id]",
+      "webFile": "app/(app)/discuss/threads/[id]/page.tsx",
+      "webLoc": 447,
+      "harmonyRouteId": "discussThread",
+      "harmonyPagePath": "pages/DiscussThreadPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/exams/[id]",
+      "webFile": "app/(app)/exams/[id]/page.tsx",
+      "webLoc": 673,
+      "harmonyRouteId": "exam",
+      "harmonyPagePath": "pages/ExamPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/exams/[id]/reflection",
+      "webFile": "app/(app)/exams/[id]/reflection/page.tsx",
+      "webLoc": 329,
+      "harmonyRouteId": "examReflection",
+      "harmonyPagePath": "pages/ExamReflectionPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/knowledge-graph",
+      "webFile": "app/(app)/knowledge-graph/page.tsx",
+      "webLoc": 104,
+      "harmonyRouteId": "knowledgeGraph",
+      "harmonyPagePath": "pages/KnowledgeGraphPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/knowledge-graph/[id]",
+      "webFile": "app/(app)/knowledge-graph/[id]/page.tsx",
+      "webLoc": 1211,
+      "harmonyRouteId": "knowledgeGraphDetail",
+      "harmonyPagePath": "pages/KnowledgeGraphDetailPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/legal/privacy",
+      "webFile": "app/(public)/legal/privacy/page.tsx",
+      "webLoc": 217,
+      "harmonyRouteId": "legalPrivacy",
+      "harmonyPagePath": "pages/LegalPrivacyPage",
+      "lane": "public",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/legal/terms",
+      "webFile": "app/(public)/legal/terms/page.tsx",
+      "webLoc": 174,
+      "harmonyRouteId": "legalTerms",
+      "harmonyPagePath": "pages/LegalTermsPage",
+      "lane": "public",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/notifications",
+      "webFile": "app/(app)/notifications/page.tsx",
+      "webLoc": 1176,
+      "harmonyRouteId": "notifications",
+      "harmonyPagePath": "pages/NotificationsPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/onboarding",
+      "webFile": "app/(onboard)/onboarding/page.tsx",
+      "webLoc": 1138,
+      "harmonyRouteId": "onboarding",
+      "harmonyPagePath": "pages/OnboardingPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/poll/[pollId]",
+      "webFile": "app/(app)/poll/[pollId]/page.tsx",
+      "webLoc": 183,
+      "harmonyRouteId": "poll",
+      "harmonyPagePath": "pages/PollPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/qa",
+      "webFile": "app/(app)/qa/page.tsx",
+      "webLoc": 883,
+      "harmonyRouteId": "qa",
+      "harmonyPagePath": "pages/QaPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/resources",
+      "webFile": "app/(public)/resources/page.tsx",
+      "webLoc": 46,
+      "harmonyRouteId": "resources",
+      "harmonyPagePath": "pages/ResourcesPage",
+      "lane": "public",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/resources/[id]",
+      "webFile": "app/(public)/resources/[id]/page.tsx",
+      "webLoc": 545,
+      "harmonyRouteId": "resourceDetail",
+      "harmonyPagePath": "pages/ResourceDetailPage",
+      "lane": "public",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/review",
+      "webFile": "app/(app)/review/page.tsx",
+      "webLoc": 274,
+      "harmonyRouteId": "review",
+      "harmonyPagePath": "pages/ReviewPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/settings",
+      "webFile": "app/(app)/settings/page.tsx",
+      "webLoc": 1659,
+      "harmonyRouteId": "settings",
+      "harmonyPagePath": "pages/SettingsPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/settings/privacy",
+      "webFile": "app/(app)/settings/privacy/page.tsx",
+      "webLoc": 1067,
+      "harmonyRouteId": "settingsPrivacy",
+      "harmonyPagePath": "pages/SettingsPrivacyPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/shortcuts",
+      "webFile": "app/(app)/shortcuts/page.tsx",
+      "webLoc": 107,
+      "harmonyRouteId": "shortcuts",
+      "harmonyPagePath": "pages/ShortcutsPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/tasks",
+      "webFile": "app/(app)/tasks/page.tsx",
+      "webLoc": 591,
+      "harmonyRouteId": "tasks",
+      "harmonyPagePath": "pages/TasksPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/tasks/[id]",
+      "webFile": "app/(app)/tasks/[id]/page.tsx",
+      "webLoc": 3176,
+      "harmonyRouteId": "taskDetail",
+      "harmonyPagePath": "pages/TaskDetailPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/tasks/[id]/socratic",
+      "webFile": "app/(app)/tasks/[id]/socratic/page.tsx",
+      "webLoc": 494,
+      "harmonyRouteId": "socraticSession",
+      "harmonyPagePath": "pages/SocraticSessionPage",
+      "lane": "student",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/announcements",
+      "webFile": "app/(app)/teacher/announcements/page.tsx",
+      "webLoc": 389,
+      "harmonyRouteId": "teacherAnnouncements",
+      "harmonyPagePath": "features/teacher/announcements/TeacherAnnouncementsPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/courses",
+      "webFile": "app/(app)/teacher/courses/page.tsx",
+      "webLoc": 646,
+      "harmonyRouteId": "teacherCourses",
+      "harmonyPagePath": "features/teacher/courses/TeacherCoursesPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/courses/[id]",
+      "webFile": "app/(app)/teacher/courses/[id]/page.tsx",
+      "webLoc": 317,
+      "harmonyRouteId": "teacherCourseDetail",
+      "harmonyPagePath": "features/teacher/courses/TeacherCourseDetailPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/courses/[id]/materials",
+      "webFile": "app/(app)/teacher/courses/[id]/materials/page.tsx",
+      "webLoc": 1087,
+      "harmonyRouteId": "teacherCourseMaterials",
+      "harmonyPagePath": "features/teacher/courses/TeacherCourseMaterialsPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/courses/[id]/sections",
+      "webFile": "app/(app)/teacher/courses/[id]/sections/page.tsx",
+      "webLoc": 605,
+      "harmonyRouteId": "teacherCourseSections",
+      "harmonyPagePath": "features/teacher/courses/TeacherCourseSectionsPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/courses/[id]/sections/[sectionId]",
+      "webFile": "app/(app)/teacher/courses/[id]/sections/[sectionId]/page.tsx",
+      "webLoc": 844,
+      "harmonyRouteId": "teacherCourseSectionDetail",
+      "harmonyPagePath": "features/teacher/courses/TeacherCourseSectionDetailPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/courses/[id]/sections/[sectionId]/attendance",
+      "webFile": "app/(app)/teacher/courses/[id]/sections/[sectionId]/attendance/page.tsx",
+      "webLoc": 1134,
+      "harmonyRouteId": "teacherCourseAttendance",
+      "harmonyPagePath": "features/teacher/courses/TeacherCourseAttendancePage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/courses/new",
+      "webFile": "app/(app)/teacher/courses/new/page.tsx",
+      "webLoc": 381,
+      "harmonyRouteId": "teacherCourseNew",
+      "harmonyPagePath": "features/teacher/courses/TeacherCourseNewPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/dashboard",
+      "webFile": "app/(app)/teacher/dashboard/page.tsx",
+      "webLoc": 2302,
+      "harmonyRouteId": "teacherDashboard",
+      "harmonyPagePath": "features/teacher/dashboard/TeacherDashboardPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/exams/[id]/analytics",
+      "webFile": "app/(app)/teacher/exams/[id]/analytics/page.tsx",
+      "webLoc": 264,
+      "harmonyRouteId": "teacherExamsAnalytics",
+      "harmonyPagePath": "features/teacher/exams/TeacherExamsAnalyticsPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/exams/[id]/grade",
+      "webFile": "app/(app)/teacher/exams/[id]/grade/page.tsx",
+      "webLoc": 757,
+      "harmonyRouteId": "teacherExamsGrade",
+      "harmonyPagePath": "features/teacher/exams/TeacherExamsGradePage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/exams/[id]/monitor",
+      "webFile": "app/(app)/teacher/exams/[id]/monitor/page.tsx",
+      "webLoc": 471,
+      "harmonyRouteId": "teacherExamsMonitor",
+      "harmonyPagePath": "features/teacher/exams/TeacherExamsMonitorPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/exams/generate",
+      "webFile": "app/(app)/teacher/exams/generate/page.tsx",
+      "webLoc": 757,
+      "harmonyRouteId": "teacherExamsGenerate",
+      "harmonyPagePath": "features/teacher/exams/TeacherExamsGeneratePage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/grades",
+      "webFile": "app/(app)/teacher/grades/page.tsx",
+      "webLoc": 1455,
+      "harmonyRouteId": "teacherGrades",
+      "harmonyPagePath": "features/teacher/grades/TeacherGradesPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/knowledge-graph/edit",
+      "webFile": "app/(app)/teacher/knowledge-graph/edit/page.tsx",
+      "webLoc": 481,
+      "harmonyRouteId": "teacherKnowledgeGraphEdit",
+      "harmonyPagePath": "features/teacher/knowledge-graph/TeacherKnowledgeGraphEditPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/knowledge-graph/review",
+      "webFile": "app/(app)/teacher/knowledge-graph/review/page.tsx",
+      "webLoc": 1441,
+      "harmonyRouteId": "teacherKnowledgeGraphReview",
+      "harmonyPagePath": "features/teacher/knowledge-graph/TeacherKnowledgeGraphReviewPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/poll",
+      "webFile": "app/(app)/teacher/poll/page.tsx",
+      "webLoc": 578,
+      "harmonyRouteId": "teacherPoll",
+      "harmonyPagePath": "features/teacher/poll/TeacherPollPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/question-banks",
+      "webFile": "app/(app)/teacher/question-banks/page.tsx",
+      "webLoc": 347,
+      "harmonyRouteId": "teacherQuestionBanks",
+      "harmonyPagePath": "features/teacher/question-banks/TeacherQuestionBanksPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/question-banks/[id]",
+      "webFile": "app/(app)/teacher/question-banks/[id]/page.tsx",
+      "webLoc": 314,
+      "harmonyRouteId": "teacherQuestionBankDetail",
+      "harmonyPagePath": "features/teacher/question-banks/TeacherQuestionBankDetailPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/resources",
+      "webFile": "app/(app)/teacher/resources/page.tsx",
+      "webLoc": 302,
+      "harmonyRouteId": "teacherResources",
+      "harmonyPagePath": "features/teacher/resources/TeacherResourcesPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/resources/review",
+      "webFile": "app/(app)/teacher/resources/review/page.tsx",
+      "webLoc": 579,
+      "harmonyRouteId": "teacherResourcesReview",
+      "harmonyPagePath": "features/teacher/resources/TeacherResourcesReviewPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/resources/upload",
+      "webFile": "app/(app)/teacher/resources/upload/page.tsx",
+      "webLoc": 386,
+      "harmonyRouteId": "teacherResourcesUpload",
+      "harmonyPagePath": "features/teacher/resources/TeacherResourcesUploadPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/students/[id]",
+      "webFile": "app/(app)/teacher/students/[id]/page.tsx",
+      "webLoc": 931,
+      "harmonyRouteId": "teacherStudentDetail",
+      "harmonyPagePath": "features/teacher/students/TeacherStudentDetailPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/tasks",
+      "webFile": "app/(app)/teacher/tasks/page.tsx",
+      "webLoc": 877,
+      "harmonyRouteId": "teacherTasks",
+      "harmonyPagePath": "features/teacher/tasks/TeacherTasksPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/tasks/[id]",
+      "webFile": "app/(app)/teacher/tasks/[id]/page.tsx",
+      "webLoc": 228,
+      "harmonyRouteId": "teacherTaskDetail",
+      "harmonyPagePath": "features/teacher/tasks/TeacherTaskDetailPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/tasks/[id]/edit",
+      "webFile": "app/(app)/teacher/tasks/[id]/edit/page.tsx",
+      "webLoc": 854,
+      "harmonyRouteId": "teacherTaskEdit",
+      "harmonyPagePath": "features/teacher/tasks/TeacherTaskEditPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/tasks/[id]/grade",
+      "webFile": "app/(app)/teacher/tasks/[id]/grade/page.tsx",
+      "webLoc": 1033,
+      "harmonyRouteId": "teacherTaskGrade",
+      "harmonyPagePath": "features/teacher/tasks/TeacherTaskGradePage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    },
+    {
+      "webRoute": "/teacher/tasks/new",
+      "webFile": "app/(app)/teacher/tasks/new/page.tsx",
+      "webLoc": 1514,
+      "harmonyRouteId": "teacherTaskNew",
+      "harmonyPagePath": "features/teacher/tasks/TeacherTaskNewPage",
+      "lane": "teacher",
+      "parityStatus": "route_startable_shape_static",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator"
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+
+=== Runtime Route Registration Static Guard ===
+
+  PASS: combined route registry exposes >=70 page paths including base/admin/student/teacher, got 72
+  PASS: main_pages registers features/teacher/announcements/TeacherAnnouncementsPage
+  PASS: page source exists for features/teacher/announcements/TeacherAnnouncementsPage
+  PASS: page source has @Entry for features/teacher/announcements/TeacherAnnouncementsPage
+  PASS: page source has @Component for features/teacher/announcements/TeacherAnnouncementsPage
+  PASS: main_pages registers features/teacher/courses/TeacherCourseAttendancePage
+  PASS: page source exists for features/teacher/courses/TeacherCourseAttendancePage
+  PASS: page source has @Entry for features/teacher/courses/TeacherCourseAttendancePage
+  PASS: page source has @Component for features/teacher/courses/TeacherCourseAttendancePage
+  PASS: main_pages registers features/teacher/courses/TeacherCourseDetailPage
+  PASS: page source exists for features/teacher/courses/TeacherCourseDetailPage
+  PASS: page source has @Entry for features/teacher/courses/TeacherCourseDetailPage
+  PASS: page source has @Component for features/teacher/courses/TeacherCourseDetailPage
+  PASS: main_pages registers features/teacher/courses/TeacherCourseMaterialsPage
+  PASS: page source exists for features/teacher/courses/TeacherCourseMaterialsPage
+  PASS: page source has @Entry for features/teacher/courses/TeacherCourseMaterialsPage
+  PASS: page source has @Component for features/teacher/courses/TeacherCourseMaterialsPage
+  PASS: main_pages registers features/teacher/courses/TeacherCourseNewPage
+  PASS: page source exists for features/teacher/courses/TeacherCourseNewPage
+  PASS: page source has @Entry for features/teacher/courses/TeacherCourseNewPage
+  PASS: page source has @Component for features/teacher/courses/TeacherCourseNewPage
+  PASS: main_pages registers features/teacher/courses/TeacherCourseSectionDetailPage
+  PASS: page source exists for features/teacher/courses/TeacherCourseSectionDetailPage
+  PASS: page source has @Entry for features/teacher/courses/TeacherCourseSectionDetailPage
+  PASS: page source has @Component for features/teacher/courses/TeacherCourseSectionDetailPage
+  PASS: main_pages registers features/teacher/courses/TeacherCourseSectionsPage
+  PASS: page source exists for features/teacher/courses/TeacherCourseSectionsPage
+  PASS: page source has @Entry for features/teacher/courses/TeacherCourseSectionsPage
+  PASS: page source has @Component for features/teacher/courses/TeacherCourseSectionsPage
+  PASS: main_pages registers features/teacher/courses/TeacherCoursesPage
+  PASS: page source exists for features/teacher/courses/TeacherCoursesPage
+  PASS: page source has @Entry for features/teacher/courses/TeacherCoursesPage
+  PASS: page source has @Component for features/teacher/courses/TeacherCoursesPage
+  PASS: main_pages registers features/teacher/dashboard/TeacherDashboardPage
+  PASS: page source exists for features/teacher/dashboard/TeacherDashboardPage
+  PASS: page source has @Entry for features/teacher/dashboard/TeacherDashboardPage
+  PASS: page source has @Component for features/teacher/dashboard/TeacherDashboardPage
+  PASS: main_pages registers features/teacher/exams/TeacherExamsAnalyticsPage
+  PASS: page source exists for features/teacher/exams/TeacherExamsAnalyticsPage
+  PASS: page source has @Entry for features/teacher/exams/TeacherExamsAnalyticsPage
+  PASS: page source has @Component for features/teacher/exams/TeacherExamsAnalyticsPage
+  PASS: main_pages registers features/teacher/exams/TeacherExamsGeneratePage
+  PASS: page source exists for features/teacher/exams/TeacherExamsGeneratePage
+  PASS: page source has @Entry for features/teacher/exams/TeacherExamsGeneratePage
+  PASS: page source has @Component for features/teacher/exams/TeacherExamsGeneratePage
+  PASS: main_pages registers features/teacher/exams/TeacherExamsGradePage
+  PASS: page source exists for features/teacher/exams/TeacherExamsGradePage
+  PASS: page source has @Entry for features/teacher/exams/TeacherExamsGradePage
+  PASS: page source has @Component for features/teacher/exams/TeacherExamsGradePage
+  PASS: main_pages registers features/teacher/exams/TeacherExamsMonitorPage
+  PASS: page source exists for features/teacher/exams/TeacherExamsMonitorPage
+  PASS: page source has @Entry for features/teacher/exams/TeacherExamsMonitorPage
+  PASS: page source has @Component for features/teacher/exams/TeacherExamsMonitorPage
+  PASS: main_pages registers features/teacher/grades/TeacherGradesPage
+  PASS: page source exists for features/teacher/grades/TeacherGradesPage
+  PASS: page source has @Entry for features/teacher/grades/TeacherGradesPage
+  PASS: page source has @Component for features/teacher/grades/TeacherGradesPage
+  PASS: main_pages registers features/teacher/knowledge-graph/TeacherKnowledgeGraphEditPage
+  PASS: page source exists for features/teacher/knowledge-graph/TeacherKnowledgeGraphEditPage
+  PASS: page source has @Entry for features/teacher/knowledge-graph/TeacherKnowledgeGraphEditPage
+  PASS: page source has @Component for features/teacher/knowledge-graph/TeacherKnowledgeGraphEditPage
+  PASS: main_pages registers features/teacher/knowledge-graph/TeacherKnowledgeGraphReviewPage
+  PASS: page source exists for features/teacher/knowledge-graph/TeacherKnowledgeGraphReviewPage
+  PASS: page source has @Entry for features/teacher/knowledge-graph/TeacherKnowledgeGraphReviewPage
+  PASS: page source has @Component for features/teacher/knowledge-graph/TeacherKnowledgeGraphReviewPage
+  PASS: main_pages registers features/teacher/poll/TeacherPollPage
+  PASS: page source exists for features/teacher/poll/TeacherPollPage
+  PASS: page source has @Entry for features/teacher/poll/TeacherPollPage
+  PASS: page source has @Component for features/teacher/poll/TeacherPollPage
+  PASS: main_pages registers features/teacher/question-banks/TeacherQuestionBankDetailPage
+  PASS: page source exists for features/teacher/question-banks/TeacherQuestionBankDetailPage
+  PASS: page source has @Entry for features/teacher/question-banks/TeacherQuestionBankDetailPage
+  PASS: page source has @Component for features/teacher/question-banks/TeacherQuestionBankDetailPage
+  PASS: main_pages registers features/teacher/question-banks/TeacherQuestionBanksPage
+  PASS: page source exists for features/teacher/question-banks/TeacherQuestionBanksPage
+  PASS: page source has @Entry for features/teacher/question-banks/TeacherQuestionBanksPage
+  PASS: page source has @Component for features/teacher/question-banks/TeacherQuestionBanksPage
+  PASS: main_pages registers features/teacher/resources/TeacherResourcesPage
+  PASS: page source exists for features/teacher/resources/TeacherResourcesPage
+  PASS: page source has @Entry for features/teacher/resources/TeacherResourcesPage
+  PASS: page source has @Component for features/teacher/resources/TeacherResourcesPage
+  PASS: main_pages registers features/teacher/resources/TeacherResourcesReviewPage
+  PASS: page source exists for features/teacher/resources/TeacherResourcesReviewPage
+  PASS: page source has @Entry for features/teacher/resources/TeacherResourcesReviewPage
+  PASS: page source has @Component for features/teacher/resources/TeacherResourcesReviewPage
+  PASS: main_pages registers features/teacher/resources/TeacherResourcesUploadPage
+  PASS: page source exists for features/teacher/resources/TeacherResourcesUploadPage
+  PASS: page source has @Entry for features/teacher/resources/TeacherResourcesUploadPage
+  PASS: page source has @Component for features/teacher/resources/TeacherResourcesUploadPage
+  PASS: main_pages registers features/teacher/students/TeacherStudentDetailPage
+  PASS: page source exists for features/teacher/students/TeacherStudentDetailPage
+  PASS: page source has @Entry for features/teacher/students/TeacherStudentDetailPage
+  PASS: page source has @Component for features/teacher/students/TeacherStudentDetailPage
+  PASS: main_pages registers features/teacher/tasks/TeacherTaskDetailPage
+  PASS: page source exists for features/teacher/tasks/TeacherTaskDetailPage
+  PASS: page source has @Entry for features/teacher/tasks/TeacherTaskDetailPage
+  PASS: page source has @Component for features/teacher/tasks/TeacherTaskDetailPage
+  PASS: main_pages registers features/teacher/tasks/TeacherTaskEditPage
+  PASS: page source exists for features/teacher/tasks/TeacherTaskEditPage
+  PASS: page source has @Entry for features/teacher/tasks/TeacherTaskEditPage
+  PASS: page source has @Component for features/teacher/tasks/TeacherTaskEditPage
+  PASS: main_pages registers features/teacher/tasks/TeacherTaskGradePage
+  PASS: page source exists for features/teacher/tasks/TeacherTaskGradePage
+  PASS: page source has @Entry for features/teacher/tasks/TeacherTaskGradePage
+  PASS: page source has @Component for features/teacher/tasks/TeacherTaskGradePage
+  PASS: main_pages registers features/teacher/tasks/TeacherTaskNewPage
+  PASS: page source exists for features/teacher/tasks/TeacherTaskNewPage
+  PASS: page source has @Entry for features/teacher/tasks/TeacherTaskNewPage
+  PASS: page source has @Component for features/teacher/tasks/TeacherTaskNewPage
+  PASS: main_pages registers features/teacher/tasks/TeacherTasksPage
+  PASS: page source exists for features/teacher/tasks/TeacherTasksPage
+  PASS: page source has @Entry for features/teacher/tasks/TeacherTasksPage
+  PASS: page source has @Component for features/teacher/tasks/TeacherTasksPage
+  PASS: main_pages registers pages/AdminAcademicYearsPage
+  PASS: page source exists for pages/AdminAcademicYearsPage
+  PASS: page source has @Entry for pages/AdminAcademicYearsPage
+  PASS: page source has @Component for pages/AdminAcademicYearsPage
+  PASS: main_pages registers pages/AdminDashboardPage
+  PASS: page source exists for pages/AdminDashboardPage
+  PASS: page source has @Entry for pages/AdminDashboardPage
+  PASS: page source has @Component for pages/AdminDashboardPage
+  PASS: main_pages registers pages/AdminModerationPage
+  PASS: page source exists for pages/AdminModerationPage
+  PASS: page source has @Entry for pages/AdminModerationPage
+  PASS: page source has @Component for pages/AdminModerationPage
+  PASS: main_pages registers pages/AdminSemestersPage
+  PASS: page source exists for pages/AdminSemestersPage
+  PASS: page source has @Entry for pages/AdminSemestersPage
+  PASS: page source has @Component for pages/AdminSemestersPage
+  PASS: main_pages registers pages/AdminStudentsPage
+  PASS: page source exists for pages/AdminStudentsPage
+  PASS: page source has @Entry for pages/AdminStudentsPage
+  PASS: page source has @Component for pages/AdminStudentsPage
+  PASS: main_pages registers pages/Auth2faVerifyPage
+  PASS: page source exists for pages/Auth2faVerifyPage
+  PASS: page source has @Entry for pages/Auth2faVerifyPage
+  PASS: page source has @Component for pages/Auth2faVerifyPage
+  PASS: main_pages registers pages/AuthForgotPasswordPage
+  PASS: page source exists for pages/AuthForgotPasswordPage
+  PASS: page source has @Entry for pages/AuthForgotPasswordPage
+  PASS: page source has @Component for pages/AuthForgotPasswordPage
+  PASS: main_pages registers pages/AuthLoginPage
+  PASS: page source exists for pages/AuthLoginPage
+  PASS: page source has @Entry for pages/AuthLoginPage
+  PASS: page source has @Component for pages/AuthLoginPage
+  PASS: main_pages registers pages/AuthRegisterPage
+  PASS: page source exists for pages/AuthRegisterPage
+  PASS: page source has @Entry for pages/AuthRegisterPage
+  PASS: page source has @Component for pages/AuthRegisterPage
+  PASS: main_pages registers pages/AuthResetPasswordPage
+  PASS: page source exists for pages/AuthResetPasswordPage
+  PASS: page source has @Entry for pages/AuthResetPasswordPage
+  PASS: page source has @Component for pages/AuthResetPasswordPage
+  PASS: main_pages registers pages/AuthVerifyEmailPage
+  PASS: page source exists for pages/AuthVerifyEmailPage
+  PASS: page source has @Entry for pages/AuthVerifyEmailPage
+  PASS: page source has @Component for pages/AuthVerifyEmailPage
+  PASS: main_pages registers pages/CourseAttendancePage
+  PASS: page source exists for pages/CourseAttendancePage
+  PASS: page source has @Entry for pages/CourseAttendancePage
+  PASS: page source has @Component for pages/CourseAttendancePage
+  PASS: main_pages registers pages/CourseDetailPage
+  PASS: page source exists for pages/CourseDetailPage
+  PASS: page source has @Entry for pages/CourseDetailPage
+  PASS: page source has @Component for pages/CourseDetailPage
+  PASS: main_pages registers pages/CourseGroupsPage
+  PASS: page source exists for pages/CourseGroupsPage
+  PASS: page source has @Entry for pages/CourseGroupsPage
+  PASS: page source has @Component for pages/CourseGroupsPage
+  PASS: main_pages registers pages/CourseProgressPage
+  PASS: page source exists for pages/CourseProgressPage
+  PASS: page source has @Entry for pages/CourseProgressPage
+  PASS: page source has @Component for pages/CourseProgressPage
+  PASS: main_pages registers pages/CourseSectionsPage
+  PASS: page source exists for pages/CourseSectionsPage
+  PASS: page source has @Entry for pages/CourseSectionsPage
+  PASS: page source has @Component for pages/CourseSectionsPage
+  PASS: main_pages registers pages/CoursesPage
+  PASS: page source exists for pages/CoursesPage
+  PASS: page source has @Entry for pages/CoursesPage
+  PASS: page source has @Component for pages/CoursesPage
+  PASS: main_pages registers pages/DashboardPage
+  PASS: page source exists for pages/DashboardPage
+  PASS: page source has @Entry for pages/DashboardPage
+  PASS: page source has @Component for pages/DashboardPage
+  PASS: main_pages registers pages/DiscussPage
+  PASS: page source exists for pages/DiscussPage
+  PASS: page source has @Entry for pages/DiscussPage
+  PASS: page source has @Component for pages/DiscussPage
+  PASS: main_pages registers pages/DiscussQuestionPage
+  PASS: page source exists for pages/DiscussQuestionPage
+  PASS: page source has @Entry for pages/DiscussQuestionPage
+  PASS: page source has @Component for pages/DiscussQuestionPage
+  PASS: main_pages registers pages/DiscussThreadPage
+  PASS: page source exists for pages/DiscussThreadPage
+  PASS: page source has @Entry for pages/DiscussThreadPage
+  PASS: page source has @Component for pages/DiscussThreadPage
+  PASS: main_pages registers pages/ExamPage
+  PASS: page source exists for pages/ExamPage
+  PASS: page source has @Entry for pages/ExamPage
+  PASS: page source has @Component for pages/ExamPage
+  PASS: main_pages registers pages/ExamReflectionPage
+  PASS: page source exists for pages/ExamReflectionPage
+  PASS: page source has @Entry for pages/ExamReflectionPage
+  PASS: page source has @Component for pages/ExamReflectionPage
+  PASS: main_pages registers pages/Index
+  PASS: page source exists for pages/Index
+  PASS: page source has @Entry for pages/Index
+  PASS: page source has @Component for pages/Index
+  PASS: main_pages registers pages/KnowledgeGraphDetailPage
+  PASS: page source exists for pages/KnowledgeGraphDetailPage
+  PASS: page source has @Entry for pages/KnowledgeGraphDetailPage
+  PASS: page source has @Component for pages/KnowledgeGraphDetailPage
+  PASS: main_pages registers pages/KnowledgeGraphPage
+  PASS: page source exists for pages/KnowledgeGraphPage
+  PASS: page source has @Entry for pages/KnowledgeGraphPage
+  PASS: page source has @Component for pages/KnowledgeGraphPage
+  PASS: main_pages registers pages/LegalPrivacyPage
+  PASS: page source exists for pages/LegalPrivacyPage
+  PASS: page source has @Entry for pages/LegalPrivacyPage
+  PASS: page source has @Component for pages/LegalPrivacyPage
+  PASS: main_pages registers pages/LegalTermsPage
+  PASS: page source exists for pages/LegalTermsPage
+  PASS: page source has @Entry for pages/LegalTermsPage
+  PASS: page source has @Component for pages/LegalTermsPage
+  PASS: main_pages registers pages/NotificationsPage
+  PASS: page source exists for pages/NotificationsPage
+  PASS: page source has @Entry for pages/NotificationsPage
+  PASS: page source has @Component for pages/NotificationsPage
+  PASS: main_pages registers pages/OnboardingPage
+  PASS: page source exists for pages/OnboardingPage
+  PASS: page source has @Entry for pages/OnboardingPage
+  PASS: page source has @Component for pages/OnboardingPage
+  PASS: main_pages registers pages/PollPage
+  PASS: page source exists for pages/PollPage
+  PASS: page source has @Entry for pages/PollPage
+  PASS: page source has @Component for pages/PollPage
+  PASS: main_pages registers pages/PublicCourseDetailPage
+  PASS: page source exists for pages/PublicCourseDetailPage
+  PASS: page source has @Entry for pages/PublicCourseDetailPage
+  PASS: page source has @Component for pages/PublicCourseDetailPage
+  PASS: main_pages registers pages/PublicCoursesPage
+  PASS: page source exists for pages/PublicCoursesPage
+  PASS: page source has @Entry for pages/PublicCoursesPage
+  PASS: page source has @Component for pages/PublicCoursesPage
+  PASS: main_pages registers pages/PublicIndexPage
+  PASS: page source exists for pages/PublicIndexPage
+  PASS: page source has @Entry for pages/PublicIndexPage
+  PASS: page source has @Component for pages/PublicIndexPage
+  PASS: main_pages registers pages/QaPage
+  PASS: page source exists for pages/QaPage
+  PASS: page source has @Entry for pages/QaPage
+  PASS: page source has @Component for pages/QaPage
+  PASS: main_pages registers pages/ResourceDetailPage
+  PASS: page source exists for pages/ResourceDetailPage
+  PASS: page source has @Entry for pages/ResourceDetailPage
+  PASS: page source has @Component for pages/ResourceDetailPage
+  PASS: main_pages registers pages/ResourcesPage
+  PASS: page source exists for pages/ResourcesPage
+  PASS: page source has @Entry for pages/ResourcesPage
+  PASS: page source has @Component for pages/ResourcesPage
+  PASS: main_pages registers pages/ReviewPage
+  PASS: page source exists for pages/ReviewPage
+  PASS: page source has @Entry for pages/ReviewPage
+  PASS: page source has @Component for pages/ReviewPage
+  PASS: main_pages registers pages/SettingsPage
+  PASS: page source exists for pages/SettingsPage
+  PASS: page source has @Entry for pages/SettingsPage
+  PASS: page source has @Component for pages/SettingsPage
+  PASS: main_pages registers pages/SettingsPrivacyPage
+  PASS: page source exists for pages/SettingsPrivacyPage
+  PASS: page source has @Entry for pages/SettingsPrivacyPage
+  PASS: page source has @Component for pages/SettingsPrivacyPage
+  PASS: main_pages registers pages/ShortcutsPage
+  PASS: page source exists for pages/ShortcutsPage
+  PASS: page source has @Entry for pages/ShortcutsPage
+  PASS: page source has @Component for pages/ShortcutsPage
+  PASS: main_pages registers pages/SocraticSessionPage
+  PASS: page source exists for pages/SocraticSessionPage
+  PASS: page source has @Entry for pages/SocraticSessionPage
+  PASS: page source has @Component for pages/SocraticSessionPage
+  PASS: main_pages registers pages/TaskDetailPage
+  PASS: page source exists for pages/TaskDetailPage
+  PASS: page source has @Entry for pages/TaskDetailPage
+  PASS: page source has @Component for pages/TaskDetailPage
+  PASS: main_pages registers pages/TasksPage
+  PASS: page source exists for pages/TasksPage
+  PASS: page source has @Entry for pages/TasksPage
+  PASS: page source has @Component for pages/TasksPage
+  PASS: NavRouter accepts injectable route registry
+  PASS: NavRouter uses injected registry for route lookup
+  PASS: FullRouteRegistry includes student lane
+  PASS: FullRouteRegistry includes teacher lane
+  PASS: FullRouteRegistry includes admin lane
+  PASS: DeferredPageStubs no longer contains active @Entry decorators
+  PASS: DeferredPageStubs preserves widget fallback evidence anchors
+
+=== Results ===
+  Passed: 296
+  Failed: 0
+
+  Runtime route registration static guard PASSED.

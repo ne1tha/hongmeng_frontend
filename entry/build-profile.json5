@@ -19,10 +19,7 @@
   ],
   "targets": [
     {
-      "name": "default",
-      "source": {
-        "ohpm": {}
-      }
+      "name": "default"
     }
   ]
 }

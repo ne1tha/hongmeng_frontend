@@ -1,0 +1,56 @@
+
+=== Widget Adapter Registry Coverage ===
+
+  PASS: registry marker present
+  PASS: ArkWeb security policy present
+  PASS: session preservation policy present
+  PASS: widget unresolvable register says none at shape/static level
+  PASS: fallback component count exported
+  PASS: registry covers widget-code-editor-monaco
+  PASS: registry covers widget-graph-g6
+  PASS: registry covers widget-chart-echarts
+  PASS: registry covers widget-video-plyr
+  PASS: registry covers widget-chat-streaming
+  PASS: registry covers widget-file-upload
+  PASS: registry covers widget-websocket
+  PASS: registry covers widget-pwa-offline
+  PASS: registry covers widget-animation-framer
+  PASS: no widget adapter is marked unresolved
+  PASS: all 9 widget adapters marked resolved by fallback/contract
+
+=== Student P0 Widget Debt Threshold Recompute ===
+
+  PASS: 8 previously-debt student P0 widget rows tracked
+  PASS: student unresolved widget ratio 0.000 <= 0.15
+  PASS: student P0 widget rows all have adapter_ready fallback contracts
+
+=== Source Wiring Checks ===
+
+  PASS: student task detail uses native code editor fallback
+  PASS: student task detail has video fallback contract
+  PASS: student task detail AI tutor uses streaming fallback
+  PASS: student progress uses native chart fallback
+  PASS: student knowledge graph uses native graph fallback
+  PASS: student QA/Socratic uses streaming fallback
+  PASS: student poll uses realtime fallback
+  PASS: student exam has offline fallback contract
+  PASS: teacher edit uses native code editor fallback
+  PASS: teacher grade uses native diff fallback
+  PASS: teacher KG deferred pages use native graph fallback
+  PASS: teacher analytics/grades use native chart fallback
+  PASS: teacher monitor/poll uses realtime fallback
+  PASS: teacher upload uses native file upload fallback
+
+=== ArkWeb Boundary Safety Checks ===
+
+  PASS: raw tokens prohibited from ArkWeb bridge
+  PASS: bridge message shape is typed
+  PASS: bridge errors route through native ErrorMapper
+  PASS: ArkWeb origins limited to rawfile until runtime proof
+
+=== Results ===
+
+  Passed: 37
+  Failed: 0
+
+  All W3 widget host/static tests PASSED.

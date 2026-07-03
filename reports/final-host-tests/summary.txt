@@ -1,0 +1,194 @@
+RUN host-tests/adminTests.ts
+
+  === URI Encoding Tests (Special Characters in User IDs) ===
+
+    PASS: user detail: @ is encoded
+    PASS: user detail: @ becomes %40
+    PASS: role: spaces encoded
+
+  === Results ===
+
+    Passed: 124
+    Failed: 0
+
+PASS host-tests/adminTests.ts
+
+RUN host-tests/apiClient.ts
+    PASS: ApiClient executes the NetworkKit request
+    PASS: ApiClient destroys HTTP request resources
+    PASS: ApiClient emits runtime backend-call hilog marker
+    PASS: ApiClient redacts runtime backend-call URL before logging
+    PASS: ApiClient no longer contains placeholder implementation marker
+    PASS: sendHttpRequest does not directly return null
+
+  === Results ===
+
+    Passed: 124
+    Failed: 0
+
+PASS host-tests/apiClient.ts
+
+RUN host-tests/apiDirectBackendParity.ts
+    PASS: /api/community/resources POST is backend-adapter-ready, not unsafe phone-side OBS upload
+    PASS: ApiClient defines DirectBackendRequest
+    PASS: ApiClient implements buildDirectBackendRequest
+    PASS: ApiClient documents server-only credential boundary
+
+  === Results ===
+    Passed: 750
+    Failed: 0
+    Wrote: reports/api-direct-backend-parity.json
+    Wrote: reports/api-direct-backend-parity.md
+
+    API direct backend parity guard PASSED.
+PASS host-tests/apiDirectBackendParity.ts
+
+RUN host-tests/authClient.ts
+    PASS: refresh state is FAILED_NETWORK
+    PASS: no refresh call after FAILED_AUTH
+    PASS: immediate fail after FAILED_AUTH
+    PASS: initial status AUTHENTICATED
+    PASS: status returns to AUTHENTICATED after refresh success
+    PASS: session preserved after network error during refresh
+
+  === Results ===
+
+    Passed: 54
+    Failed: 0
+
+PASS host-tests/authClient.ts
+
+RUN host-tests/foundationTests.ts
+    PASS: session meta retrieved
+    PASS: access token cleared
+    PASS: refresh token cleared
+    PASS: unavailable store reports correctly
+    PASS: save returns false when unavailable
+    PASS: get returns null when unavailable
+
+  === Results ===
+
+    Passed: 61
+    Failed: 0
+
+PASS host-tests/foundationTests.ts
+
+RUN host-tests/mockDataMode.ts
+    ✓ Index indicates demo/mock data state
+    ✓ Index tells tester no database is required
+    ✓ role home renders fake data metrics
+    ✓ role home renders fake activity feed
+    ✓ mock mode does not reintroduce backend URL landing
+    ✓ mock mode does not expose health check on first page
+
+  === Results ===
+
+    Passed: 20
+    Failed: 0
+
+PASS host-tests/mockDataMode.ts
+
+RUN host-tests/nativeInteractionParity.ts
+    PASS: /teacher/tasks/new source is not route-only placeholder by pattern /stats\/users\/audit view-model integration pending runtime/i
+    PASS: /teacher/tasks/new source is not route-only placeholder by pattern /backend\/runtime detail fetch pending/i
+    PASS: /teacher/tasks/new has native interaction/fallback marker
+    PASS: at least 60 mapped pages expose interaction/fallback markers, got 67
+
+  === Results ===
+    Passed: 535
+    Failed: 0
+    Wrote: reports/native-interaction-parity.json
+    Wrote: reports/native-interaction-parity.md
+
+    Native interaction parity static guard PASSED.
+PASS host-tests/nativeInteractionParity.ts
+
+RUN host-tests/productAppShell.ts
+    ✓ product first page does not expose teacher demo shortcut
+    ✓ product first page does not expose admin demo shortcut
+    ✓ debug diagnostics panel exists outside product landing
+    ✓ diagnostics retain service check only in hidden panel
+    ✓ diagnostics use runtime config, not product first-page input
+    ✓ product shell page registered as entry page
+
+  === Results ===
+
+    Passed: 26
+    Failed: 0
+
+PASS host-tests/productAppShell.ts
+
+RUN host-tests/runtimeEvidenceRunner.ts
+    ✓ runner has command/output sanitization
+    ✓ runner redacts backend URLs in retained reports
+    ✓ RuntimeConfig declares backend URL want key
+    ✓ RuntimeConfig declares auto health want key
+    ✓ EntryAbility consumes launch want parameters
+    ✓ Index auto-runs health check for runtime evidence
+
+  === Results ===
+
+    Passed: 10
+    Failed: 0
+
+PASS host-tests/runtimeEvidenceRunner.ts
+
+RUN host-tests/runtimeRouteRegistration.ts
+    PASS: NavRouter uses injected registry for route lookup
+    PASS: FullRouteRegistry includes student lane
+    PASS: FullRouteRegistry includes teacher lane
+    PASS: FullRouteRegistry includes admin lane
+    PASS: DeferredPageStubs no longer contains active @Entry decorators
+    PASS: DeferredPageStubs preserves widget fallback evidence anchors
+
+  === Results ===
+    Passed: 296
+    Failed: 0
+
+    Runtime route registration static guard PASSED.
+PASS host-tests/runtimeRouteRegistration.ts
+
+RUN host-tests/studentLaneTests.ts
+    PASS: Student route "poll" requires auth
+    PASS: Student route "qa" requires auth
+    PASS: Student route "review" requires auth
+    PASS: Student route "shortcuts" requires auth
+    PASS: Student route "socraticSession" requires auth
+    PASS: Student route "settingsPrivacy" requires auth
+
+  === Results ===
+
+    Passed: 291
+    Failed: 0
+
+PASS host-tests/studentLaneTests.ts
+
+RUN host-tests/teacherTests.ts
+  === Widget Debt Tests ===
+
+    PASS: 4 routes with high-risk widget dependencies (Monaco/G6)
+    PASS: 2 P1 routes with widget debt
+    PASS: 2 P2 routes with widget debt
+
+  === Results ===
+
+    Passed: 90
+    Failed: 0
+
+    All teacher lane tests PASSED (shape_validated_host_static).
+PASS host-tests/teacherTests.ts
+
+RUN host-tests/widgetTests.ts
+
+    PASS: raw tokens prohibited from ArkWeb bridge
+    PASS: bridge message shape is typed
+    PASS: bridge errors route through native ErrorMapper
+    PASS: ArkWeb origins limited to rawfile until runtime proof
+
+  === Results ===
+
+    Passed: 37
+    Failed: 0
+
+    All W3 widget host/static tests PASSED.
+PASS host-tests/widgetTests.ts

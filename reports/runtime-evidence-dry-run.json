@@ -1,0 +1,112 @@
+{
+  "artifact_type": "harmonyos_runtime_evidence_report",
+  "created_at": "2026-07-03T02:44:53.377Z",
+  "project_root": "/mnt/nvme/harmonyos-worktrees/w4-http-runtime-20260703-0340",
+  "evidence_level": "dry_run_command_plan",
+  "claim_boundary": "not_runtime_verified",
+  "args": {
+    "backendBaseUrl": "PRESENT_REDACTED_HOST_ONLY",
+    "bundleName": "com.pythondatanexus.harmonyospoc",
+    "abilityName": "EntryAbility",
+    "hapPath": "/mnt/nvme/harmonyos-worktrees/w4-http-runtime-20260703-0340/entry/build/default/outputs/default/entry-default-signed.hap",
+    "output": "/mnt/nvme/harmonyos-worktrees/w4-http-runtime-20260703-0340/reports/runtime-evidence-dry-run.json",
+    "skipBuild": false,
+    "skipInstall": false,
+    "dryRun": true,
+    "requireBackendMarker": true
+  },
+  "tool_discovery": {
+    "sdkHome": "MISSING",
+    "hvigor": "MISSING",
+    "ohpm": "MISSING",
+    "hdc": "MISSING",
+    "platform": "linux-x64"
+  },
+  "blockers": [
+    "HDC_NOT_FOUND",
+    "HVIGOR_NOT_FOUND"
+  ],
+  "passedSteps": [],
+  "failedSteps": [],
+  "logDir": "/mnt/nvme/harmonyos-worktrees/w4-http-runtime-20260703-0340/reports/runtime-evidence-dry-run-logs",
+  "steps": [
+    {
+      "name": "hvigor_assemble_hap",
+      "status": "DRY_RUN",
+      "command": "<hvigor> assembleHap",
+      "startedAt": "2026-07-03T02:44:53.376Z",
+      "endedAt": "2026-07-03T02:44:53.376Z",
+      "stdout": "",
+      "stderr": "",
+      "exitCode": null
+    },
+    {
+      "name": "hdc_install",
+      "status": "DRY_RUN",
+      "command": "<hdc> install /mnt/nvme/harmonyos-worktrees/w4-http-runtime-20260703-0340/entry/build/default/outputs/default/entry-default-signed.hap",
+      "startedAt": "2026-07-03T02:44:53.376Z",
+      "endedAt": "2026-07-03T02:44:53.376Z",
+      "stdout": "",
+      "stderr": "",
+      "exitCode": null
+    },
+    {
+      "name": "hdc_target_list",
+      "status": "DRY_RUN",
+      "command": "<hdc> list targets",
+      "startedAt": "2026-07-03T02:44:53.376Z",
+      "endedAt": "2026-07-03T02:44:53.376Z",
+      "stdout": "",
+      "stderr": "",
+      "exitCode": null
+    },
+    {
+      "name": "hdc_launch",
+      "status": "DRY_RUN",
+      "command": "<hdc> shell aa start -a EntryAbility -b com.pythondatanexus.harmonyospoc --ps backendBaseUrl REDACTED_URL --ps autoHealthCheck true",
+      "startedAt": "2026-07-03T02:44:53.376Z",
+      "endedAt": "2026-07-03T02:44:53.377Z",
+      "stdout": "",
+      "stderr": "",
+      "exitCode": null
+    },
+    {
+      "name": "hdc_hot_start_relaunch",
+      "status": "DRY_RUN",
+      "command": "<hdc> shell aa start -a EntryAbility -b com.pythondatanexus.harmonyospoc --ps backendBaseUrl REDACTED_URL --ps autoHealthCheck true",
+      "startedAt": "2026-07-03T02:44:53.377Z",
+      "endedAt": "2026-07-03T02:44:53.377Z",
+      "stdout": "",
+      "stderr": "",
+      "exitCode": null
+    },
+    {
+      "name": "hdc_hilog_tail",
+      "status": "DRY_RUN",
+      "command": "<hdc> hilog -x",
+      "startedAt": "2026-07-03T02:44:53.377Z",
+      "endedAt": "2026-07-03T02:44:53.377Z",
+      "stdout": "",
+      "stderr": "",
+      "exitCode": null
+    }
+  ],
+  "runtime_markers": {
+    "entryAbilityOnCreate": false,
+    "indexLoaded": false,
+    "appRuntimeBackendCall": false,
+    "backendCallLines": []
+  },
+  "runtime_evidence": {
+    "hap_build": false,
+    "hdc_install": false,
+    "emulator_launch": false,
+    "hot_start": false,
+    "app_runtime_backend_call": false
+  },
+  "next_manual_check": "Run this script on a DevEco-capable Windows x64 or macOS arm64 host with SDK/hdc visible.",
+  "secret_safety": {
+    "contains_secrets": false,
+    "note": "Backend URL is redacted in the report; do not pass tokens/cookies to this script."
+  }
+}

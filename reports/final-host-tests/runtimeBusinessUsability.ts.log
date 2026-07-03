@@ -1,0 +1,28 @@
+
+=== Runtime Business Usability Guard ===
+
+  ✓ no comment-only/no-op onClick handlers remain (0)
+  ✓ no form success branches are comment-only placeholders (0)
+  ✓ no create forms are disabled by required state with no setter (0)
+  ✓ no upload/save form handlers fire-and-forget without visible result handling (0)
+  ✓ no model-backed pages load data without forcing a page state refresh (0)
+  ✓ no visible Button controls lack runtime onClick handlers (0)
+  ✓ no shipped shape-only simulated runtime flows remain (0)
+  ✓ no routable pages still declare static-only pending runtime claims (0)
+  ✓ no obvious loadState LOADING pages lack terminal states (0)
+  ✓ no visible placeholder business copy remains (0)
+  ✓ no user-visible strings expose demo/mock/simulation wording (0)
+  ✓ entry/src/main/ets/features/student/CourseDetailPage.ets exposes runtime-visible state
+  ✓ entry/src/main/ets/features/student/DiscussPage.ets exposes runtime-visible state
+  ✓ entry/src/main/ets/features/student/NotificationsPage.ets exposes runtime-visible state
+  ✓ entry/src/main/ets/features/student/TaskDetailPage.ets exposes runtime-visible state
+  ✓ entry/src/main/ets/features/student/StudentSubPages.ets exposes runtime-visible state
+  ✓ entry/src/main/ets/features/auth/AuthLoginPage.ets exposes runtime-visible state
+  ✓ entry/src/main/ets/features/auth/AuthRegisterPage.ets exposes runtime-visible state
+  ✓ entry/src/main/ets/features/auth/AuthForgotPasswordPage.ets exposes runtime-visible state
+  ✓ entry/src/main/ets/features/onboarding/OnboardingPage.ets exposes runtime-visible state
+
+=== Results ===
+
+  Passed: 20
+  Failed: 0

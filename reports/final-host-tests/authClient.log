@@ -1,0 +1,74 @@
+
+=== 2FA State Machine Tests ===
+
+  PASS: initial state is ANONYMOUS
+  PASS: CREDENTIALS_SUBMIT → SUBMITTING_CREDENTIALS
+  PASS: email preserved in context
+  PASS: password preserved in context
+  PASS: attempts start at 3
+  PASS: with challengeId → AWAITING_2FA
+  PASS: challengeId stored
+  PASS: method stored
+  PASS: 2FA success → AUTHENTICATED
+  PASS: session is authenticated after 2FA
+  PASS: no challengeId → direct AUTHENTICATED
+  PASS: one failed attempt → 2 remaining
+  PASS: still awaiting after partial failure
+  PASS: two failed → 1 remaining
+  PASS: 3 failed → reset to ANONYMOUS
+  PASS: server expiry → reset to ANONYMOUS
+  PASS: app background during 2FA → ANONYMOUS
+  PASS: challengeId cleared on background
+  PASS: challengeId cleared on network loss
+
+=== /me Cold-Start Failure Path Tests ===
+
+  PASS: /me 200 → HYDRATED
+  PASS: profile cached
+  PASS: lastSuccessAt set
+  PASS: retryCount reset
+  PASS: /me 401 → AUTH_REJECTED
+  PASS: session cleared on auth rejection
+  PASS: network err with cache → STALE_SHOWN
+  PASS: retryCount increments
+  PASS: session NOT cleared on network error with cache
+  PASS: network err no cache → FAILED_NO_CACHE
+
+=== Single-Flight Refresh Concurrency Tests ===
+
+
+=== Network Transition Behavior Tests ===
+
+  PASS: network loss during login preserves entered form state
+  PASS: no session created on network loss during login
+  PASS: stale /me + authenticated → should revalidate
+
+=== Session Lifecycle Tests ===
+
+  PASS: starts ANONYMOUS
+  PASS: not authenticated at start
+  PASS: setSession → AUTHENTICATED
+  PASS: authenticated after setSession
+  PASS: clearSession → CLEARED
+  PASS: not authenticated after clear
+  PASS: 5 concurrent 401s → exactly 1 refresh call
+  PASS: all concurrent requests succeed
+  PASS: session authenticated after refresh
+  PASS: access token updated
+  PASS: refresh token rotated
+  PASS: refresh 401 → 1 refresh call
+  PASS: all queued requests fail on auth rejection
+  PASS: session cleared on refresh auth rejection
+  PASS: refresh returns false on network failure
+  PASS: session NOT cleared on network failure during refresh
+  PASS: refresh state is FAILED_NETWORK
+  PASS: no refresh call after FAILED_AUTH
+  PASS: immediate fail after FAILED_AUTH
+  PASS: initial status AUTHENTICATED
+  PASS: status returns to AUTHENTICATED after refresh success
+  PASS: session preserved after network error during refresh
+
+=== Results ===
+
+  Passed: 54
+  Failed: 0

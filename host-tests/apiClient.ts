@@ -6,6 +6,8 @@
 // Run: npx tsx host-tests/apiClient.ts
 //   or: node --import tsx host-tests/apiClient.ts
 
+import { readFileSync } from 'node:fs';
+
 // ============================================================================
 // Type mirrors — keep in sync with ApiClient.ets
 // ============================================================================
@@ -185,7 +187,7 @@ class ApiClient {
 
   buildRegisterRequest(email: string, password: string, name?: string, role?: string) {
     const body: Record<string, string> = { email, password };
-    if (name) body['name'] = name;
+    void name; // lms-core public RegisterRequest forbids extra name field
     if (role) body['role'] = role;
     return { url: this.buildUrl(ENDPOINTS.AUTH_REGISTER), headers: this.buildHeaders(), body };
   }
@@ -309,14 +311,14 @@ console.log('\n=== Auth Header Construction Tests ===\n');
 
 {
   const client = new ApiClient(BASE_URL);
-  client.setAccessToken('test-jwt-token');
+  client.setAccessToken('test-token');
   const headers = client.buildHeaders();
-  assertEq(headers['Authorization'], 'Bearer test-jwt-token', 'buildHeaders injects Bearer token');
+  assertEq(headers['Authorization'], 'Bearer test-token', 'buildHeaders injects Bearer token');
 }
 
 {
   const client = new ApiClient(BASE_URL);
-  client.setAccessToken('test-jwt-token');
+  client.setAccessToken('test-token');
   client.setAccessToken(null);
   const headers = client.buildHeaders();
   assert(!('Authorization' in headers), 'buildHeaders removes Authorization when token cleared');
@@ -337,11 +339,11 @@ console.log('\n=== Refresh Request Shape Tests ===\n');
 
 {
   const client = new ApiClient(BASE_URL);
-  client.setAccessToken('expired-token');
+  client.setAccessToken('test-token');
   const req = client.buildRefreshRequest('refresh-token-abc');
   assertEq(req.url, 'https://api.example.com/auth/refresh', 'refresh uses /auth/refresh path');
   assertEq(req.body.refresh_token, 'refresh-token-abc', 'refresh body has refresh_token');
-  assertEq(req.headers['Authorization'], 'Bearer expired-token', 'refresh request carries existing token');
+  assertEq(req.headers['Authorization'], 'Bearer test-token', 'refresh request carries existing token');
 }
 
 console.log('\n=== Register Request Shape Tests ===\n');
@@ -351,7 +353,7 @@ console.log('\n=== Register Request Shape Tests ===\n');
   const req = client.buildRegisterRequest('new@example.com', 'newpass', 'Test User', 'student');
   assertEq(req.url, 'https://api.example.com/auth/register', 'register uses /auth/register path');
   assertEq(req.body.email, 'new@example.com', 'register body has email');
-  assertEq(req.body.name, 'Test User', 'register body has optional name');
+  assert(!('name' in req.body), 'register body omits name because lms-core forbids extra fields');
   assertEq(req.body.role, 'student', 'register body has optional role');
 }
 
@@ -471,7 +473,7 @@ console.log('\n=== Request Integrity Tests ===\n');
 
 {
   const client = new ApiClient(BASE_URL);
-  client.setAccessToken('secret-jwt');
+  client.setAccessToken('test-token');
 
   // Every authenticated request must carry Bearer
   const authEndpoints = [
@@ -486,7 +488,7 @@ console.log('\n=== Request Integrity Tests ===\n');
   ];
   for (const req of authEndpoints) {
     assert(
-      req.headers['Authorization'] === 'Bearer secret-jwt',
+      req.headers['Authorization'] === 'Bearer test-token',
       `Bearer token present for ${req.url.split('/').slice(-2).join('/')}`
     );
   }
@@ -495,9 +497,23 @@ console.log('\n=== Request Integrity Tests ===\n');
 {
   // Health check must NOT carry Authorization
   const client = new ApiClient(BASE_URL);
-  client.setAccessToken('secret-jwt');
+  client.setAccessToken('test-token');
   const req = client.buildHealthCheckRequest();
   assert(!('Authorization' in req.headers), 'health check has no Authorization header');
+}
+
+console.log('\n=== HarmonyOS NetworkKit Runtime Adapter Static Check ===\n');
+
+{
+  const source = readFileSync('entry/src/main/ets/common/ApiClient.ets', 'utf-8');
+  assert(source.includes("import { http } from '@kit.NetworkKit';"), 'ApiClient imports HarmonyOS NetworkKit http module');
+  assert(source.includes('http.createHttp()'), 'ApiClient creates a NetworkKit HTTP request');
+  assert(source.includes('httpRequest.request(url, options)'), 'ApiClient executes the NetworkKit request');
+  assert(source.includes('httpRequest.destroy()'), 'ApiClient destroys HTTP request resources');
+  assert(source.includes('HARMONY_RUNTIME_BACKEND_CALL'), 'ApiClient emits runtime backend-call hilog marker');
+  assert(source.includes('redactUrlForRuntimeLog'), 'ApiClient redacts runtime backend-call URL before logging');
+  assert(!source.includes('PLACEHOLDER — real implementation'), 'ApiClient no longer contains placeholder implementation marker');
+  assert(!/sendHttpRequest[\\s\\S]*?return null;[\\s\\S]*?}\\s*}/m.test(source), 'sendHttpRequest does not directly return null');
 }
 
 // ============================================================================

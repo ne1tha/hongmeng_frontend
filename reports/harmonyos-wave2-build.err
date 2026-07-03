@@ -1,0 +1,497 @@
+��> hvigor UP-TO-DATE :entry:default@PreBuild...
+> hvigor Finished :entry:default@CreateModuleInfo... after 1 ms
+> hvigor UP-TO-DATE :entry:default@GenerateMetadata...
+> hvigor Finished :entry:default@ConfigureCmake... after 1 ms
+> hvigor UP-TO-DATE :entry:default@MergeProfile...
+> hvigor UP-TO-DATE :entry:default@CreateBuildProfile...
+> hvigor Finished :entry:default@PreCheckSyscap... after 1 ms
+> hvigor Finished :entry:default@GeneratePkgContextInfo... after 7 ms
+> hvigor UP-TO-DATE :entry:default@GeneratePkgSdkInfo...
+> hvigor Finished :entry:default@ProcessIntegratedHsp... after 1 ms
+> hvigor Finished :entry:default@BuildNativeWithCmake... after 1 ms
+> hvigor UP-TO-DATE :entry:default@MakePackInfo...
+> hvigor Finished :entry:default@SyscapTransform... after 22 ms
+> hvigor UP-TO-DATE :entry:default@ProcessProfile...
+> hvigor UP-TO-DATE :entry:default@ProcessRouterMap...
+> hvigor UP-TO-DATE :entry:default@ProcessShareConfig...
+> hvigor Finished :entry:default@ProcessStartupConfig... after 1 ms
+> hvigor Finished :entry:default@BuildNativeWithNinja... after 1 ms
+> hvigor UP-TO-DATE :entry:default@ProcessResource...
+> hvigor UP-TO-DATE :entry:default@GenerateLoaderJson...
+> hvigor UP-TO-DATE :entry:default@ProcessLibs...
+> hvigor UP-TO-DATE :entry:default@CompileResource...
+> hvigor UP-TO-DATE :entry:default@DoNativeStrip...
+> hvigor Finished :entry:default@BuildJS... after 3 ms
+> hvigor UP-TO-DATE :entry:default@CacheNativeLibs...
+node.exe : > hvigor ERROR: Failed :entry:default@CompileArkTS...
+@b(WMOn L�:1 W[&{: 214
++ ... t\shixun2"; & "C:\Program Files\Huawei\DevEco Studio\tools\node\node. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (> hvigor E...eArkTS... :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+> hvigor WARN:
+1 WARN: ArkTS:WARN: For details about ArkTS syntax errors, see FAQs
+2 WARN: ArkTS:WARN File: C:/Users/23242/Desktop/my_project/shixun2/entry/src/main/ets/entryability/Entry
+Ability.ets:24:17
+ Function may throw exceptions. Special handling is required.
+
+3 WARN: ArkTS:WARN File: C:/Users/23242/Desktop/my_project/shixun2/entry/src/main/ets/common/ApiClient.e
+ts:597:42
+ Function may throw exceptions. Special handling is required.
+
+4 WARN: ArkTS:WARN File: C:/Users/23242/Desktop/my_project/shixun2/entry/src/main/ets/pages/Index.ets:12
+3:12
+ 'pushUrl' has been deprecated.
+
+> hvigor ERROR: ArkTS Compiler Error
+1 ERROR: 10605999 ArkTS Compiler Error
+Error Message: Property 'apiClient' has no initializer and is not definitely assigned in the constructor. At File: C:/U
+sers/23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:17:11
+
+
+2 ERROR: 10605999 ArkTS Compiler Error
+Error Message: Property 'authClient' has no initializer and is not definitely assigned in the constructor. At File: C:/
+Users/23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:18:11
+
+
+3 ERROR: 10605999 ArkTS Compiler Error
+Error Message: Property 'model' has no initializer and is not definitely assigned in the constructor. At File: C:/Users
+/23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:19:10
+
+
+4 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:136:22
+
+
+5 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:139:22
+
+
+6 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:179:22
+
+
+7 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:182:25
+
+
+8 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:217:22
+
+
+9 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:220:34
+
+
+10 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:220:59
+
+
+11 ERROR: 10605999 ArkTS Compiler Error
+Error Message: Property 'apiClient' has no initializer and is not definitely assigned in the constructor. At File: C:/U
+sers/23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:17:11
+
+
+12 ERROR: 10605999 ArkTS Compiler Error
+Error Message: Property 'authClient' has no initializer and is not definitely assigned in the constructor. At File: C:/
+Users/23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:18:11
+
+
+13 ERROR: 10605999 ArkTS Compiler Error
+Error Message: Property 'model' has no initializer and is not definitely assigned in the constructor. At File: C:/Users
+/23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:19:10
+
+
+14 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:99:24
+
+
+15 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:102:37
+
+
+16 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:110:22
+
+
+17 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:112:30
+
+
+18 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:114:36
+
+
+19 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCourseDetailPage.ets:22:16
+
+
+20 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCourseDetailPage.ets:28:29
+
+
+21 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCourseDetailPage.ets:29:26
+
+
+22 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCourseMaterialsPage.ets:28:22
+
+
+23 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCourseMaterialsPage.ets:29:29
+
+
+24 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCourseSectionsPage.ets:24:22
+
+
+25 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCourseSectionsPage.ets:25:25
+
+
+26 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCourseSectionDetailPage.ets:16:24
+
+
+27 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCourseSectionDetailPage.ets:24:22
+
+
+28 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCourseSectionDetailPage.ets:25:22
+
+
+29 ERROR: 10605091 ArkTS Compiler Error
+Error Message: Destructuring parameter declarations are not supported (arkts-no-destruct-params) At File: C:/Users/2324
+2/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCourseAttendancePage.ets:20:70
+
+
+30 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTasksPage.ets:50:24
+
+
+31 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTasksPage.ets:51:33
+
+
+32 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTasksPage.ets:51:56
+
+
+33 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTasksPage.ets:52:40
+
+
+34 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTasksPage.ets:52:83
+
+
+35 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskDetailPage.ets:19:16
+
+
+36 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskDetailPage.ets:20:25
+
+
+37 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskDetailPage.ets:21:29
+
+
+38 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskDetailPage.ets:22:16
+
+
+39 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskDetailPage.ets:36:22
+
+
+40 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskDetailPage.ets:37:22
+
+
+41 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskDetailPage.ets:37:68
+
+
+42 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskEditPage.ets:21:29
+
+
+43 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskEditPage.ets:21:70
+
+
+44 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskGradePage.ets:38:16
+
+
+45 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskGradePage.ets:39:19
+
+
+46 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskGradePage.ets:39:76
+
+
+47 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskGradePage.ets:47:22
+
+
+48 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskGradePage.ets:48:22
+
+
+49 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskGradePage.ets:49:30
+
+
+50 ERROR: 10605030 ArkTS Compiler Error
+Error Message: Structural typing is not supported (arkts-no-structural-typing) At File: C:/Users/23242/Desktop/my_proje
+ct/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskGradePage.ets:51:60
+
+
+51 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTaskGradePage.ets:59:30
+
+
+52 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/resources/TeacherResourcesPage.ets:44:24
+
+
+53 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/resources/TeacherResourcesPage.ets:45:24
+
+
+54 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/resources/TeacherResourcesPage.ets:47:22
+
+
+55 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/resources/TeacherResourcesPage.ets:48:30
+
+
+56 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/resources/TeacherResourcesReviewPage.ets:23:22
+
+
+57 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/resources/TeacherResourcesReviewPage.ets:25:93
+
+
+58 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: C:/Users/23242/Desktop/my_
+project/shixun2/entry/src/main/ets/features/teacher/resources/TeacherResourcesReviewPage.ets:26:91
+
+
+59 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Declaration or statement expected. At File: C:/Users/23242/Desktop/my_project/shixun2/entry/src/main/ets
+/features/teacher/courses/TeacherCourseMaterialsPage.ets:20:9
+
+
+60 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Type 'string' is not assignable to type 'CustomBuilder'. At File: C:/Users/23242/Desktop/my_project/shix
+un2/entry/src/main/ets/features/student/SettingsPage.ets:63:25
+
+
+61 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Type 'string' is not assignable to type 'CustomBuilder'. At File: C:/Users/23242/Desktop/my_project/shix
+un2/entry/src/main/ets/features/student/SettingsPage.ets:76:25
+
+
+62 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Type 'string' is not assignable to type 'CustomBuilder'. At File: C:/Users/23242/Desktop/my_project/shix
+un2/entry/src/main/ets/features/student/SettingsPage.ets:98:25
+
+
+63 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Type 'string' is not assignable to type 'CustomBuilder'. At File: C:/Users/23242/Desktop/my_project/shix
+un2/entry/src/main/ets/features/student/SettingsPage.ets:121:25
+
+
+64 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Constructors for derived classes must contain a 'super' call. At File: C:/Users/23242/Desktop/my_project
+/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:22:3
+
+
+65 ERROR: 10505001 ArkTS Compiler Error
+Error Message: 'super' must be called before accessing 'this' in the constructor of a derived class. At File: C:/Users/
+23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:23:5
+
+
+66 ERROR: 10505001 ArkTS Compiler Error
+Error Message: 'super' must be called before accessing 'this' in the constructor of a derived class. At File: C:/Users/
+23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:24:5
+
+
+67 ERROR: 10505001 ArkTS Compiler Error
+Error Message: 'super' must be called before accessing 'this' in the constructor of a derived class. At File: C:/Users/
+23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:24:38
+
+
+68 ERROR: 10505001 ArkTS Compiler Error
+Error Message: 'super' must be called before accessing 'this' in the constructor of a derived class. At File: C:/Users/
+23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:25:5
+
+
+69 ERROR: 10505001 ArkTS Compiler Error
+Error Message: 'super' must be called before accessing 'this' in the constructor of a derived class. At File: C:/Users/
+23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:25:44
+
+
+70 ERROR: 10505001 ArkTS Compiler Error
+Error Message: 'super' must be called before accessing 'this' in the constructor of a derived class. At File: C:/Users/
+23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:25:60
+
+
+71 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Property 'maxHeight' does not exist on type 'ListAttribute'. Did you mean 'height'? At File: C:/Users/23
+242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:151:10
+
+
+72 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Property 'maxHeight' does not exist on type 'ListAttribute'. Did you mean 'height'? At File: C:/Users/23
+242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:191:10
+
+
+73 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Property 'maxHeight' does not exist on type 'ListAttribute'. Did you mean 'height'? At File: C:/Users/23
+242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:229:10
+
+
+74 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Constructors for derived classes must contain a 'super' call. At File: C:/Users/23242/Desktop/my_project
+/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:22:3
+
+
+75 ERROR: 10505001 ArkTS Compiler Error
+Error Message: 'super' must be called before accessing 'this' in the constructor of a derived class. At File: C:/Users/
+23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:23:5
+
+
+76 ERROR: 10505001 ArkTS Compiler Error
+Error Message: 'super' must be called before accessing 'this' in the constructor of a derived class. At File: C:/Users/
+23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:24:5
+
+
+77 ERROR: 10505001 ArkTS Compiler Error
+Error Message: 'super' must be called before accessing 'this' in the constructor of a derived class. At File: C:/Users/
+23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:24:38
+
+
+78 ERROR: 10505001 ArkTS Compiler Error
+Error Message: 'super' must be called before accessing 'this' in the constructor of a derived class. At File: C:/Users/
+23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:25:5
+
+
+79 ERROR: 10505001 ArkTS Compiler Error
+Error Message: 'super' must be called before accessing 'this' in the constructor of a derived class. At File: C:/Users/
+23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:25:42
+
+
+80 ERROR: 10505001 ArkTS Compiler Error
+Error Message: 'super' must be called before accessing 'this' in the constructor of a derived class. At File: C:/Users/
+23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:25:58
+
+
+81 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Cannot find name 'width'. Did you mean the instance member 'this.width'? At File: C:/Users/23242/Desktop
+/my_project/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCourseMaterialsPage.ets:20:10
+
+
+82 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Argument of type 'Object' is not assignable to parameter of type 'TaskSubmissionDTO'.
+  The 'Object' type is assignable to very few other types. Did you mean to use the 'any' type instead?
+    Type 'Object' is missing the following properties from type 'TaskSubmissionDTO': id, task_id, student_id, student_n
+ame, and 3 more. At File: C:/Users/23242/Desktop/my_project/shixun2/entry/src/main/ets/features/teacher/tasks/TeacherTa
+skGradePage.ets:51:60
+
+
+83 ERROR: 10905303 ArkTS Compiler Error
+Error Message: The '@State' property 'model' must be specified a default value. At File: C:/Users/23242/Desktop/my_proj
+ect/shixun2/entry/src/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:19:10
+
+
+84 ERROR: 10905209 ArkTS Compiler Error
+Error Message: Only UI component syntax can be written here. At File: C:/Users/23242/Desktop/my_project/shixun2/entry/s
+rc/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:71:5
+
+
+85 ERROR: 10905209 ArkTS Compiler Error
+Error Message: Only UI component syntax can be written here. At File: C:/Users/23242/Desktop/my_project/shixun2/entry/s
+rc/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:123:5
+
+
+86 ERROR: 10905209 ArkTS Compiler Error
+Error Message: Only UI component syntax can be written here. At File: C:/Users/23242/Desktop/my_project/shixun2/entry/s
+rc/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:159:5
+
+
+87 ERROR: 10905209 ArkTS Compiler Error
+Error Message: Only UI component syntax can be written here. At File: C:/Users/23242/Desktop/my_project/shixun2/entry/s
+rc/main/ets/features/teacher/dashboard/TeacherDashboardPage.ets:204:5
+
+
+88 ERROR: 10905303 ArkTS Compiler Error
+Error Message: The '@State' property 'model' must be specified a default value. At File: C:/Users/23242/Desktop/my_proj
+ect/shixun2/entry/src/main/ets/features/teacher/courses/TeacherCoursesPage.ets:19:10
+
+
+COMPILE RESULT:FAIL {ERROR:89 WARN:4}
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+
+> hvigor ERROR: BUILD FAILED in 10 s 641 ms

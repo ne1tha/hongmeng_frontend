@@ -5,5 +5,6 @@
   "main": "",
   "author": "harmonyos-next-porting harness",
   "license": "UNLICENSED",
+  "modelVersion": "5.1.1",
   "dependencies": {}
 }

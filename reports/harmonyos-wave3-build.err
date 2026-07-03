@@ -1,0 +1,56 @@
+��> hvigor UP-TO-DATE :entry:default@PreBuild...
+> hvigor Finished :entry:default@CreateModuleInfo... after 1 ms
+> hvigor UP-TO-DATE :entry:default@GenerateMetadata...
+> hvigor Finished :entry:default@ConfigureCmake... after 1 ms
+> hvigor UP-TO-DATE :entry:default@MergeProfile...
+> hvigor UP-TO-DATE :entry:default@CreateBuildProfile...
+> hvigor Finished :entry:default@PreCheckSyscap... after 1 ms
+> hvigor Finished :entry:default@GeneratePkgContextInfo... after 5 ms
+> hvigor UP-TO-DATE :entry:default@GeneratePkgSdkInfo...
+> hvigor Finished :entry:default@ProcessIntegratedHsp... after 1 ms
+> hvigor Finished :entry:default@BuildNativeWithCmake... after 1 ms
+> hvigor UP-TO-DATE :entry:default@MakePackInfo...
+> hvigor Finished :entry:default@SyscapTransform... after 8 ms
+> hvigor UP-TO-DATE :entry:default@ProcessProfile...
+> hvigor UP-TO-DATE :entry:default@ProcessRouterMap...
+> hvigor UP-TO-DATE :entry:default@ProcessShareConfig...
+> hvigor Finished :entry:default@ProcessStartupConfig... after 1 ms
+> hvigor Finished :entry:default@BuildNativeWithNinja... after 1 ms
+> hvigor UP-TO-DATE :entry:default@ProcessResource...
+> hvigor UP-TO-DATE :entry:default@GenerateLoaderJson...
+> hvigor UP-TO-DATE :entry:default@ProcessLibs...
+> hvigor UP-TO-DATE :entry:default@CompileResource...
+> hvigor UP-TO-DATE :entry:default@DoNativeStrip...
+> hvigor Finished :entry:default@BuildJS... after 3 ms
+> hvigor UP-TO-DATE :entry:default@CacheNativeLibs...
+node.exe : > hvigor WARN: WARN: ArkTS:WARN File: C:/Users/23242/Desktop/my_project/shixun2/entry/sr
+c/main/ets/entryability/EntryAbility.ets:24:17
+@b(WMOn L�:1 W[&{: 214
++ ... t\shixun2"; & "C:\Program Files\Huawei\DevEco Studio\tools\node\node. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (> hvigor W...ility.ets:24:17:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/23242/Desktop/my_project/shixun2/entry/src/main/ets/common/ApiClient.ets
+:597:42
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/23242/Desktop/my_project/shixun2/entry/src/main/ets/pages/Index.ets:123:
+12
+ 'pushUrl' has been deprecated.
+
+
+> hvigor Finished :entry:default@CompileArkTS... after 5 s 825 ms
+> hvigor Finished :entry:default@GeneratePkgModuleJson... after 3 ms
+> hvigor Finished :entry:default@ProcessCompiledResources... after 1 ms
+> hvigor Finished :entry:default@PackageHap... after 350 ms
+> hvigor Finished :entry:default@PackingCheck... after 5 ms
+> hvigor WARN: Will skip sign 'hos_hap'. No signingConfigs profile is configured in current project.
+             If needed, configure the signingConfigs in C:\Users\23242\Desktop\my_project\shixun2\build-profile.json5.
+
+> hvigor Finished :entry:default@SignHap... after 2 ms
+> hvigor Finished :entry:default@CollectDebugSymbol... after 1 ms
+> hvigor Finished :entry:assembleHap... after 1 ms
+> hvigor BUILD SUCCESSFUL in 9 s 472 ms

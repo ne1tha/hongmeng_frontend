@@ -1,0 +1,34 @@
+
+=== Product App Shell Guard ===
+
+  ✓ Index is explicitly product app shell
+  ✓ brand title present on product shell
+  ✓ login CTA present
+  ✓ register entry present
+  ✓ forgot password entry present
+  ✓ public course entry present
+  ✓ public resource entry present
+  ✓ student role home exists
+  ✓ teacher/classroom role home exists
+  ✓ admin role home exists
+  ✓ product shell can navigate to registered pages
+  ✓ runtime runner auto probe remains supported without UI debug page
+  ✓ diagnostics exists but is separately gated
+  ✓ diagnostics require hidden unlock gesture
+  ✓ product first page does not show backend label
+  ✓ product first page does not expose health-check button
+  ✓ product first page no longer claims PoC
+  ✓ product first page no longer displays no-device PoC footer
+  ✓ product first page does not expose demo quick-role shortcuts
+  ✓ product first page does not expose student demo shortcut
+  ✓ product first page does not expose teacher demo shortcut
+  ✓ product first page does not expose admin demo shortcut
+  ✓ debug diagnostics panel exists outside product landing
+  ✓ diagnostics retain service check only in hidden panel
+  ✓ diagnostics use runtime config, not product first-page input
+  ✓ product shell page registered as entry page
+
+=== Results ===
+
+  Passed: 26
+  Failed: 0

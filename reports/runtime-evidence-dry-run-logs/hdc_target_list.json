@@ -1,0 +1,10 @@
+{
+  "name": "hdc_target_list",
+  "status": "DRY_RUN",
+  "command": "<hdc> list targets",
+  "startedAt": "2026-07-03T02:44:53.376Z",
+  "endedAt": "2026-07-03T02:44:53.376Z",
+  "stdout": "",
+  "stderr": "",
+  "exitCode": null
+}

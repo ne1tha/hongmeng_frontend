@@ -1,0 +1,153 @@
+
+=== Admin Route Registration Tests ===
+
+  PASS: 5 admin routes registered
+  PASS: route 0: adminDashboard
+  PASS: route 1: adminAcademicYears
+  PASS: route 2: adminSemesters
+  PASS: route 3: adminStudents
+  PASS: route 4: adminModeration
+  PASS: adminDashboard requires ADMIN role
+  PASS: adminDashboard requires auth
+  PASS: adminAcademicYears requires ADMIN role
+  PASS: adminAcademicYears requires auth
+  PASS: adminSemesters requires ADMIN role
+  PASS: adminSemesters requires auth
+  PASS: adminStudents requires ADMIN role
+  PASS: adminStudents requires auth
+  PASS: adminModeration requires ADMIN role
+  PASS: adminModeration requires auth
+  PASS: adminAcademicYears parent is adminDashboard
+  PASS: adminSemesters parent is adminDashboard
+  PASS: adminStudents parent is adminDashboard
+  PASS: adminModeration parent is adminDashboard
+  PASS: adminDashboard shows in nav
+  PASS: adminAcademicYears does NOT show in nav
+  PASS: adminSemesters does NOT show in nav
+  PASS: adminStudents does NOT show in nav
+  PASS: adminModeration does NOT show in nav
+
+=== Admin Role Guard Positive/Negative Access Tests ===
+
+  PASS: ADMIN can access adminDashboard (auth=true)
+  PASS: ADMIN can access adminAcademicYears (auth=true)
+  PASS: ADMIN can access adminSemesters (auth=true)
+  PASS: ADMIN can access adminStudents (auth=true)
+  PASS: ADMIN can access adminModeration (auth=true)
+  PASS: STUDENT blocked from adminDashboard
+  PASS: STUDENT w/o auth blocked from adminDashboard
+  PASS: STUDENT blocked from adminAcademicYears
+  PASS: STUDENT w/o auth blocked from adminAcademicYears
+  PASS: STUDENT blocked from adminSemesters
+  PASS: STUDENT w/o auth blocked from adminSemesters
+  PASS: STUDENT blocked from adminStudents
+  PASS: STUDENT w/o auth blocked from adminStudents
+  PASS: STUDENT blocked from adminModeration
+  PASS: STUDENT w/o auth blocked from adminModeration
+  PASS: TEACHER blocked from adminDashboard
+  PASS: TEACHER blocked from adminAcademicYears
+  PASS: TEACHER blocked from adminSemesters
+  PASS: TEACHER blocked from adminStudents
+  PASS: TEACHER blocked from adminModeration
+  PASS: ANONYMOUS blocked from adminDashboard
+  PASS: ANONYMOUS w/ auth blocked from adminDashboard
+  PASS: ANONYMOUS blocked from adminAcademicYears
+  PASS: ANONYMOUS w/ auth blocked from adminAcademicYears
+  PASS: ANONYMOUS blocked from adminSemesters
+  PASS: ANONYMOUS w/ auth blocked from adminSemesters
+  PASS: ANONYMOUS blocked from adminStudents
+  PASS: ANONYMOUS w/ auth blocked from adminStudents
+  PASS: ANONYMOUS blocked from adminModeration
+  PASS: ANONYMOUS w/ auth blocked from adminModeration
+  PASS: ADMIN w/o auth blocked from adminDashboard
+  PASS: ADMIN w/o auth blocked from adminAcademicYears
+  PASS: ADMIN w/o auth blocked from adminSemesters
+  PASS: ADMIN w/o auth blocked from adminStudents
+  PASS: ADMIN w/o auth blocked from adminModeration
+
+=== Admin API Request Shape Tests (7 endpoints) ===
+
+  PASS: audit-log URL includes query params
+  PASS: audit-log Content-Type header
+  PASS: audit-log Accept header
+  PASS: stats URL correct
+  PASS: stats Accept header
+  PASS: users URL contains query start
+  PASS: users URL page=2
+  PASS: users URL page_size=10
+  PASS: users URL role=student
+  PASS: users URL status=active
+  PASS: users URL search=test
+  PASS: create user URL
+  PASS: create user email in body
+  PASS: user detail URL contains id
+  PASS: user detail has no query string
+  PASS: delete user URL
+  PASS: role update URL has /role suffix
+  PASS: role body = teacher
+  PASS: status update URL has /status suffix
+  PASS: status action = lock
+  PASS: status reason present
+  PASS: status action = unlock
+  PASS: unlock has no reason
+  PASS: reset password URL has /reset-password suffix
+  PASS: reset-password Accept header
+
+=== Admin API Bearer Token Injection Tests ===
+
+  PASS: no auth header without token
+  PASS: Bearer token in header when set
+  PASS: no auth header after token cleared
+
+=== Admin Page State Transition Tests ===
+
+  PASS: initial state is LOADING
+  PASS: initial users state is LOADING
+  PASS: stats → LOADED after data
+  PASS: users → LOADED after data
+  PASS: stats data intact
+  PASS: users data intact
+  PASS: no error on success
+  PASS: stats LOADED even when zero
+  PASS: users → EMPTY when no data
+  PASS: stats → ERROR
+  PASS: users → ERROR
+  PASS: error message preserved
+  PASS: stats null on error
+  PASS: users empty on error
+  PASS: error → loading retry
+  PASS: error cleared on retry
+
+=== Row Coverage Completeness Tests ===
+
+  PASS: 10 rows assigned to W3-ADMIN
+  PASS: 3 route rows owned
+  PASS: 7 API rows owned
+  PASS: all 10 rows accounted: routes + APIs
+  PASS: route-admin covered: adminDashboard
+  PASS: route-admin-academic-years covered: adminAcademicYears
+  PASS: route-admin-semesters covered: adminSemesters
+  PASS: api-admin-audit-log endpoint exists
+  PASS: api-admin-stats endpoint exists
+  PASS: api-admin-users endpoint exists
+  PASS: api-admin-users-id endpoint function exists
+  PASS: api-admin-users-id-role endpoint function exists
+  PASS: api-admin-users-id-status endpoint function exists
+  PASS: api-admin-users-id-reset-password endpoint function exists
+
+=== Base URL Config Tests (Admin Context) ===
+
+  PASS: production URL used
+  PASS: localhost URL used
+  PASS: URL updated after setBaseUrl
+
+=== URI Encoding Tests (Special Characters in User IDs) ===
+
+  PASS: user detail: @ is encoded
+  PASS: user detail: @ becomes %40
+  PASS: role: spaces encoded
+
+=== Results ===
+
+  Passed: 124
+  Failed: 0

@@ -1,0 +1,28 @@
+
+=== Mock Data No-DB Guard ===
+
+  ✓ RuntimeConfig exposes mockDataMode want parameter
+  ✓ mock data mode defaults on for no-database testing
+  ✓ RuntimeConfig has shouldUseMockData accessor
+  ✓ mock mode can be disabled for real-backend runtime evidence
+  ✓ mock account registry exists
+  ✓ student mock account exists
+  ✓ teacher/classroom mock account exists
+  ✓ admin mock account exists
+  ✓ documented mock password exists
+  ✓ mock authentication function exists
+  ✓ mock role metrics exist
+  ✓ mock role feed exists
+  ✓ Index uses mock mode decision
+  ✓ Index logs in via mock data when enabled
+  ✓ Index indicates demo/mock data state
+  ✓ Index tells tester no database is required
+  ✓ role home renders fake data metrics
+  ✓ role home renders fake activity feed
+  ✓ mock mode does not reintroduce backend URL landing
+  ✓ mock mode does not expose health check on first page
+
+=== Results ===
+
+  Passed: 20
+  Failed: 0

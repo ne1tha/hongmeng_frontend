@@ -1,0 +1,10 @@
+{
+  "name": "hdc_hot_start_relaunch",
+  "status": "DRY_RUN",
+  "command": "<hdc> shell aa start -a EntryAbility -b com.pythondatanexus.harmonyospoc --ps backendBaseUrl REDACTED_URL --ps autoHealthCheck true",
+  "startedAt": "2026-07-03T02:44:53.377Z",
+  "endedAt": "2026-07-03T02:44:53.377Z",
+  "stdout": "",
+  "stderr": "",
+  "exitCode": null
+}

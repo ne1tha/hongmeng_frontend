@@ -1,0 +1,10 @@
+{
+  "name": "hvigor_assemble_hap",
+  "status": "DRY_RUN",
+  "command": "<hvigor> assembleHap",
+  "startedAt": "2026-07-03T02:44:53.376Z",
+  "endedAt": "2026-07-03T02:44:53.376Z",
+  "stdout": "",
+  "stderr": "",
+  "exitCode": null
+}

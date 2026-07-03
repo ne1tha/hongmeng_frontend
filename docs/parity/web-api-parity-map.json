@@ -1,0 +1,718 @@
+{
+  "artifact_type": "web_api_parity_map",
+  "schema_version": "1.0",
+  "source_web_root": "/mnt/nvme/python-data-nexus/apps/web",
+  "claim_ceiling": "api_shape_classified_until_real_runtime_backend_call",
+  "counts": {
+    "webApiRouteHandlers": 58
+  },
+  "entries": [
+    {
+      "webRoute": "/api/admin/audit-log",
+      "webFile": "app/api/admin/audit-log/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 35,
+      "harmonyNativeSurface": "AdminApiService.ADMIN_ENDPOINTS",
+      "parityStatus": "direct_backend_admin_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/admin/stats",
+      "webFile": "app/api/admin/stats/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 30,
+      "harmonyNativeSurface": "AdminApiService.ADMIN_ENDPOINTS",
+      "parityStatus": "direct_backend_admin_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/admin/users",
+      "webFile": "app/api/admin/users/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "webLoc": 68,
+      "harmonyNativeSurface": "AdminApiService.ADMIN_ENDPOINTS",
+      "parityStatus": "direct_backend_admin_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/admin/users/[id]",
+      "webFile": "app/api/admin/users/[id]/route.ts",
+      "methods": [
+        "DELETE",
+        "GET"
+      ],
+      "webLoc": 62,
+      "harmonyNativeSurface": "AdminApiService.ADMIN_ENDPOINTS",
+      "parityStatus": "direct_backend_admin_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/admin/users/[id]/reset-password",
+      "webFile": "app/api/admin/users/[id]/reset-password/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 39,
+      "harmonyNativeSurface": "AdminApiService.ADMIN_ENDPOINTS",
+      "parityStatus": "direct_backend_admin_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/admin/users/[id]/role",
+      "webFile": "app/api/admin/users/[id]/role/route.ts",
+      "methods": [
+        "PATCH"
+      ],
+      "webLoc": 50,
+      "harmonyNativeSurface": "AdminApiService.ADMIN_ENDPOINTS",
+      "parityStatus": "direct_backend_admin_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/admin/users/[id]/status",
+      "webFile": "app/api/admin/users/[id]/status/route.ts",
+      "methods": [
+        "PATCH"
+      ],
+      "webLoc": 50,
+      "harmonyNativeSurface": "AdminApiService.ADMIN_ENDPOINTS",
+      "parityStatus": "direct_backend_admin_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/ai-tutor/health",
+      "webFile": "app/api/ai-tutor/health/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 16,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS ai-tutor/socratic builders",
+      "parityStatus": "direct_backend_ai_tutor_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/ai-tutor/misconception/diagnose",
+      "webFile": "app/api/ai-tutor/misconception/diagnose/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 56,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS ai-tutor/socratic builders",
+      "parityStatus": "direct_backend_ai_tutor_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/auth/2fa-verify",
+      "webFile": "app/api/auth/2fa-verify/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 44,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/auth/courses",
+      "webFile": "app/api/auth/courses/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 35,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/auth/forgot-password",
+      "webFile": "app/api/auth/forgot-password/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 21,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/auth/login",
+      "webFile": "app/api/auth/login/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 70,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/auth/logout",
+      "webFile": "app/api/auth/logout/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 13,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "plain"
+    },
+    {
+      "webRoute": "/api/auth/onboarding",
+      "webFile": "app/api/auth/onboarding/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 81,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/auth/onboarding-complete",
+      "webFile": "app/api/auth/onboarding-complete/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 31,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/auth/passkey/login-options",
+      "webFile": "app/api/auth/passkey/login-options/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 18,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/auth/passkey/login-verify",
+      "webFile": "app/api/auth/passkey/login-verify/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 57,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/auth/refresh",
+      "webFile": "app/api/auth/refresh/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 26,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/auth/register",
+      "webFile": "app/api/auth/register/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 70,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/auth/reset-password",
+      "webFile": "app/api/auth/reset-password/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 33,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/auth/send-verification-email",
+      "webFile": "app/api/auth/send-verification-email/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 31,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/auth/verify-email",
+      "webFile": "app/api/auth/verify-email/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 27,
+      "harmonyNativeSurface": "AuthClient/ApiClient auth request builders",
+      "parityStatus": "direct_backend_auth_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/community/health",
+      "webFile": "app/api/community/health/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 16,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS + TeacherApiClient resource builders",
+      "parityStatus": "direct_backend_community_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/community/resources",
+      "webFile": "app/api/community/resources/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "webLoc": 165,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS + TeacherApiClient resource builders",
+      "parityStatus": "direct_backend_community_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/community/resources/[resourceId]",
+      "webFile": "app/api/community/resources/[resourceId]/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 46,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS + TeacherApiClient resource builders",
+      "parityStatus": "direct_backend_community_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/community/resources/review-queue",
+      "webFile": "app/api/community/resources/review-queue/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 78,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS + TeacherApiClient resource builders",
+      "parityStatus": "direct_backend_community_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/exam/[id]/analytics",
+      "webFile": "app/api/exam/[id]/analytics/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 99,
+      "harmonyNativeSurface": "TeacherApiClient.TEACHER_ENDPOINTS + student exam builders",
+      "parityStatus": "direct_backend_exam_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/exam/[id]/delegate",
+      "webFile": "app/api/exam/[id]/delegate/route.ts",
+      "methods": [
+        "DELETE",
+        "POST"
+      ],
+      "webLoc": 91,
+      "harmonyNativeSurface": "TeacherApiClient.TEACHER_ENDPOINTS + student exam builders",
+      "parityStatus": "direct_backend_exam_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/exam/[id]/grading/overview",
+      "webFile": "app/api/exam/[id]/grading/overview/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 41,
+      "harmonyNativeSurface": "TeacherApiClient.TEACHER_ENDPOINTS + student exam builders",
+      "parityStatus": "direct_backend_exam_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/exam/[id]/grading/publish",
+      "webFile": "app/api/exam/[id]/grading/publish/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 42,
+      "harmonyNativeSurface": "TeacherApiClient.TEACHER_ENDPOINTS + student exam builders",
+      "parityStatus": "direct_backend_exam_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/exam/[id]/grading/question/[questionId]/grade",
+      "webFile": "app/api/exam/[id]/grading/question/[questionId]/grade/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 53,
+      "harmonyNativeSurface": "TeacherApiClient.TEACHER_ENDPOINTS + student exam builders",
+      "parityStatus": "direct_backend_exam_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/exam/[id]/grading/question/[questionId]/submissions",
+      "webFile": "app/api/exam/[id]/grading/question/[questionId]/submissions/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 44,
+      "harmonyNativeSurface": "TeacherApiClient.TEACHER_ENDPOINTS + student exam builders",
+      "parityStatus": "direct_backend_exam_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/exam/[id]/reflection",
+      "webFile": "app/api/exam/[id]/reflection/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "webLoc": 123,
+      "harmonyNativeSurface": "TeacherApiClient.TEACHER_ENDPOINTS + student exam builders",
+      "parityStatus": "direct_backend_exam_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/exam/monitor/[taskId]/live",
+      "webFile": "app/api/exam/monitor/[taskId]/live/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 115,
+      "harmonyNativeSurface": "TeacherApiClient.TEACHER_ENDPOINTS + student exam builders",
+      "parityStatus": "direct_backend_exam_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/health",
+      "webFile": "app/api/health/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 3,
+      "harmonyNativeSurface": "ApiClient.buildHealthCheckRequest",
+      "parityStatus": "direct_backend_health_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "plain"
+    },
+    {
+      "webRoute": "/api/kg/health",
+      "webFile": "app/api/kg/health/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 16,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS + TeacherApiClient KG builders",
+      "parityStatus": "direct_backend_kg_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/kg/materials",
+      "webFile": "app/api/kg/materials/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 194,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS + TeacherApiClient KG builders",
+      "parityStatus": "direct_backend_kg_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/kg/nodes",
+      "webFile": "app/api/kg/nodes/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 109,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS + TeacherApiClient KG builders",
+      "parityStatus": "direct_backend_kg_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/kg/review-queue",
+      "webFile": "app/api/kg/review-queue/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 64,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS + TeacherApiClient KG builders",
+      "parityStatus": "direct_backend_kg_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/kg/status/[trackId]",
+      "webFile": "app/api/kg/status/[trackId]/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 48,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS + TeacherApiClient KG builders",
+      "parityStatus": "direct_backend_kg_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/kg/upload-material",
+      "webFile": "app/api/kg/upload-material/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 67,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS + TeacherApiClient KG builders",
+      "parityStatus": "direct_backend_kg_api_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/lms/[...path]",
+      "webFile": "app/api/lms/[...path]/route.ts",
+      "methods": [
+        "DELETE",
+        "GET",
+        "PATCH",
+        "POST",
+        "PUT"
+      ],
+      "webLoc": 107,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/lms/auth/me",
+      "webFile": "app/api/lms/auth/me/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 31,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/lms/exam/[sessionId]/monitor/extend",
+      "webFile": "app/api/lms/exam/[sessionId]/monitor/extend/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 43,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/lms/exam/[sessionId]/monitor/force-submit",
+      "webFile": "app/api/lms/exam/[sessionId]/monitor/force-submit/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 39,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/lms/exam/[sessionId]/monitor/notify",
+      "webFile": "app/api/lms/exam/[sessionId]/monitor/notify/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 43,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/lms/exam/sessions/lookup",
+      "webFile": "app/api/lms/exam/sessions/lookup/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 45,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/lms/health",
+      "webFile": "app/api/lms/health/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 16,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/lms/judge/execute",
+      "webFile": "app/api/lms/judge/execute/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 80,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/lms/poll-events",
+      "webFile": "app/api/lms/poll-events/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "webLoc": 136,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/lms/submission-code",
+      "webFile": "app/api/lms/submission-code/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "webLoc": 86,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/lms/submit-code",
+      "webFile": "app/api/lms/submit-code/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 100,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/lms/upload-file",
+      "webFile": "app/api/lms/upload-file/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 88,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/lms/video-upload",
+      "webFile": "app/api/lms/video-upload/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "webLoc": 368,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/revalidate/courses",
+      "webFile": "app/api/revalidate/courses/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 83,
+      "harmonyNativeSurface": "not_app_runtime_surface",
+      "parityStatus": "web_server_cache_invalidation_no_mobile_equivalent_required",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "plain"
+    },
+    {
+      "webRoute": "/api/socratic/[sessionId]",
+      "webFile": "app/api/socratic/[sessionId]/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 61,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS ai-tutor/socratic builders",
+      "parityStatus": "direct_backend_ai_tutor_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    },
+    {
+      "webRoute": "/api/xapi/statements",
+      "webFile": "app/api/xapi/statements/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "webLoc": 24,
+      "harmonyNativeSurface": "ApiClient.ENDPOINTS",
+      "parityStatus": "direct_backend_lms_xapi_shape",
+      "runtimeEvidence": "pending_deveco_sdk_hdc_emulator",
+      "transportNote": "stream"
+    }
+  ]
+}
