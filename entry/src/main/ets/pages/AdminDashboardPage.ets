@@ -27,7 +27,7 @@ struct AdminDashboardPage {
     this.actionMessage = '';
     if (RuntimeConfig.shouldUseMockData()) {
       this.loadState = AdminDataState.MOCK_ONLY;
-      this.message = 'Admin dashboard is in mockDataMode=true. Live admin data requires mockDataMode=false and an admin Bearer session.';
+      this.message = 'Admin dashboard requires a live backend connection and an admin Bearer session.';
       return;
     }
 
@@ -230,11 +230,11 @@ struct AdminDashboardPage {
   @Builder
   MockBoundaryPanel(): void {
     Column() {
-      Text('Mock-only mode')
+      Text('Offline mode')
         .fontSize(18)
         .fontWeight(FontWeight.Medium)
         .fontColor('#B26A00')
-      Text('This page does not render fake admin success when mockDataMode=true. Launch with mockDataMode=false and a real admin session for live data.')
+      Text('This page does not render unverified admin success in offline mode. Connect with a real admin session for live data.')
         .fontSize(13)
         .fontColor('#666666')
         .margin({ top: 8, bottom: 12 })

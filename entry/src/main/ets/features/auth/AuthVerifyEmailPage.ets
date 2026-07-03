@@ -34,7 +34,7 @@ export struct AuthVerifyEmailPage {
     this.statusMessage = 'Verifying email...';
     if (RuntimeConfig.shouldUseMockData()) {
       this.isVerified = true;
-      this.statusMessage = '本地预览：未调用真实 /api/v1/auth/verify-email。';
+      this.statusMessage = '离线模式：未调用真实 /api/v1/auth/verify-email。';
       this.isVerifying = false;
       return;
     }
@@ -63,7 +63,7 @@ export struct AuthVerifyEmailPage {
     this.errorMessage = '';
     this.statusMessage = 'Sending verification email...';
     if (RuntimeConfig.shouldUseMockData()) {
-      this.statusMessage = '本地预览：验证邮件未由真实后端发送。';
+      this.statusMessage = '离线模式：验证邮件未由后端发送。';
       return;
     }
     try {

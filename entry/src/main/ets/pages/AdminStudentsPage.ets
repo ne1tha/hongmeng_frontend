@@ -26,7 +26,7 @@ struct AdminStudentsPage {
   private async loadUsers(): Promise<void> {
     if (RuntimeConfig.shouldUseMockData()) {
       this.loadState = AdminDataState.MOCK_ONLY;
-      this.message = 'User management requires mockDataMode=false; local fake user actions are disabled.';
+      this.message = 'User management requires a live backend session; offline user actions are disabled.';
       return;
     }
     this.loadState = AdminDataState.LOADING;
@@ -96,7 +96,7 @@ struct AdminStudentsPage {
         if (this.loadState === AdminDataState.LOADING) {
           LoadingProgress().width(40).height(40)
         } else if (this.loadState === AdminDataState.MOCK_ONLY) {
-          Text('Mock-only boundary: user list/actions are not fabricated.').fontSize(14).fontColor('#B26A00').padding(12).backgroundColor('#FFF8E1').borderRadius(10)
+          Text('Offline boundary: user list/actions are not fabricated.').fontSize(14).fontColor('#B26A00').padding(12).backgroundColor('#FFF8E1').borderRadius(10)
         } else if (this.loadState === AdminDataState.EMPTY) {
           Text('No users returned by backend for this filter.').fontSize(14).fontColor('#666666').padding(16).backgroundColor('#F8FAFC').borderRadius(10)
         } else if (this.loadState === AdminDataState.ERROR || this.loadState === AdminDataState.OFFLINE || this.loadState === AdminDataState.PERMISSION) {

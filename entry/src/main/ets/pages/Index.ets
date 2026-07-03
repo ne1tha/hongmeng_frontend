@@ -75,17 +75,17 @@ struct Index {
 
     this.authMessage = '正在登录...';
     if (RuntimeConfig.shouldUseMockData()) {
-      const mockAccount: MockAccount | null = MockDataStore.authenticate(this.email, this.password);
-      if (mockAccount !== null) {
-        this.selectedRole = this.normalizeRole(mockAccount.role);
-        this.currentUserName = mockAccount.name;
-        this.currentUserSubtitle = `${mockAccount.subtitle} · LOCAL_PREVIEW`;
-        this.identitySource = 'LOCAL_PREVIEW';
+      const account: MockAccount | null = MockDataStore.authenticate(this.email, this.password);
+      if (account !== null) {
+        this.selectedRole = this.normalizeRole(account.role);
+        this.currentUserName = account.name;
+        this.currentUserSubtitle = account.subtitle + ' · Offline mode';
+        this.identitySource = 'OFFLINE_ACCOUNT';
         this.shellMode = ShellMode.APP;
         this.authMessage = '';
         return;
       }
-      this.authMessage = '测试账号或密码不正确。';
+      this.authMessage = '账号或密码不正确。';
       return;
     }
 

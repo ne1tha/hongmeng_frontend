@@ -55,7 +55,7 @@ export struct Auth2faVerifyPage {
     this.statusMessage = 'Verifying code...';
 
     if (RuntimeConfig.shouldUseMockData()) {
-      this.statusMessage = '本地预览：2FA code accepted locally; no backend integration claim.';
+      this.statusMessage = '离线模式：2FA code accepted on this device; no backend integration claim.';
       this.isSubmitting = false;
       return;
     }

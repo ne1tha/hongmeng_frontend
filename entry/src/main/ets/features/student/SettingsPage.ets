@@ -50,7 +50,7 @@ export struct SettingsPage {
 
   private async loadProfileStatus(): Promise<void> {
     if (RuntimeConfig.shouldUseMockData()) {
-      this.profileStatus = 'Mock profile mode';
+      this.profileStatus = 'Offline profile mode';
       this.profileEmail = 'student@example.com';
       return;
     }

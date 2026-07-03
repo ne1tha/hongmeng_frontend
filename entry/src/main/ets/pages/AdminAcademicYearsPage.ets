@@ -26,7 +26,7 @@ struct AdminAcademicYearsPage {
   private async loadYears(): Promise<void> {
     if (RuntimeConfig.shouldUseMockData()) {
       this.loadState = AdminDataState.MOCK_ONLY;
-      this.message = 'Academic year management requires mockDataMode=false; fake local CRUD is disabled.';
+      this.message = 'Academic year management requires a live backend session; offline CRUD is disabled.';
       return;
     }
     this.loadState = AdminDataState.LOADING;
@@ -59,7 +59,7 @@ struct AdminAcademicYearsPage {
     }
     if (RuntimeConfig.shouldUseMockData()) {
       this.loadState = AdminDataState.MOCK_ONLY;
-      this.message = 'Create is not simulated in mockDataMode=true.';
+      this.message = 'Create requires a live backend session; offline create is disabled.';
       return;
     }
     const result = await this.adminApi.createAcademicYear({ name: name, start_date: this.startDate.trim(), end_date: this.endDate.trim(), is_current: this.currentFlag });
@@ -86,7 +86,7 @@ struct AdminAcademicYearsPage {
         if (this.loadState === AdminDataState.LOADING) {
           LoadingProgress().width(40).height(40).margin({ bottom: 12 })
         } else if (this.loadState === AdminDataState.MOCK_ONLY) {
-          Text('Mock-only boundary: no local year records are created.').fontSize(14).fontColor('#B26A00').padding(12).backgroundColor('#FFF8E1').borderRadius(10)
+          Text('Offline boundary: no device-only year records are created.').fontSize(14).fontColor('#B26A00').padding(12).backgroundColor('#FFF8E1').borderRadius(10)
         } else if (this.loadState === AdminDataState.EMPTY) {
           Text('No academic years configured on the backend yet.').fontSize(14).fontColor('#666666').padding(16).backgroundColor('#F8FAFC').borderRadius(10)
         } else if (this.loadState === AdminDataState.ERROR || this.loadState === AdminDataState.OFFLINE || this.loadState === AdminDataState.PERMISSION) {

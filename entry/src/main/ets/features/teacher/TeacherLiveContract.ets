@@ -3,7 +3,7 @@
 // Source of truth for teacher pages after W2 migration. Pages must route all
 // backend-backed actions through these endpoint helpers, and must use the
 // explicit unsupported messages for gaps that are not live on the W2 backend
-// at http://127.0.0.1:18001. This prevents app-local fake success from being
+// at http://127.0.0.1:18001. This prevents app-local unverified success from being
 // mistaken for contract-backed integration.
 
 const API_V1 = '/api/v1';
@@ -87,13 +87,13 @@ export class TeacherUnsupportedBoundaries {
   static readonly RESOURCE_REVIEW_QUEUE: string = 'Community resource review queue/review decision endpoint is not exposed on W2 lms-core port 18001.';
   static readonly KNOWLEDGE_GRAPH_EDIT: string = 'Knowledge-graph graph editing/review endpoints are not live on W2 lms-core; do not mutate local graph as success.';
   static readonly POLL_REALTIME: string = 'Classroom poll create/open/close/live vote endpoints are not live on W2 lms-core; poll UI is disabled with explicit unsupported state.';
-  static readonly ANNOUNCEMENTS: string = 'Classroom announcement create/list/read endpoints are not live on W2 lms-core; publishing is disabled rather than faked.';
+  static readonly ANNOUNCEMENTS: string = 'Classroom announcement create/list/read endpoints are not live on W2 lms-core; publishing is disabled rather than reported without service confirmation.';
   static readonly EXAM_PASSKEY_PROCTORING: string = 'Passkey/proctoring lock-down evidence is not live in W2; exam monitor actions call backend endpoints but do not claim passkey-grade security.';
   static readonly DASHBOARD_TEACHER_SUMMARY: string = 'Dedicated /api/v1/teacher/dashboard and intervention endpoints are absent; dashboard derives from live courses/resources/tasks only.';
   static readonly TASK_DELETE: string = 'Task delete/bulk-delete endpoints are absent in W2 lms-core OpenAPI; delete buttons must report unsupported instead of local removal.';
-  static readonly STUDENT_FEEDBACK_MESSAGE: string = 'Teacher-to-student feedback message endpoint is not live; student detail can read analytics but cannot fake sent feedback.';
+  static readonly STUDENT_FEEDBACK_MESSAGE: string = 'Teacher-to-student feedback message endpoint is not live; student detail can read analytics but cannot report sent feedback without service confirmation.';
   static readonly ATTENDANCE_RECORD_LIST: string = 'Attendance session create/checkin/close endpoints are live, but a safe attendance-record listing endpoint is not exposed in W2 lms-core OpenAPI.';
-  static readonly TASK_EXAM_TYPE: string = 'POST /api/v1/tasks accepts assignment/quiz/video/document/report only; exam task creation must use /api/v1/exam/generate and cannot be faked as task success.';
+  static readonly TASK_EXAM_TYPE: string = 'POST /api/v1/tasks accepts assignment/quiz/video/document/report only; exam task creation must use /api/v1/exam/generate and cannot be reported as task success without service confirmation.';
 }
 
 export function teacherBackendActionMessage(method: string, path: string): string {

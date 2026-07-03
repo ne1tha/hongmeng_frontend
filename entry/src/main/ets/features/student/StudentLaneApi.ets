@@ -2,9 +2,9 @@
 //
 // This file is intentionally lane-local. It wires student pages to the W1
 // ApiClient where backend endpoints exist and centralizes explicit unsupported
-// / fake / BFF-only boundaries for routes that are not live on the W2 lms-core
+// / offline / BFF-only boundaries for routes that are not live on the W2 lms-core
 // backend. Local demo data must only be used when RuntimeConfig.shouldUseMockData()
-// is true; live mode must never convert backend failures into fake success.
+// is true; live mode must never convert backend failures into unverified success.
 
 import { ApiClient, ApiHeaders, ApiResponse, BasicRequest, CourseDTO, DirectBackendRequest, StudentDTO, TaskDTO } from '../../common/ApiClient';
 
@@ -262,7 +262,7 @@ export class StudentLaneApi {
       case StudentBackendBoundary.BFF_ONLY:
         return 'This action depends on a server BFF and is not a direct native backend call.';
       case StudentBackendBoundary.BACKEND_FAKE_DATA:
-        return 'The web route is backed by fake data; mobile shows an explicit fallback state.';
+        return 'The web route is not backed by a confirmed mobile service; mobile shows an explicit fallback state.';
       case StudentBackendBoundary.HARMONY_FALLBACK:
         return 'Live backend is not available for this stream; using a labeled Harmony fallback state.';
       case StudentBackendBoundary.EXTERNAL_SIGNER_REQUIRED:

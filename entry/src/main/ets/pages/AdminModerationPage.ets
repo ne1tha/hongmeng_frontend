@@ -23,7 +23,7 @@ struct AdminModerationPage {
   private async loadQueue(): Promise<void> {
     if (RuntimeConfig.shouldUseMockData()) {
       this.loadState = AdminDataState.MOCK_ONLY;
-      this.message = 'Moderation queue requires mockDataMode=false; local queue success is disabled.';
+      this.message = 'Moderation queue requires a live backend session; offline queue success is disabled.';
       return;
     }
     this.loadState = AdminDataState.LOADING;
@@ -60,7 +60,7 @@ struct AdminModerationPage {
         if (this.loadState === AdminDataState.LOADING) {
           LoadingProgress().width(40).height(40)
         } else if (this.loadState === AdminDataState.MOCK_ONLY) {
-          Text('Mock-only boundary: no local moderation queue is shown as backend data.').fontSize(14).fontColor('#B26A00').padding(12).backgroundColor('#FFF8E1').borderRadius(10)
+          Text('Offline boundary: no device-only moderation queue is shown as backend data.').fontSize(14).fontColor('#B26A00').padding(12).backgroundColor('#FFF8E1').borderRadius(10)
         } else if (this.loadState === AdminDataState.EMPTY) {
           Text('No moderation reports returned by shared backend.').fontSize(14).fontColor('#666666').padding(16).backgroundColor('#F8FAFC').borderRadius(10)
         } else if (this.loadState === AdminDataState.ERROR || this.loadState === AdminDataState.OFFLINE || this.loadState === AdminDataState.PERMISSION) {
@@ -96,7 +96,7 @@ struct AdminModerationPage {
         .fontSize(18)
         .fontWeight(FontWeight.Medium)
         .fontColor('#B26A00')
-      Text('The Harmony admin lane exposes the shared moderation endpoints, but does not convert a failed or unsupported queue into a fake local success.')
+      Text('The Harmony admin lane exposes the shared moderation endpoints, but does not convert a failed or unsupported queue into device-only success.')
         .fontSize(13)
         .fontColor('#666666')
         .margin({ top: 8, bottom: 8 })

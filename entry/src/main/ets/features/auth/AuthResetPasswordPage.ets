@@ -49,7 +49,7 @@ export struct AuthResetPasswordPage {
     this.errorMessage = '';
     if (RuntimeConfig.shouldUseMockData()) {
       this.isComplete = true;
-      this.navigationMessage = '本地预览：未调用真实 /api/v1/auth/reset-password；密码未被服务端修改。';
+      this.navigationMessage = '离线模式：未调用真实 /api/v1/auth/reset-password；密码未被服务端修改。';
       this.isSubmitting = false;
       return;
     }

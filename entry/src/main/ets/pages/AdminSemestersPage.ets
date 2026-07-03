@@ -30,7 +30,7 @@ struct AdminSemestersPage {
   private async loadData(): Promise<void> {
     if (RuntimeConfig.shouldUseMockData()) {
       this.loadState = AdminDataState.MOCK_ONLY;
-      this.message = 'Semester management requires mockDataMode=false; fake local semester rows are disabled.';
+      this.message = 'Semester management requires a live backend session; offline semester rows are disabled.';
       return;
     }
     this.loadState = AdminDataState.LOADING;
@@ -70,7 +70,7 @@ struct AdminSemestersPage {
     }
     if (RuntimeConfig.shouldUseMockData()) {
       this.loadState = AdminDataState.MOCK_ONLY;
-      this.message = 'Create is not simulated in mockDataMode=true.';
+      this.message = 'Create requires a live backend session; offline create is disabled.';
       return;
     }
     const result = await this.adminApi.createSemester({
@@ -102,7 +102,7 @@ struct AdminSemestersPage {
         if (this.loadState === AdminDataState.LOADING) {
           LoadingProgress().width(40).height(40).margin({ bottom: 12 })
         } else if (this.loadState === AdminDataState.MOCK_ONLY) {
-          Text('Mock-only boundary: semester rows are not fabricated.').fontSize(14).fontColor('#B26A00').padding(12).backgroundColor('#FFF8E1').borderRadius(10)
+          Text('Offline boundary: semester rows are not fabricated.').fontSize(14).fontColor('#B26A00').padding(12).backgroundColor('#FFF8E1').borderRadius(10)
         } else if (this.loadState === AdminDataState.ERROR || this.loadState === AdminDataState.OFFLINE || this.loadState === AdminDataState.PERMISSION) {
           Button('Retry live load').onClick(() => { this.loadData(); })
         } else if (this.years.length === 0) {

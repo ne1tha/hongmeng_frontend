@@ -67,7 +67,7 @@ export struct AuthRegisterPage {
     // Local runtime preview is explicitly labeled; no backend account is created.
     this.pageState = RegisterPageState.SUCCESS;
     this.errorMessage = '';
-    this.navigationMessage = '本地预览：账号未写入真实后端；使用 mockDataMode=false 才能创建服务端账号。';
+    this.navigationMessage = '离线模式：账号未写入后端；连接服务后才能创建服务端账号。';
   }
 
   private async submitLiveRegister(): Promise<void> {

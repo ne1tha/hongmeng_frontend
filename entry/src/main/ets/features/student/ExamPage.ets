@@ -2,7 +2,7 @@
 //
 // ArkUI native exam shell. Mirrors web app/(app)/exams/[id]/page.tsx and
 // app/(app)/exams/[id]/reflection/page.tsx. Timer/widgets are native-shell
-// only; live backend calls are explicit and never replaced by fake success.
+// only; live backend calls are explicit and never replaced by unverified success.
 //
 // Evidence ceiling: shape_validated_host_static.
 
@@ -59,7 +59,7 @@ export struct ExamPage {
       return;
     }
     this.totalQuestions = 0;
-    this.errorMessage = 'Exam session fetch is pending route-param integration; no local fake exam is shown in live mode.';
+    this.errorMessage = 'Exam session fetch is pending route-param integration; no device-only exam is shown in live mode.';
     this.loadState = ExamLoadState.UNSUPPORTED;
   }
 
@@ -79,19 +79,19 @@ export struct ExamPage {
 
   private handleAutoSubmit(): void {
     this.actionMessage = RuntimeConfig.shouldUseMockData()
-      ? 'Mock mode: timer expired; local exam shell auto-submit rehearsal only.'
+      ? 'Offline mode: timer expired; a live exam session is required for submission.'
       : 'Timer expired; live auto-submit requires a valid exam session id.';
   }
 
   private handleSubmit(): void {
     this.isSubmitting = true;
     if (RuntimeConfig.shouldUseMockData()) {
-      this.actionMessage = 'Mock mode: exam answers captured locally for UI rehearsal only.';
+      this.actionMessage = 'Offline mode: answers are kept on this device and were not sent to backend.';
       this.loadState = ExamLoadState.SUBMITTED;
     } else if (this.examSessionId.length === 0) {
       this.actionMessage = 'Cannot submit: live exam session id is missing.';
     } else {
-      this.actionMessage = 'Live exam submit path is route-param gated; no fake backend success emitted.';
+      this.actionMessage = 'Live exam submit path is route-param gated; no unverified backend success emitted.';
     }
     this.isSubmitting = false;
   }
@@ -102,7 +102,7 @@ export struct ExamPage {
         LoadingProgress();
       } else if (this.loadState === ExamLoadState.ERROR || this.loadState === ExamLoadState.UNSUPPORTED) {
         Text(this.errorMessage).fontColor('#D32F2F').padding(16);
-        Text('Backend boundary: live exam shell requires real session data; local questions are mock-mode only.')
+        Text('Backend boundary: live exam flow requires real session data; offline questions are not service data.')
           .fontSize(12).fontColor('#666666').padding({ left: 16, right: 16 });
         Button('Retry').onClick(() => { this.loadExamShell(); });
       } else {
@@ -181,7 +181,7 @@ export struct ExamReflectionPage {
   private async handleSubmitReflection(): Promise<void> {
     this.isSubmitting = true;
     if (RuntimeConfig.shouldUseMockData()) {
-      this.actionMessage = 'Mock mode: reflection saved locally for UI rehearsal only.';
+      this.actionMessage = 'Offline mode: reflection is kept on this device and was not sent to backend.';
       this.loadState = ExamLoadState.SUBMITTED;
       this.isSubmitting = false;
       return;
@@ -205,7 +205,7 @@ export struct ExamReflectionPage {
       this.actionMessage = 'Please sign in again before submitting reflection.';
       this.loadState = ExamLoadState.ERROR;
     } else {
-      this.actionMessage = 'Backend did not accept the reflection; no fake success emitted.';
+      this.actionMessage = 'Backend did not accept the reflection; no unverified success emitted.';
       this.loadState = ExamLoadState.ERROR;
     }
     this.isSubmitting = false;

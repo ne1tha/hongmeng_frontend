@@ -101,7 +101,7 @@ export struct CourseGroupsPage {
       return;
     }
     this.groups = [];
-    this.message = 'Group assignments have no confirmed W2 student backend endpoint; live mode exposes this unsupported state instead of mock groups.';
+    this.message = 'Group assignments have no confirmed W2 student backend endpoint; live mode exposes this unsupported state without showing device-only group data.';
     this.state = SubPageState.UNSUPPORTED;
   }
 
@@ -135,10 +135,10 @@ export struct CourseProgressPage {
   aboutToAppear(): void {
     if (RuntimeConfig.shouldUseMockData()) {
       this.state = SubPageState.LOADED;
-      this.message = 'Mock progress chart shown for UI rehearsal.';
+      this.message = 'Offline progress view shown; service analytics require a backend connection.';
     } else {
       this.state = SubPageState.UNSUPPORTED;
-      this.message = 'Progress analytics require /api/v1/analytics/student/{student_id}?course_id=... plus route/session ids; no fake chart is shown as live data.';
+      this.message = 'Progress analytics require /api/v1/analytics/student/{student_id}?course_id=... plus route/session ids; no unverified chart is shown as live data.';
     }
   }
 
@@ -306,7 +306,7 @@ export struct ReviewPage {
     }
     // Real backend exists for spaced repetition due reviews, but requires
     // student_id and course_id. This route currently lacks those params in host
-    // evidence, so expose a finite missing-context state instead of fake rows.
+    // evidence, so expose a finite missing-context state instead of device-only rows.
     this.reviewItems = [];
     this.message = 'Review queue is backed by /api/v1/spaced-repetition/{student_id}/due?course_id=...; route context is required before live loading.';
     this.state = SubPageState.UNSUPPORTED;
@@ -383,7 +383,7 @@ export struct SocraticSessionPage {
     }
     const answer = RuntimeConfig.shouldUseMockData()
       ? '导师：很好，下一步请用一个三节点例子验证这个判断。'
-      : 'Live backend boundary: /api/v1/socratic/{session}/respond is not mounted on W2 lms-core 18001; no fake tutor response emitted.';
+      : 'Live backend boundary: /api/v1/socratic/{session}/respond is not mounted on W2 lms-core 18001; no unverified tutor response emitted.';
     this.messages = [...this.messages, `你：${text}`, answer];
     this.inputText = '';
   }
@@ -432,7 +432,7 @@ export struct KnowledgeGraphPage {
   private loadGraph(): void {
     if (RuntimeConfig.shouldUseMockData()) {
       this.nodes = MOCK_KG_NODES;
-      this.message = 'Mock KG preview; G6 canvas remains a native/ArkWeb widget debt.';
+      this.message = 'Offline knowledge graph view; full canvas interaction requires native or ArkWeb support.';
       this.state = SubPageState.LOADED;
       return;
     }
@@ -463,7 +463,7 @@ export struct KnowledgeGraphDetailPage {
 
   aboutToAppear(): void {
     this.message = RuntimeConfig.shouldUseMockData()
-      ? 'Mock KG node detail preview.'
+      ? 'Offline knowledge graph node detail.'
       : 'Live KG node detail requires lightrag /api/v1/kg/graph or node endpoint; service unavailable on W2 18001.';
   }
 

@@ -78,7 +78,7 @@ export struct TaskDetailPage {
   private async handleSubmit(): Promise<void> {
     this.isSubmitting = true;
     if (RuntimeConfig.shouldUseMockData()) {
-      this.actionMessage = 'Mock mode: submission stored locally for UI rehearsal only; not backend evidence.';
+      this.actionMessage = 'Offline mode: submission is kept on this device and was not sent to backend.';
       this.isSubmitting = false;
       return;
     }

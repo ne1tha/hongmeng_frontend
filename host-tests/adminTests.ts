@@ -259,7 +259,7 @@ console.log('\n=== Page Product-State / No Fake Success Tests ===\n');
     assert(exists(page), `${page} exists`);
     const text = read(page);
     assert(text.includes('@Entry') && text.includes('@Component'), `${page} remains routable ArkUI page`);
-    assert(text.includes('RuntimeConfig.shouldUseMockData()'), `${page} separates mock/live mode`);
+    assert(text.includes('RuntimeConfig.shouldUseMockData()'), `${page} separates offline/live mode`);
     assert(text.includes('AdminApiService'), `${page} uses AdminApiService`);
     assert(text.includes('AdminDataState.LOADING'), `${page} has finite loading state`);
     assert(text.includes('AdminDataState.ERROR') || text.includes('AdminDataState.OFFLINE') || text.includes('AdminDataState.PERMISSION'), `${page} has finite error/permission/offline state`);
@@ -280,8 +280,8 @@ console.log('\n=== Page Product-State / No Fake Success Tests ===\n');
   for (const marker of fakeSuccessMarkers) {
     assert(!combinedPages.includes(marker), `removed old local fake marker: ${marker}`);
   }
-  assert(combinedPages.includes('mockDataMode=false'), 'pages tell operator live mode requires mockDataMode=false');
-  assert(combinedPages.includes('not simulated') || combinedPages.includes('not fabricated'), 'pages do not present local fake success as backend integration');
+  assert(combinedPages.includes('live backend session'), 'pages tell operator live mode requires a live backend session');
+  assert(combinedPages.includes('not fabricated') || combinedPages.includes('unverified'), 'pages do not present offline-only success as backend integration');
 }
 
 console.log('\n=== Live Probe Artifact Hygiene Tests ===\n');

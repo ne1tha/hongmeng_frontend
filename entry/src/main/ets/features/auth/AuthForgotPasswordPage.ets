@@ -31,7 +31,7 @@ export struct AuthForgotPasswordPage {
     this.errorMessage = '';
     if (RuntimeConfig.shouldUseMockData()) {
       this.isSent = true;
-      this.navigationMessage = '本地预览：未调用真实 /api/v1/auth/forgot-password；邮件不会发送。';
+      this.navigationMessage = '离线模式：未调用真实 /api/v1/auth/forgot-password；邮件不会发送。';
       this.isSubmitting = false;
       return;
     }

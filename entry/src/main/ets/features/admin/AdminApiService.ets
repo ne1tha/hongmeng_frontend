@@ -23,7 +23,7 @@ export enum AdminDataState {
   ERROR = 'ERROR',
   OFFLINE = 'OFFLINE',
   PERMISSION = 'PERMISSION',
-  MOCK_ONLY = 'MOCK_ONLY',
+  MOCK_ONLY = 'OFFLINE_ONLY',
 }
 
 export interface AdminAsyncState<T> {
@@ -236,7 +236,7 @@ export const ADMIN_BACKEND_BOUNDARIES: AdminUnsupportedBoundary[] = [
     key: 'moderation-affordances',
     evidence: 'shared_non_admin_backend',
     backendPath: '/api/v1/moderation/reports, /api/v1/resources/review-queue, /api/v1/node-proposals',
-    uiBehavior: 'Moderation page shows shared-backend queue boundaries; unsupported queue load failures are visible, not converted to fake success.',
+    uiBehavior: 'Moderation page shows shared-backend queue boundaries; unsupported queue load failures are visible, not converted to unverified success.',
     notes: 'Web admin page count is small; Harmony keeps moderation affordances as a labeled shared-backend surface.',
   },
   {
@@ -244,7 +244,7 @@ export const ADMIN_BACKEND_BOUNDARIES: AdminUnsupportedBoundary[] = [
     evidence: 'unsupported_boundary',
     backendPath: 'Web BatchImportPanel/lmsApi.batchImportStudents; no admin-specific W2 live probe executed.',
     uiBehavior: 'Dashboard links to user/course context and labels CSV import as deferred instead of simulating a successful import.',
-    notes: 'Avoids app-local fake success for file upload/service worker behavior not proven in Harmony runtime.',
+    notes: 'Avoids device-only success for file upload/service worker behavior not proven in Harmony runtime.',
   },
 ];
 

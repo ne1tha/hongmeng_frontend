@@ -84,7 +84,7 @@ export struct NotificationsPage {
     }
     // Student notification backend is not confirmed in W2 contract. The web
     // page mixes localStorage/read state and announcement/notification APIs;
-    // live mode must not present mock notifications as backend integration.
+    // live mode must not present offline notifications as backend integration.
     this.notifications = [];
     this.errorMessage = this.studentLaneApi === null ? 'Notification service unsupported in live mode.' : this.studentLaneApi.boundaryMessage('notifications');
     this.loadState = LoadState.UNSUPPORTED;
@@ -136,7 +136,7 @@ export struct NotificationsPage {
         LoadingProgress();
       } else if (this.loadState === LoadState.UNSUPPORTED) {
         Text(this.errorMessage).fontColor('#F57C00').margin(16);
-        Text('Live mode does not show local mock notifications as backend data.')
+        Text('Live mode does not show offline notifications as backend data.')
           .fontSize(12).fontColor('#666666').padding({ left: 16, right: 16 });
         Button('Retry service').onClick(() => { this.loadNotifications(); });
       } else if (this.loadState === LoadState.ERROR) {

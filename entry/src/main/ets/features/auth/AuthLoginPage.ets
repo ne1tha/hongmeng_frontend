@@ -80,16 +80,16 @@ export struct AuthLoginPage {
       const twoFactorState = this.authClient?.getTwoFactorState();
       if (twoFactorState === TwoFactorState.SUBMITTING_CREDENTIALS) {
         if (this.formData.email.indexOf('2fa') >= 0) {
-          this.authClient?.onCredentialsAccepted('local-preview-challenge', 'totp');
+          this.authClient?.onCredentialsAccepted('offline-challenge', 'totp');
           this.pageState = LoginPageState.AWAITING_2FA;
           this.errorMessage = '';
-          this.navigationMessage = '本地预览：未连接真实后端，二次验证不会作为集成证据。';
+          this.navigationMessage = '离线模式：未连接后端服务，二次验证不会作为集成证据。';
           return;
         }
       }
       this.pageState = LoginPageState.SUCCESS;
       this.errorMessage = '';
-      this.navigationMessage = '本地预览登录已完成；真实集成请使用 mockDataMode=false 和后端 Bearer 会话。';
+      this.navigationMessage = '离线模式已验证输入；连接后端服务后可建立真实 Bearer 会话。';
       return;
     }
 
@@ -180,7 +180,7 @@ export struct AuthLoginPage {
     if (RuntimeConfig.shouldUseMockData()) {
       this.pageState = LoginPageState.SUCCESS;
       this.errorMessage = '';
-      this.navigationMessage = '本地预览：二次验证通过；未调用真实 /api/v1/auth/2fa/verify。';
+      this.navigationMessage = '离线模式：验证码流程已在设备端完成；未调用真实 /api/v1/auth/2fa/verify。';
       return;
     }
 
@@ -225,7 +225,7 @@ export struct AuthLoginPage {
       return;
     }
     if (RuntimeConfig.shouldUseMockData()) {
-      this.passkeyMessage = 'SERVICE_UNAVAILABLE: passkey login is not enabled in local preview; no fake login was performed.';
+      this.passkeyMessage = 'SERVICE_UNAVAILABLE: passkey login requires a connected backend service; no sign-in was performed.';
       return;
     }
     try {

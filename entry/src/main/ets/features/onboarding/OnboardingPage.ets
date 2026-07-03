@@ -83,7 +83,7 @@ export struct OnboardingPage {
 
     if (RuntimeConfig.shouldUseMockData()) {
       this.currentStep = OnboardingStep.COMPLETE;
-      this.completionMessage = '本地预览：学习画像未写入真实后端；live mode 会 PATCH /api/v1/students/me/profile。';
+      this.completionMessage = '离线模式：学习画像未写入后端；连接服务后会 PATCH /api/v1/students/me/profile。';
       this.isLoading = false;
       return;
     }

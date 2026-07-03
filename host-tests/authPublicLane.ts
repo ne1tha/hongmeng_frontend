@@ -37,18 +37,18 @@ assert(api.includes('buildGetResourceRequest'), 'ApiClient exposes resource deta
 assert(api.includes('user_id') && api.includes("obj['user']"), 'ApiResponseBody can extract web-style backend user identity');
 
 assert(auth.includes('buildTwoFactorVerifyRequest') && auth.includes('buildPasskeyLoginOptionsRequest'), 'AuthClient forwards new auth/public request builders');
-assert(login.includes('SERVICE_UNAVAILABLE') && login.includes('no fake login was performed'), 'AuthLoginPage reports passkey unavailable instead of fake login');
+assert(login.includes('SERVICE_UNAVAILABLE') && login.includes('no sign-in was performed'), 'AuthLoginPage reports passkey unavailable instead of unsupported sign-in');
 assert(login.includes('LIVE_BACKEND') || login.includes('Bearer 会话'), 'AuthLoginPage labels live Bearer session path');
 assert(twofa.includes('buildTwoFactorVerifyRequest') && twofa.includes('challengeToken'), '2FA page posts backend challenge token/code');
 assert(forgot.includes('buildForgotPasswordRequest') && forgot.includes('email enumeration'), 'Forgot password page uses backend path and neutral enumeration-safe handling');
 assert(reset.includes('buildResetPasswordRequest') && reset.includes('Reset token is required'), 'Reset password page requires token and posts backend request');
 assert(verify.includes('buildVerifyEmailRequest') && verify.includes('buildSendVerificationEmailRequest'), 'Verify email page calls verify/resend backend paths');
-assert(register.includes('buildRegisterRequest') && register.includes('本地预览'), 'Register page labels local preview and preserves live register path');
+assert(register.includes('buildRegisterRequest') && register.includes('离线模式'), 'Register page labels offline mode and preserves live register path');
 assert(onboarding.includes('buildOnboardingProfileRequest') && onboarding.includes('requires Bearer auth'), 'Onboarding writes profile via backend and exposes auth boundary');
 
-assert(publicPages.includes('LOCAL_PREVIEW · not backend evidence'), 'Public pages label local preview as not backend evidence');
-assert(publicPages.includes('PublicLoadState.PERMISSION') && publicPages.includes('no fake course list shown'), 'Public courses show permission boundary without fake data');
-assert(publicPages.includes('Resources endpoint requires Bearer auth') && publicPages.includes('upload/list success is not faked'), 'Resources show auth boundary without fake upload/list success');
+assert(publicPages.includes('Offline content · not backend evidence'), 'Public pages label offline content as not backend evidence');
+assert(publicPages.includes('PublicLoadState.PERMISSION') && publicPages.includes('no unverified course list is shown'), 'Public courses show permission boundary without unverified data');
+assert(publicPages.includes('Resources endpoint requires Bearer auth') && publicPages.includes('upload/list success is not confirmed'), 'Resources show auth boundary without unverified upload/list success');
 assert(publicPages.includes('SERVICE_UNAVAILABLE') && publicPages.includes('Retry'), 'Public pages include finite unavailable/retry states');
 assert(publicPages.includes('隐私政策') && publicPages.includes('服务条款'), 'Legal pages are product content, not placeholders');
 assert(publicCoursesWrapper.includes('../features/public/PublicPages'), 'PublicCourses wrapper uses public feature implementation, not authenticated student page');

@@ -4,11 +4,11 @@
 // /legal/privacy, /legal/terms.
 //
 // Product contract:
-// - mockDataMode=true is labeled LOCAL_PREVIEW and never claimed as backend proof.
-// - mockDataMode=false calls direct backend paths and shows finite loading / empty /
+// - offline data mode is labeled as offline content and never claimed as backend proof.
+// - live service mode calls direct backend paths and shows finite loading / empty /
 //   error / retry / permission states.
 // - Web BFF server-only token boundaries are visible: unauthenticated native
-//   calls may receive AUTH_REQUIRED and must not silently fall back to fake data.
+//   calls may receive AUTH_REQUIRED and must not silently fall back to offline data.
 
 import { ApiClient, CourseDTO } from '../../common/ApiClient';
 import { RuntimeConfig } from '../../common/RuntimeConfig';
@@ -56,15 +56,15 @@ function courseFromDto(course: CourseDTO, source: string): PublicCourseCard {
   };
 }
 
-function localPreviewCourses(): PublicCourseCard[] {
-  return MockDataStore.getStudentCourses().map((course: CourseDTO) => courseFromDto(course, 'LOCAL_PREVIEW'));
+function offlineCourses(): PublicCourseCard[] {
+  return MockDataStore.getStudentCourses().map((course: CourseDTO) => courseFromDto(course, 'Offline content'));
 }
 
-function localPreviewResources(): PublicResourceCard[] {
+function offlineResources(): PublicResourceCard[] {
   return [
-    { id: 'resource-graph-guide', title: '图算法复习讲义', description: 'BFS / DFS / Dijkstra / 拓扑排序重点。', type: 'document', source: 'LOCAL_PREVIEW' },
-    { id: 'resource-dijkstra-video', title: 'Dijkstra 可视化讲解', description: '视频资源预览；登录后记录观看进度。', type: 'video', source: 'LOCAL_PREVIEW' },
-    { id: 'resource-sql-cheatsheet', title: 'SQL 查询优化速查表', description: '索引、执行计划与常见慢查询修复。', type: 'document', source: 'LOCAL_PREVIEW' },
+    { id: 'resource-graph-guide', title: '图算法复习讲义', description: 'BFS / DFS / Dijkstra / 拓扑排序重点。', type: 'document', source: 'Offline content' },
+    { id: 'resource-dijkstra-video', title: 'Dijkstra 可视化讲解', description: '视频资源预览；登录后记录观看进度。', type: 'video', source: 'Offline content' },
+    { id: 'resource-sql-cheatsheet', title: 'SQL 查询优化速查表', description: '索引、执行计划与常见慢查询修复。', type: 'document', source: 'Offline content' },
   ];
 }
 
@@ -86,7 +86,7 @@ export struct PublicIndexPage {
 
   private async checkService(): Promise<void> {
     if (RuntimeConfig.shouldUseMockData()) {
-      this.serviceState = 'LOCAL_PREVIEW · configure mockDataMode=false for live proof';
+      this.serviceState = 'Offline mode · connect the live backend to verify service status';
       return;
     }
     try {
@@ -194,8 +194,8 @@ export struct PublicCoursesPage {
     this.actionMessage = '';
 
     if (RuntimeConfig.shouldUseMockData()) {
-      this.courses = localPreviewCourses();
-      this.sourceLabel = 'LOCAL_PREVIEW · not backend evidence';
+      this.courses = offlineCourses();
+      this.sourceLabel = 'Offline content · not backend evidence';
       this.loadState = this.courses.length > 0 ? PublicLoadState.LOADED : PublicLoadState.EMPTY;
       return;
     }
@@ -210,7 +210,7 @@ export struct PublicCoursesPage {
         return;
       }
       if (resp.status === 401 || resp.status === 403) {
-        this.errorMessage = 'Public web courses use a server-side token/BFF boundary. Native direct call requires Bearer auth; no fake course list shown.';
+        this.errorMessage = 'Public web courses use a server-side token/BFF boundary. Native direct call requires Bearer auth; no unverified course list is shown.';
         this.loadState = PublicLoadState.PERMISSION;
         return;
       }
@@ -312,9 +312,9 @@ export struct PublicCourseDetailPage {
     this.loadState = PublicLoadState.LOADING;
     this.errorMessage = '';
     if (RuntimeConfig.shouldUseMockData()) {
-      const first = localPreviewCourses()[0];
+      const first = offlineCourses()[0];
       this.title = first.title;
-      this.description = `${first.description} · LOCAL_PREVIEW`;
+      this.description = `${first.description} · Offline content`;
       this.loadState = PublicLoadState.LOADED;
       return;
     }
@@ -323,7 +323,7 @@ export struct PublicCourseDetailPage {
       const req = this.apiClient.buildGetCourseRequest(this.courseId);
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
       if (resp === null) { this.errorMessage = 'Course detail service unavailable.'; this.loadState = PublicLoadState.SERVICE_UNAVAILABLE; return; }
-      if (resp.status === 401 || resp.status === 403) { this.errorMessage = 'Course detail requires backend Bearer auth or web BFF server token; no fake detail shown.'; this.loadState = PublicLoadState.PERMISSION; return; }
+      if (resp.status === 401 || resp.status === 403) { this.errorMessage = 'Course detail requires backend Bearer auth or web BFF server token; no unverified detail is shown.'; this.loadState = PublicLoadState.PERMISSION; return; }
       if (resp.status === 404) { this.errorMessage = 'Course not found.'; this.loadState = PublicLoadState.EMPTY; return; }
       if (resp.status >= 200 && resp.status < 300) { this.title = 'Live course detail response received'; this.description = 'Backend returned 2xx for course detail. Field mapper remains evidence-limited.'; this.loadState = PublicLoadState.LOADED; return; }
       this.errorMessage = `Course detail returned ${resp.status}.`; this.loadState = PublicLoadState.ERROR;
@@ -422,7 +422,7 @@ export struct ResourcesPage {
     this.loadState = PublicLoadState.LOADING;
     this.errorMessage = '';
     if (RuntimeConfig.shouldUseMockData()) {
-      this.resources = localPreviewResources();
+      this.resources = offlineResources();
       this.loadState = PublicLoadState.LOADED;
       return;
     }
@@ -431,7 +431,7 @@ export struct ResourcesPage {
       const req = this.apiClient.buildGetResourcesRequest();
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
       if (resp === null) { this.errorMessage = 'Resource service unavailable.'; this.loadState = PublicLoadState.SERVICE_UNAVAILABLE; return; }
-      if (resp.status === 401 || resp.status === 403) { this.errorMessage = 'Resources endpoint requires Bearer auth on the current backend; upload/list success is not faked.'; this.loadState = PublicLoadState.PERMISSION; return; }
+      if (resp.status === 401 || resp.status === 403) { this.errorMessage = 'Resources endpoint requires Bearer auth on the current backend; upload/list success is not confirmed without service response.'; this.loadState = PublicLoadState.PERMISSION; return; }
       if (resp.status >= 200 && resp.status < 300) {
         this.resources = [{ id: 'live-resources', title: 'Live resources response received', description: 'Backend returned 2xx for /api/v1/resources. Field mapper remains evidence-limited.', type: 'live', source: 'LIVE_BACKEND' }];
         this.loadState = PublicLoadState.LOADED;
@@ -523,9 +523,9 @@ export struct ResourceDetailPage {
   private async loadResource(): Promise<void> {
     this.loadState = PublicLoadState.LOADING;
     if (RuntimeConfig.shouldUseMockData()) {
-      const first = localPreviewResources()[0];
+      const first = offlineResources()[0];
       this.resourceTitle = first.title;
-      this.resourceDescription = `${first.description} · LOCAL_PREVIEW · 文档预览、下载和收藏需要登录后的后端授权。`;
+      this.resourceDescription = `${first.description} · Offline content · 文档预览、下载和收藏需要登录后的后端授权。`;
       this.loadState = PublicLoadState.LOADED;
       return;
     }
@@ -534,7 +534,7 @@ export struct ResourceDetailPage {
       const req = this.apiClient.buildGetResourceRequest(this.resourceId);
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
       if (resp === null) { this.errorMessage = 'Resource detail service unavailable.'; this.loadState = PublicLoadState.SERVICE_UNAVAILABLE; return; }
-      if (resp.status === 401 || resp.status === 403) { this.errorMessage = 'Resource detail requires Bearer auth on current backend; no fake preview shown.'; this.loadState = PublicLoadState.PERMISSION; return; }
+      if (resp.status === 401 || resp.status === 403) { this.errorMessage = 'Resource detail requires Bearer auth on current backend; no unverified detail is shown.'; this.loadState = PublicLoadState.PERMISSION; return; }
       if (resp.status === 404) { this.errorMessage = 'Resource not found.'; this.loadState = PublicLoadState.EMPTY; return; }
       if (resp.status >= 200 && resp.status < 300) { this.resourceTitle = 'Live resource detail response received'; this.resourceDescription = 'Backend returned 2xx for resource detail. Preview mapping remains evidence-limited.'; this.loadState = PublicLoadState.LOADED; return; }
       this.errorMessage = `Resource detail returned ${resp.status}.`; this.loadState = PublicLoadState.ERROR;
