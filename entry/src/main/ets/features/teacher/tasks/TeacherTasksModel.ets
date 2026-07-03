@@ -9,6 +9,7 @@
 
 import { ApiClient, BasicRequest } from '../../../common/ApiClient';
 import { DataState, AsyncPageState, TeacherTaskDTO, TaskSubmissionDTO, defaultTeacherFilters, TeacherListFilters, copyAsyncPageState, copyTeacherListFilters, setTeacherListFilter, TeacherTaskBulkDeleteBody, TeacherTaskGradeBody, TeacherTaskUpdateBody, TeacherTaskCreateBody, TeacherCreatedIdDTO } from '../TeacherTypes';
+import { TeacherLiveEndpoints, teacherMissingIdMessage } from '../TeacherLiveContract';
 
 // ============================================================================
 // TeacherTasksModel — task list page state
@@ -44,9 +45,19 @@ export class TeacherTasksModel {
   }
 
   async loadTasks(courseId?: string): Promise<void> {
+    if (!courseId || courseId.length === 0) {
+      this.tasks.data = [];
+      this.tasks.state = DataState.ERROR;
+      this.tasks.errorMessage = teacherMissingIdMessage('任务列表');
+      this.tasks.retryCount += 1;
+      return;
+    }
     this.tasks.state = DataState.LOADING;
     try {
-      const req = this.apiClient.buildGetTasksRequest();
+      const req: BasicRequest = {
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.TASKS(courseId || '')),
+        headers: this.apiClient.buildHeaders(),
+      };
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
       if (resp === null) {
         this.tasks.state = DataState.OFFLINE;
@@ -69,30 +80,17 @@ export class TeacherTasksModel {
   }
 
   async deleteTask(taskId: string): Promise<boolean> {
-    try {
-      const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/tasks/${taskId}`),
-        headers: this.apiClient.buildHeaders(),
-      };
-      const resp = await this.apiClient.sendHttpRequest('DELETE', req.url, req.headers);
-      return resp !== null && (resp.status === 200 || resp.status === 204);
-    } catch {
-      return false;
-    }
+    void taskId;
+    // DELETE /api/v1/tasks/{id} is absent in the W2 live OpenAPI.
+    // Return false so UI shows unsupported/failure instead of local removal.
+    return false;
   }
 
   async bulkDelete(taskIds: string[]): Promise<boolean> {
     const body: TeacherTaskBulkDeleteBody = { task_ids: taskIds };
-    try {
-      const req: BasicRequest = {
-        url: this.apiClient.buildUrl('/api/v1/tasks/bulk-delete'),
-        headers: this.apiClient.buildHeaders(),
-      };
-      const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, body);
-      return resp !== null && resp.status === 200;
-    } catch {
-      return false;
-    }
+    void body;
+    // Bulk delete is absent in the W2 live OpenAPI.
+    return false;
   }
 }
 
@@ -135,7 +133,7 @@ export class TeacherTaskDetailModel {
     this.task.state = DataState.LOADING;
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/tasks/${taskId}`),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.TASK_DETAIL(taskId)),
         headers: this.apiClient.buildHeaders(),
       };
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
@@ -166,7 +164,7 @@ export class TeacherTaskDetailModel {
     this.submissions.state = DataState.LOADING;
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/tasks/${taskId}/submissions`),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.TASK_SUBMISSIONS(taskId)),
         headers: this.apiClient.buildHeaders(),
       };
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
@@ -219,7 +217,7 @@ export class TeacherTaskEditModel {
     this.task.state = DataState.LOADING;
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/tasks/${taskId}`),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.TASK_DETAIL(taskId)),
         headers: this.apiClient.buildHeaders(),
       };
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
@@ -245,7 +243,7 @@ export class TeacherTaskEditModel {
     this.isSaving = true;
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/tasks/${taskId}`),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.TASK_DETAIL(taskId)),
         headers: this.apiClient.buildHeaders(),
       };
       const resp = await this.apiClient.sendHttpRequest('PATCH', req.url, req.headers, updates);
@@ -304,7 +302,7 @@ export class TeacherTaskGradeModel {
     this.task.state = DataState.LOADING;
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/tasks/${taskId}`),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.TASK_DETAIL(taskId)),
         headers: this.apiClient.buildHeaders(),
       };
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
@@ -332,7 +330,7 @@ export class TeacherTaskGradeModel {
     this.submissions.state = DataState.LOADING;
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/api/v1/tasks/${taskId}/submissions`),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.TASK_SUBMISSIONS(taskId)),
         headers: this.apiClient.buildHeaders(),
       };
       const resp = await this.apiClient.sendHttpRequest('GET', req.url, req.headers);
@@ -361,7 +359,7 @@ export class TeacherTaskGradeModel {
     if (feedback) { body.feedback = feedback; }
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl(`/submissions/${submissionId}/grade`),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.SUBMISSION_GRADE(submissionId)),
         headers: this.apiClient.buildHeaders(),
       };
       const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, body);
@@ -391,7 +389,7 @@ export class TeacherTaskNewModel {
     this.isSaving = true;
     try {
       const req: BasicRequest = {
-        url: this.apiClient.buildUrl('/api/v1/tasks'),
+        url: this.apiClient.buildUrl(TeacherLiveEndpoints.TASKS()),
         headers: this.apiClient.buildHeaders(),
       };
       const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, taskData);

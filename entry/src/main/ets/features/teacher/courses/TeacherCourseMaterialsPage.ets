@@ -5,6 +5,7 @@ import { ApiClient } from '../../../common/ApiClient';
 import { TeacherCourseMaterialsModel } from './TeacherCoursesModel';
 import { DataState, MaterialDTO } from '../TeacherTypes';
 import { FileUploadFallback } from '../../widgets/WidgetFallbackViews';
+import { TeacherUnsupportedBoundaries } from '../TeacherLiveContract';
 
 @Entry @Component
 struct TeacherCourseMaterialsPage {
@@ -26,7 +27,7 @@ struct TeacherCourseMaterialsPage {
   build() {
     Column() {
       if (this.viewVersion < 0) { Text('') }
-      Row() { Text('Course Materials').fontSize(20).fontWeight(FontWeight.Bold); Button('Upload').onClick(() => { this.actionMessage = '请到资源上传页完成标题、类型和文件选择。'; }) }
+      Row() { Text('Course Materials').fontSize(20).fontWeight(FontWeight.Bold); Button('Upload').onClick(() => { this.actionMessage = '资源上传使用 POST /api/v1/resources；KG ingestion: ' + TeacherUnsupportedBoundaries.COURSE_MATERIALS_KG_INGEST; }) }
         .width('100%').justifyContent(FlexAlign.SpaceBetween).padding(16)
       if (this.actionMessage.length > 0) { Text(this.actionMessage).fontSize(13).fontColor('#1976D2').padding({ left: 16, right: 16, bottom: 8 }) }
       FileUploadFallback();

@@ -1,23 +1,23 @@
-// TeacherPollPage.ets — native teacher poll surface with local lifecycle.
+// TeacherPollPage.ets — explicit unsupported classroom poll boundary.
 
 import { RealtimePollFallback } from '../../widgets/WidgetFallbackViews';
+import { TeacherUnsupportedBoundaries, teacherUnsupportedMessage } from '../TeacherLiveContract';
 
 @Entry
 @Component
 struct TeacherPollPage {
   @State question: string = '';
-  @State activeQuestion: string = '当前没有进行中的课堂投票。';
-  @State pollMessage: string = '';
+  @State activeQuestion: string = '没有后端投票会话；W2 不写入本地假投票。';
+  @State pollMessage: string = TeacherUnsupportedBoundaries.POLL_REALTIME;
 
   private startPoll(): void {
     const text = this.question.trim();
     if (text.length === 0) {
-      this.pollMessage = '请先填写投票问题。';
+      this.pollMessage = '请先填写投票问题；未发送请求。';
       return;
     }
     this.activeQuestion = text;
-    this.question = '';
-    this.pollMessage = '投票已开始：当前结果 A 42%，B 31%，C 27%。';
+    this.pollMessage = teacherUnsupportedMessage('课堂投票', TeacherUnsupportedBoundaries.POLL_REALTIME);
   }
 
   build(): void {

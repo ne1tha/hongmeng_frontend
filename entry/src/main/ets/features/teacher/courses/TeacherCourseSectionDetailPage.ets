@@ -4,6 +4,7 @@
 import { ApiClient } from '../../../common/ApiClient';
 import { TeacherCourseSectionDetailModel } from './TeacherCoursesModel';
 import { DataState, SectionStudentDTO } from '../TeacherTypes';
+import { TeacherLiveEndpoints, teacherBackendActionMessage } from '../TeacherLiveContract';
 
 @Entry @Component
 struct TeacherCourseSectionDetailPage {
@@ -26,7 +27,7 @@ struct TeacherCourseSectionDetailPage {
     Column() {
       if (this.viewVersion < 0) { Text('') }
       Text(`Section: ${this.model.getSectionState().data?.name || 'Loading...'}`).fontSize(20).fontWeight(FontWeight.Bold).padding(16)
-      Button('Attendance').onClick(() => { this.actionMessage = '考勤预览：出勤 40，迟到 1，缺勤 1。'; }).margin(8)
+      Button('Attendance').onClick(() => { this.actionMessage = teacherBackendActionMessage('POST', TeacherLiveEndpoints.SECTION_ATTENDANCE_SESSIONS(this.sectionId)); }).margin(8)
       if (this.actionMessage.length > 0) { Text(this.actionMessage).fontSize(13).fontColor('#1976D2').padding(8) }
       if (this.model.getStudentsState().state === DataState.EMPTY) { Text('No students').fontSize(14).fontColor('#999') }
       else if (this.model.getStudentsState().data) {

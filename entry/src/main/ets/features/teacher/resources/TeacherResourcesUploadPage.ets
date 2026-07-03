@@ -56,7 +56,7 @@ struct TeacherResourcesUploadPage {
         TextArea({ text: this.description }).onChange(v => this.description = v).width('100%').height(80).margin({ top: 4, bottom: 12 })
         // The native file card below keeps upload interaction available on mobile.
         FileUploadFallback();
-        Button('Select File').onClick(() => { this.fileMessage = '已选择文件：graph-guide.pdf。'; }).width('100%').margin({ bottom: 8 })
+        Button('Select File').onClick(() => { this.fileMessage = '原生文件选择器尚未验证；请提交已选择文件的后端表单时等待真实运行态。'; }).width('100%').margin({ bottom: 8 })
         if (this.fileMessage.length > 0) { Text(this.fileMessage).fontSize(13).fontColor('#1976D2').margin({ bottom: 8 }) }
         if (this.isUploading) {
           Progress({ value: this.uploadProgress, total: 100 }).width('100%').margin({ top: 8, bottom: 8 })

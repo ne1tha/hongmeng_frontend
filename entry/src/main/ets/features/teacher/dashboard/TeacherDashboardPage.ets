@@ -10,6 +10,7 @@ import { ApiClient } from '../../../common/ApiClient';
 import { AuthClient } from '../../../common/AuthClient';
 import { TeacherDashboardModel, DashboardStats, AtRiskStudent, Intervention } from './TeacherDashboardModel';
 import { DataState, TeacherCourseDTO } from '../TeacherTypes';
+import { TeacherUnsupportedBoundaries } from '../TeacherLiveContract';
 
 @Entry
 @Component
@@ -99,6 +100,7 @@ struct TeacherDashboardPage {
         if (this.actionMessage.length > 0) {
           Text(this.actionMessage).fontSize(13).fontColor('#1976D2').padding({ left: 16, right: 16, bottom: 8 })
         }
+        Text(TeacherUnsupportedBoundaries.DASHBOARD_TEACHER_SUMMARY).fontSize(12).fontColor('#92400E').padding({ left: 16, right: 16, bottom: 8 })
 
         if (this.isLoading) {
           LoadingProgress().width(40).height(40)

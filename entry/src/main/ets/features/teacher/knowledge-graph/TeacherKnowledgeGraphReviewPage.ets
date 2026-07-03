@@ -1,36 +1,31 @@
-// TeacherKnowledgeGraphReviewPage.ets — native knowledge-graph review surface with queue actions.
+// TeacherKnowledgeGraphReviewPage.ets — explicit unsupported KG review boundary.
 
 import { NativeGraphFallback } from '../../widgets/WidgetFallbackViews';
+import { TeacherUnsupportedBoundaries, teacherUnsupportedMessage } from '../TeacherLiveContract';
 
 @Entry
 @Component
 struct TeacherKnowledgeGraphReviewPage {
-  @State proposals: string[] = ['Node proposal: Binary tree', 'Edge proposal: recursion→stack'];
-  @State actionMessage: string = '';
+  @State proposals: string[] = [];
+  @State actionMessage: string = TeacherUnsupportedBoundaries.KNOWLEDGE_GRAPH_EDIT;
 
-  private reviewProposal(row: string): void {
-    this.proposals = this.proposals.filter((item: string) => item !== row);
-    this.actionMessage = `已审核：${row}。审核队列已更新。`;
+  private reviewProposal(): void {
+    this.actionMessage = teacherUnsupportedMessage('知识图谱审核', TeacherUnsupportedBoundaries.KNOWLEDGE_GRAPH_EDIT);
   }
 
   build(): void {
     Column() {
       Text('Knowledge Graph Review').fontSize(22).fontWeight(FontWeight.Bold).margin({ bottom: 12 });
       NativeGraphFallback();
+      Text(TeacherUnsupportedBoundaries.KNOWLEDGE_GRAPH_EDIT).fontSize(12).fontColor('#92400E').margin({ top: 8, bottom: 8 });
+      Button('Check review backend')
+        .width('100%')
+        .onClick(() => { this.reviewProposal(); });
       if (this.actionMessage.length > 0) {
         Text(this.actionMessage).fontSize(13).fontColor('#1976D2').margin({ top: 8, bottom: 8 });
       }
       if (this.proposals.length === 0) {
-        Text('当前没有待审核的知识图谱变更。').fontSize(14).fontColor('#666666').padding(12);
-      } else {
-        ForEach(this.proposals, (row: string) => {
-          Row() {
-            Text(row).layoutWeight(1);
-            Button('Review')
-              .width(96)
-              .onClick(() => { this.reviewProposal(row); });
-          }.width('100%').padding(10).backgroundColor('#f6f8fb').margin({ bottom: 8 });
-        });
+        Text('当前不展示本地假审核队列；等待 KG/community proposal 后端接入。').fontSize(14).fontColor('#666666').padding(12);
       }
     }.padding(16).width('100%').height('100%');
   }
