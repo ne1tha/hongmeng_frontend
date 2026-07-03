@@ -43,6 +43,7 @@ export struct AuthLoginPage {
   @State errorTier: ErrorDisplayTier = ErrorDisplayTier.INLINE;
   @State showPassword: boolean = false;
   @State navigationMessage: string = '';
+  @State passkeyMessage: string = '';
 
   private authClient: AuthClient | null = null;
   private apiClient: ApiClient | null = null;
@@ -75,18 +76,20 @@ export struct AuthLoginPage {
     }
 
     if (RuntimeConfig.shouldUseMockData()) {
-      // Local runtime: close the login loop so this page is usable without a backend.
+      // Local runtime preview is explicitly labeled; it is not backend proof.
       const twoFactorState = this.authClient?.getTwoFactorState();
       if (twoFactorState === TwoFactorState.SUBMITTING_CREDENTIALS) {
         if (this.formData.email.indexOf('2fa') >= 0) {
+          this.authClient?.onCredentialsAccepted('local-preview-challenge', 'totp');
           this.pageState = LoginPageState.AWAITING_2FA;
           this.errorMessage = '';
+          this.navigationMessage = '本地预览：未连接真实后端，二次验证不会作为集成证据。';
           return;
         }
       }
       this.pageState = LoginPageState.SUCCESS;
       this.errorMessage = '';
-      this.navigationMessage = '登录成功，可返回首页或继续访问学习工作台。';
+      this.navigationMessage = '本地预览登录已完成；真实集成请使用 mockDataMode=false 和后端 Bearer 会话。';
       return;
     }
 
@@ -109,16 +112,19 @@ export struct AuthLoginPage {
         this.errorMessage = 'Unable to reach the authentication service.';
         return;
       }
-      if (resp.status === 202) {
-        this.authClient.onCredentialsAccepted('server-challenge', 'totp');
+      if (resp.status === 202 || (resp.body !== null && resp.body.requires_2fa)) {
+        const challenge = resp.body !== null && resp.body.temp_session_id.length > 0 ? resp.body.temp_session_id : 'server-challenge';
+        this.authClient.onCredentialsAccepted(challenge, 'totp');
         this.pageState = LoginPageState.AWAITING_2FA;
         this.errorMessage = '';
+        this.navigationMessage = '后端要求二次验证，请输入一次性验证码。';
         return;
       }
       if (resp.status >= 200 && resp.status < 300 && resp.body !== null && resp.body.access_token.length > 0) {
         this.authClient.onCredentialsAccepted(null, null);
         const role = resp.body.role.length > 0 ? resp.body.role : 'student';
-        const studentId = resp.body.student_id.length > 0 ? resp.body.student_id : this.formData.email;
+        const identityId = resp.body.user_id.length > 0 ? resp.body.user_id : resp.body.student_id;
+        const studentId = identityId.length > 0 ? identityId : this.formData.email;
         const student: StudentDTO = {
           id: studentId,
           email: this.formData.email,
@@ -151,16 +157,92 @@ export struct AuthLoginPage {
     }
   }
 
-  private handle2faSubmit(): void {
+  private async handle2faSubmit(): Promise<void> {
     if (!this.formData.totpCode) {
       this.errorMessage = 'Please enter the verification code.';
       this.errorTier = ErrorDisplayTier.INLINE;
       return;
     }
+    if (!this.apiClient || !this.authClient) {
+      this.pageState = LoginPageState.ERROR;
+      this.errorMessage = 'Authentication client is not ready.';
+      return;
+    }
+
+    const ctx = this.authClient.getTwoFactorContext();
+    if (!ctx.challengeId) {
+      this.pageState = LoginPageState.ERROR;
+      this.errorMessage = '2FA challenge expired. Please sign in again.';
+      return;
+    }
+
     this.pageState = LoginPageState.SUBMITTING;
-    this.pageState = LoginPageState.SUCCESS;
-    this.errorMessage = '';
-    this.navigationMessage = '二次验证已通过，登录已完成。';
+    if (RuntimeConfig.shouldUseMockData()) {
+      this.pageState = LoginPageState.SUCCESS;
+      this.errorMessage = '';
+      this.navigationMessage = '本地预览：二次验证通过；未调用真实 /api/v1/auth/2fa/verify。';
+      return;
+    }
+
+    try {
+      const req = this.apiClient.buildTwoFactorVerifyRequest(ctx.challengeId, this.formData.totpCode);
+      const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, req.body);
+      if (resp !== null && resp.status >= 200 && resp.status < 300 && resp.body !== null && resp.body.access_token.length > 0) {
+        const student: StudentDTO = {
+          id: resp.body.student_id.length > 0 ? resp.body.student_id : this.formData.email,
+          email: this.formData.email,
+          role: resp.body.role.length > 0 ? resp.body.role : 'student',
+          trust_level: 0,
+          reputation_score: 0,
+          profile_json: {},
+          created_at: new Date().toISOString(),
+        };
+        this.authClient.on2FASuccess({
+          accessToken: resp.body.access_token,
+          refreshToken: resp.body.refresh_token,
+          student: student,
+          expiresAt: Math.floor(Date.now() / 1000) + 3600,
+          obtainedAt: Date.now(),
+        });
+        this.pageState = LoginPageState.SUCCESS;
+        this.errorMessage = '';
+        this.navigationMessage = '二次验证已由后端确认，Bearer 会话已保存。';
+        return;
+      }
+      this.authClient.on2FAFailed('failed_attempts');
+      this.pageState = LoginPageState.ERROR;
+      this.errorMessage = 'Verification failed or expired. Please retry.';
+    } catch (_) {
+      this.pageState = LoginPageState.NETWORK_OFFLINE;
+      this.errorMessage = 'Unable to reach the 2FA service.';
+    }
+  }
+
+  private async handlePasskeyLogin(): Promise<void> {
+    this.passkeyMessage = 'Checking passkey availability...';
+    if (!this.apiClient) {
+      this.passkeyMessage = 'SERVICE_UNAVAILABLE: passkey client is not ready; use password login.';
+      return;
+    }
+    if (RuntimeConfig.shouldUseMockData()) {
+      this.passkeyMessage = 'SERVICE_UNAVAILABLE: passkey login is not enabled in local preview; no fake login was performed.';
+      return;
+    }
+    try {
+      const req = this.apiClient.buildPasskeyLoginOptionsRequest();
+      const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, req.body);
+      if (resp === null || resp.status === 503) {
+        this.passkeyMessage = 'SERVICE_UNAVAILABLE: passkey login is unavailable on this backend. Use password login.';
+        return;
+      }
+      if (resp.status >= 200 && resp.status < 300) {
+        this.passkeyMessage = 'Passkey options received. Platform credential verification is pending Harmony runtime support.';
+        return;
+      }
+      this.passkeyMessage = `SERVICE_UNAVAILABLE: passkey login returned ${resp.status}. Use password login.`;
+    } catch (_) {
+      this.passkeyMessage = 'SERVICE_UNAVAILABLE: cannot reach passkey service. Use password login.';
+    }
   }
 
   // ---- Network transition handling (W0-ARCH v2 §4) ----
@@ -248,6 +330,19 @@ export struct AuthLoginPage {
             this.handleLoginSubmit();
           }
         });
+
+      Button('Use passkey')
+        .type(ButtonType.Normal)
+        .backgroundColor('#F5F5F5')
+        .margin({ top: 8 })
+        .onClick(() => { this.handlePasskeyLogin(); });
+
+      if (this.passkeyMessage.length > 0) {
+        Text(this.passkeyMessage)
+          .fontColor(this.passkeyMessage.indexOf('SERVICE_UNAVAILABLE') >= 0 ? '#B45309' : '#1976D2')
+          .fontSize(13)
+          .margin({ top: 8 });
+      }
 
       // Register link
       Row() {

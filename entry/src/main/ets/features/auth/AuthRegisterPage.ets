@@ -64,10 +64,10 @@ export struct AuthRegisterPage {
       return;
     }
 
-    // Local runtime: complete registration locally for no-backend UX mode.
+    // Local runtime preview is explicitly labeled; no backend account is created.
     this.pageState = RegisterPageState.SUCCESS;
     this.errorMessage = '';
-    this.navigationMessage = '账号已创建，请使用登录页进入学生端。';
+    this.navigationMessage = '本地预览：账号未写入真实后端；使用 mockDataMode=false 才能创建服务端账号。';
   }
 
   private async submitLiveRegister(): Promise<void> {

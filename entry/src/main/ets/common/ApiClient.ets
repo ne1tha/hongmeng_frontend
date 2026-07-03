@@ -61,6 +61,7 @@ interface MockRuntimeResponse {
 export interface RegisterRequest {
   email: string;
   password: string;
+  full_name?: string;
   role?: string;
 }
 
@@ -103,6 +104,34 @@ export interface RefreshRequest {
 export interface RefreshResponse {
   access_token: string;
   refresh_token: string;
+}
+
+export interface TwoFactorVerifyRequest {
+  temp_session_id: string;
+  token: string;
+  code: string;
+}
+
+export interface ForgotPasswordRequest {
+  email: string;
+}
+
+export interface ResetPasswordRequest {
+  email?: string;
+  token: string;
+  new_password: string;
+}
+
+export interface VerifyEmailRequest {
+  token: string;
+}
+
+export interface OnboardingProfileRequest {
+  prior_knowledge_level: string;
+  learning_goals: string[];
+  daily_minutes: number | null;
+  help_seeking_style: string | null;
+  free_text_note: string | null;
 }
 
 export interface LoginApiRequest extends BasicRequest {
@@ -157,6 +186,11 @@ export class ApiResponseBody {
   message: string = '';
   role: string = '';
   student_id: string = '';
+  user_id: string = '';
+  user_email: string = '';
+  full_name: string = '';
+  requires_2fa: boolean = false;
+  temp_session_id: string = '';
   access_token: string = '';
   refresh_token: string = '';
   data: Object | null = null;
@@ -184,6 +218,14 @@ export class ENDPOINTS {
   static readonly AUTH_LOGIN: string = `${AUTH_PREFIX}/login`;
   static readonly AUTH_REFRESH: string = `${AUTH_PREFIX}/refresh`;
   static readonly AUTH_ME: string = `${AUTH_PREFIX}/me`;
+  static readonly AUTH_2FA_VERIFY: string = `${API_V1}/auth/2fa/verify`;
+  static readonly AUTH_FORGOT_PASSWORD: string = `${API_V1}/auth/forgot-password`;
+  static readonly AUTH_RESET_PASSWORD: string = `${API_V1}/auth/reset-password`;
+  static readonly AUTH_VERIFY_EMAIL: string = `${API_V1}/auth/verify-email`;
+  static readonly AUTH_SEND_VERIFICATION_EMAIL: string = `${API_V1}/auth/send-verification-email`;
+  static readonly AUTH_PASSKEY_LOGIN_OPTIONS: string = `${API_V1}/auth/passkey/login-options`;
+  static readonly AUTH_PASSKEY_LOGIN_VERIFY: string = `${API_V1}/auth/passkey/login-verify`;
+  static readonly AUTH_ONBOARDING_PROFILE: string = `${API_V1}/students/me/profile`;
 
   static readonly COURSES: string = `${API_V1}/courses`;
   static COURSE_DETAIL(courseId: string): string { return `${API_V1}/courses/${courseId}`; }
@@ -439,7 +481,9 @@ export class ApiClient {
 
   buildRegisterRequest(email: string, password: string, name?: string, role?: string): StringBodyRequest {
     const body: RegisterRequest = { email: email, password: password };
-    void name;
+    if (name !== undefined && name.length > 0) {
+      body.full_name = name;
+    }
     if (role !== undefined) {
       body.role = role;
     }
@@ -448,6 +492,53 @@ export class ApiClient {
       headers: this.buildHeaders(),
       body: body,
     };
+    return request;
+  }
+
+  buildTwoFactorVerifyRequest(tempSessionId: string, code: string): StringBodyRequest {
+    // Backend currently validates both temp_session_id and token; keep code too
+    // for BFF/client compatibility while not inventing success locally.
+    const body: TwoFactorVerifyRequest = { temp_session_id: tempSessionId, token: code, code: code };
+    const request: StringBodyRequest = { url: this.buildUrl(ENDPOINTS.AUTH_2FA_VERIFY), headers: this.buildHeaders(), body: body };
+    return request;
+  }
+
+  buildForgotPasswordRequest(email: string): StringBodyRequest {
+    const body: ForgotPasswordRequest = { email: email };
+    const request: StringBodyRequest = { url: this.buildUrl(ENDPOINTS.AUTH_FORGOT_PASSWORD), headers: this.buildHeaders(), body: body };
+    return request;
+  }
+
+  buildResetPasswordRequest(token: string, newPassword: string, email: string = ''): StringBodyRequest {
+    const body: ResetPasswordRequest = { token: token, new_password: newPassword };
+    if (email.length > 0) { body.email = email; }
+    const request: StringBodyRequest = { url: this.buildUrl(ENDPOINTS.AUTH_RESET_PASSWORD), headers: this.buildHeaders(), body: body };
+    return request;
+  }
+
+  buildVerifyEmailRequest(token: string): StringBodyRequest {
+    const body: VerifyEmailRequest = { token: token };
+    const request: StringBodyRequest = { url: this.buildUrl(ENDPOINTS.AUTH_VERIFY_EMAIL), headers: this.buildHeaders(), body: body };
+    return request;
+  }
+
+  buildSendVerificationEmailRequest(): StringBodyRequest {
+    const request: StringBodyRequest = { url: this.buildUrl(ENDPOINTS.AUTH_SEND_VERIFICATION_EMAIL), headers: this.buildHeaders(), body: {} };
+    return request;
+  }
+
+  buildPasskeyLoginOptionsRequest(): StringBodyRequest {
+    const request: StringBodyRequest = { url: this.buildUrl(ENDPOINTS.AUTH_PASSKEY_LOGIN_OPTIONS), headers: this.buildHeaders(), body: {} };
+    return request;
+  }
+
+  buildPasskeyLoginVerifyRequest(assertion: Object): StringBodyRequest {
+    const request: StringBodyRequest = { url: this.buildUrl(ENDPOINTS.AUTH_PASSKEY_LOGIN_VERIFY), headers: this.buildHeaders(), body: assertion };
+    return request;
+  }
+
+  buildOnboardingProfileRequest(profile: OnboardingProfileRequest): StringBodyRequest {
+    const request: StringBodyRequest = { url: this.buildUrl(ENDPOINTS.AUTH_ONBOARDING_PROFILE), headers: this.buildHeaders(), body: profile };
     return request;
   }
 
@@ -493,6 +584,11 @@ export class ApiClient {
 
   buildGetResourcesRequest(): BasicRequest {
     const request: BasicRequest = { url: this.buildUrl(ENDPOINTS.COMMUNITY_RESOURCES), headers: this.buildHeaders() };
+    return request;
+  }
+
+  buildGetResourceRequest(resourceId: string): BasicRequest {
+    const request: BasicRequest = { url: this.buildUrl(ENDPOINTS.RESOURCE_DETAIL(resourceId)), headers: this.buildHeaders() };
     return request;
   }
 
@@ -572,9 +668,25 @@ export class ApiClient {
           if (parsed.message !== undefined) { body.message = parsed.message; }
           if (parsed.role !== undefined) { body.role = parsed.role; }
           if (parsed.student_id !== undefined) { body.student_id = parsed.student_id; }
+          if (parsed.user_id !== undefined) { body.user_id = parsed.user_id; }
+          if (parsed.user_email !== undefined) { body.user_email = parsed.user_email; }
+          if (parsed.full_name !== undefined) { body.full_name = parsed.full_name; }
+          if (parsed.requires_2fa !== undefined) { body.requires_2fa = parsed.requires_2fa; }
+          if (parsed.temp_session_id !== undefined) { body.temp_session_id = parsed.temp_session_id; }
           if (parsed.access_token !== undefined) { body.access_token = parsed.access_token; }
           if (parsed.refresh_token !== undefined) { body.refresh_token = parsed.refresh_token; }
           if (parsed.data !== undefined) { body.data = parsed.data; }
+          // W2 auth/public lane: native role routing should use backend identity
+          // when the upstream returns a web-style { user: { id, role, email } }.
+          const obj = JSON.parse(raw) as Record<string, Object>;
+          const userValue = obj['user'];
+          if (userValue !== undefined && userValue !== null) {
+            const userObj = userValue as Record<string, string>;
+            if (userObj['role'] !== undefined) { body.role = `${userObj['role']}`; }
+            if (userObj['id'] !== undefined) { body.user_id = `${userObj['id']}`; }
+            if (userObj['email'] !== undefined) { body.user_email = `${userObj['email']}`; }
+            if (userObj['full_name'] !== undefined) { body.full_name = `${userObj['full_name']}`; }
+          }
         } catch (_) {
           body.raw = raw;
         }

@@ -8,8 +8,9 @@
 //
 // Evidence ceiling: shape_validated_host_static.
 
-import { ApiClient } from '../../common/ApiClient';
+import { ApiClient, OnboardingProfileRequest } from '../../common/ApiClient';
 import { AuthClient } from '../../common/AuthClient';
+import { RuntimeConfig } from '../../common/RuntimeConfig';
 
 enum OnboardingStep {
   WELCOME = 'WELCOME',
@@ -33,6 +34,9 @@ export struct OnboardingPage {
   @State displayName: string = '';
   @State selectedInterests: string[] = [];
   @State learningGoal: string = '';
+  @State priorKnowledge: string = 'beginner';
+  @State dailyMinutes: string = '30';
+  @State helpStyle: string = 'search';
 
   private apiClient: ApiClient | null = null;
   private authClient: AuthClient | null = null;
@@ -66,14 +70,44 @@ export struct OnboardingPage {
     }
   }
 
-  private completeOnboarding(): void {
+  private async completeOnboarding(): Promise<void> {
     this.isLoading = true;
-    // In real runtime: POST /api/auth/onboarding-complete
-    // On success: navigate to dashboard
-    this.currentStep = OnboardingStep.COMPLETE;
-    this.completionMessage = '学习画像已保存，可返回首页进入学习工作台。';
+    this.errorMessage = '';
+    const profile: OnboardingProfileRequest = {
+      prior_knowledge_level: this.priorKnowledge.length > 0 ? this.priorKnowledge : 'beginner',
+      learning_goals: this.learningGoal.length > 0 ? [this.learningGoal] : [],
+      daily_minutes: Number.parseInt(this.dailyMinutes) > 0 ? Number.parseInt(this.dailyMinutes) : null,
+      help_seeking_style: this.helpStyle.length > 0 ? this.helpStyle : null,
+      free_text_note: this.displayName.length > 0 ? `display_name:${this.displayName}` : null,
+    };
+
+    if (RuntimeConfig.shouldUseMockData()) {
+      this.currentStep = OnboardingStep.COMPLETE;
+      this.completionMessage = '本地预览：学习画像未写入真实后端；live mode 会 PATCH /api/v1/students/me/profile。';
+      this.isLoading = false;
+      return;
+    }
+
+    try {
+      if (!this.apiClient) { throw new Error('api client missing'); }
+      const req = this.apiClient.buildOnboardingProfileRequest(profile);
+      const resp = await this.apiClient.sendHttpRequest('PATCH', req.url, req.headers, req.body);
+      if (resp !== null && resp.status >= 200 && resp.status < 300) {
+        this.currentStep = OnboardingStep.COMPLETE;
+        this.completionMessage = '学习画像已由后端保存，可进入学生工作台。';
+      } else if (resp !== null && (resp.status === 401 || resp.status === 403)) {
+        this.errorMessage = '请先登录：onboarding profile endpoint requires Bearer auth.';
+      } else if (resp !== null) {
+        this.errorMessage = `Onboarding save failed with backend status ${resp.status}.`;
+      } else {
+        this.errorMessage = 'Unable to reach onboarding service. Please retry.';
+      }
+    } catch (_) {
+      this.errorMessage = 'Unable to reach onboarding service. Please retry.';
+    }
     this.isLoading = false;
   }
+
 
   build() {
     Column() {
@@ -108,9 +142,17 @@ export struct OnboardingPage {
         Column() {
           Text('What interests you?')
             .fontSize(24).fontWeight(FontWeight.Bold).margin({ bottom: 16 });
-          Text('Select topics you want to learn about.')
+          Text('Choose starter tracks; these become learning_goals in backend profile_json.')
             .fontSize(14).fontColor('#666666').margin({ bottom: 16 });
-          // Interest chips grid would go here
+          ForEach(['Python 基础', '数据结构', 'Pandas 数据分析'], (item: string) => {
+            Button(item)
+              .type(ButtonType.Normal)
+              .margin({ bottom: 8 })
+              .onClick(() => { this.learningGoal = item; });
+          });
+          if (this.learningGoal.length > 0) {
+            Text(`Selected: ${this.learningGoal}`).fontSize(13).fontColor('#1976D2');
+          }
         }
         .padding(24).layoutWeight(1);
       } else if (this.currentStep === OnboardingStep.GOALS) {
@@ -119,7 +161,14 @@ export struct OnboardingPage {
             .fontSize(24).fontWeight(FontWeight.Bold).margin({ bottom: 16 });
           TextInput({ placeholder: 'What do you want to achieve?', text: this.learningGoal })
             .type(InputType.Normal).maxLength(200)
-            .onChange((v: string) => { this.learningGoal = v; });
+            .onChange((v: string) => { this.learningGoal = v; })
+            .margin({ bottom: 12 });
+          TextInput({ placeholder: 'Daily minutes, e.g. 30', text: this.dailyMinutes })
+            .type(InputType.Number)
+            .onChange((v: string) => { this.dailyMinutes = v; })
+            .margin({ bottom: 12 });
+          TextInput({ placeholder: 'Help style: search / think / ask_peers', text: this.helpStyle })
+            .onChange((v: string) => { this.helpStyle = v; });
         }
         .padding(24).layoutWeight(1);
       } else if (this.currentStep === OnboardingStep.COMPLETE) {
@@ -141,6 +190,13 @@ export struct OnboardingPage {
             .onClick(() => { this.completionMessage = '请返回首页，学生工作台已可用。'; });
         }
         .padding(32).justifyContent(FlexAlign.Center).layoutWeight(1);
+      }
+
+      if (this.errorMessage.length > 0) {
+        Text(this.errorMessage)
+          .fontSize(13)
+          .fontColor('#D32F2F')
+          .padding({ left: 16, right: 16, bottom: 8 });
       }
 
       // Navigation buttons

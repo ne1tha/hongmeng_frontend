@@ -7,11 +7,14 @@
 
 import { AuthClient, TwoFactorState } from '../../common/AuthClient';
 import { ApiClient, ErrorDisplayTier } from '../../common/ApiClient';
+import { RuntimeConfig } from '../../common/RuntimeConfig';
 
 @Component
 export struct Auth2faVerifyPage {
   @State totpCode: string = '';
+  @State challengeToken: string = '';
   @State errorMessage: string = '';
+  @State statusMessage: string = '';
   @State attemptsRemaining: number = 3;
   @State isSubmitting: boolean = false;
 
@@ -33,17 +36,49 @@ export struct Auth2faVerifyPage {
     }
   }
 
-  private handleVerify(): void {
+  private async handleVerify(): Promise<void> {
     if (!this.totpCode || this.totpCode.length < 6) {
       this.errorMessage = 'Please enter the 6-digit code.';
       return;
     }
+    if (!this.challengeToken && this.authClient) {
+      const ctx = this.authClient.getTwoFactorContext();
+      this.challengeToken = ctx.challengeId ?? '';
+    }
+    if (!this.challengeToken) {
+      this.errorMessage = '2FA challenge expired. Please return to sign in.';
+      return;
+    }
 
     this.isSubmitting = true;
-    // In real runtime: POST /api/auth/2fa-verify
-    // On success: authClient.on2FASuccess(session)
-    // On failure: authClient.on2FAFailed('failed_attempts')
-    //   3 failed → reset to ANONYMOUS, return to login
+    this.errorMessage = '';
+    this.statusMessage = 'Verifying code...';
+
+    if (RuntimeConfig.shouldUseMockData()) {
+      this.statusMessage = '本地预览：2FA code accepted locally; no backend integration claim.';
+      this.isSubmitting = false;
+      return;
+    }
+
+    try {
+      if (!this.apiClient) { throw new Error('api client missing'); }
+      const req = this.apiClient.buildTwoFactorVerifyRequest(this.challengeToken, this.totpCode);
+      const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, req.body);
+      if (resp !== null && resp.status >= 200 && resp.status < 300) {
+        this.statusMessage = 'Two-factor verification completed by backend.';
+        this.isSubmitting = false;
+        return;
+      }
+      if (this.authClient && this.authClient.getTwoFactorState() === TwoFactorState.AWAITING_2FA) { this.authClient.on2FAFailed('failed_attempts'); }
+      const nextAttempts = this.authClient ? this.authClient.getTwoFactorContext().attemptsRemaining : this.attemptsRemaining - 1;
+      this.attemptsRemaining = nextAttempts;
+      this.errorMessage = `Verification failed. Attempts remaining: ${this.attemptsRemaining}`;
+      this.statusMessage = '';
+    } catch (_) {
+      this.errorMessage = 'Unable to reach authentication service. Please retry.';
+      this.statusMessage = '';
+    }
+    this.isSubmitting = false;
   }
 
   private handleCancel(): void {
@@ -60,10 +95,14 @@ export struct Auth2faVerifyPage {
         .fontWeight(FontWeight.Bold)
         .margin({ bottom: 8 });
 
-      Text('Enter the verification code sent to your device.')
+      Text('Enter the verification code sent to your device. If opened directly, paste the backend challenge token from login.')
         .fontSize(14)
         .fontColor('#666666')
-        .margin({ bottom: 24 });
+        .margin({ bottom: 16 });
+
+      TextInput({ placeholder: 'Challenge token from sign-in', text: this.challengeToken })
+        .onChange((value: string) => { this.challengeToken = value; })
+        .margin({ bottom: 12 });
 
       TextInput({ placeholder: '000000', text: this.totpCode })
         .type(InputType.Number)
@@ -82,6 +121,13 @@ export struct Auth2faVerifyPage {
         Text(this.errorMessage)
           .fontColor('#D32F2F')
           .fontSize(14)
+          .margin({ bottom: 12 });
+      }
+
+      if (this.statusMessage.length > 0) {
+        Text(this.statusMessage)
+          .fontColor('#1976D2')
+          .fontSize(13)
           .margin({ bottom: 12 });
       }
 

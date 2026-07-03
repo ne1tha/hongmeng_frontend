@@ -471,4 +471,24 @@ export class AuthClient {
   buildMeRequest() {
     return this.apiClient.buildGetMeRequest();
   }
+
+  buildTwoFactorVerifyRequest(token: string, code: string) {
+    return this.apiClient.buildTwoFactorVerifyRequest(token, code);
+  }
+
+  buildForgotPasswordRequest(email: string) {
+    return this.apiClient.buildForgotPasswordRequest(email);
+  }
+
+  buildResetPasswordRequest(token: string, newPassword: string, email: string = '') {
+    return this.apiClient.buildResetPasswordRequest(token, newPassword, email);
+  }
+
+  buildVerifyEmailRequest(token: string) {
+    return this.apiClient.buildVerifyEmailRequest(token);
+  }
+
+  buildPasskeyLoginOptionsRequest() {
+    return this.apiClient.buildPasskeyLoginOptionsRequest();
+  }
 }
