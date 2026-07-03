@@ -2,8 +2,10 @@
 // W2 Admin Lane Host Tests — contract-backed admin migration checks.
 //
 // Run: npx tsx host-tests/adminTests.ts
-// Evidence ceiling: host/static + direct HTTP probe artifacts. This test does
-// not require raw credentials and does not perform destructive mutations.
+// Evidence ceiling: host/static + optional direct HTTP probe artifacts. This
+// test does not require raw credentials and does not perform destructive
+// mutations. Integration validation must be reproducible from committed source
+// even when lane-local live probe artifacts are absent.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -285,8 +287,11 @@ console.log('\n=== Page Product-State / No Fake Success Tests ===\n');
 console.log('\n=== Live Probe Artifact Hygiene Tests ===\n');
 {
   const probePath = 'reports/admin-live-backend-probes.json';
-  assert(exists(probePath), 'direct HTTP probe report exists');
-  if (exists(probePath)) {
+  const hasProbeReport = exists(probePath);
+  console.log(hasProbeReport
+    ? '  INFO: optional direct HTTP probe report present; validating hygiene and coverage'
+    : '  INFO: optional direct HTTP probe report absent; committed-source integration validation continues');
+  if (hasProbeReport) {
     const probe = read(probePath);
     const parsed = JSON.parse(probe);
     assertEq(parsed.base, 'http://127.0.0.1:18001', 'probe target is W2 backend 18001');
