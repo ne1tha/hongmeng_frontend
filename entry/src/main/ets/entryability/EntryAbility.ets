@@ -11,8 +11,15 @@ const DOMAIN = 0x0001;
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    void launchParam;
     RuntimeConfig.applyWantParameters(want.parameters);
     hilog.info(DOMAIN, TAG, 'EntryAbility onCreate — Python Data Nexus PoC');
+  }
+
+  onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    void launchParam;
+    RuntimeConfig.applyWantParameters(want.parameters);
+    hilog.info(DOMAIN, TAG, 'EntryAbility onNewWant — runtime parameters reapplied');
   }
 
   onDestroy(): void {

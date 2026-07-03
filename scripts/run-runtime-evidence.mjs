@@ -7,6 +7,8 @@
  * writes a claim-bounded report under reports/runtime-evidence-report.json.
  */
 import fs from 'node:fs';
+import http from 'node:http';
+import https from 'node:https';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -16,6 +18,7 @@ const DEFAULT_BUNDLE = 'com.pythondatanexus.harmonyospoc';
 const DEFAULT_ABILITY = 'EntryAbility';
 const DEFAULT_HAP = path.join(PROJECT_ROOT, 'entry', 'build', 'default', 'outputs', 'default', 'entry-default-signed.hap');
 const DEFAULT_REPORT = path.join(PROJECT_ROOT, 'reports', 'runtime-evidence-report.json');
+const PLACEHOLDER_BACKEND_HOST = 'api.example.com';
 
 function parseArgs(argv) {
   const args = {
@@ -96,6 +99,82 @@ function quoteForLog(args) {
 
 function sanitizeOutput(value) {
   return sanitizeForLog(value || '').slice(-12000);
+}
+
+function isPlaceholderBackendUrl(value) {
+  const text = String(value || '').trim().toLowerCase();
+  return !text || text.includes(PLACEHOLDER_BACKEND_HOST);
+}
+
+function withHealthPath(baseUrl) {
+  const url = new URL(baseUrl);
+  const basePath = url.pathname.endsWith('/') ? url.pathname.slice(0, -1) : url.pathname;
+  url.pathname = `${basePath}/health`;
+  url.search = '';
+  return url;
+}
+
+function backendHealthProbe(baseUrl, timeoutMs = 10000) {
+  const startedAt = new Date().toISOString();
+  return new Promise((resolve) => {
+    let healthUrl;
+    try {
+      healthUrl = withHealthPath(baseUrl);
+    } catch (error) {
+      resolve({
+        name: 'backend_health_probe',
+        status: 'FAIL',
+        command: 'node_http_health_probe REDACTED_URL/health',
+        startedAt,
+        endedAt: new Date().toISOString(),
+        exitCode: 1,
+        stdout: '',
+        stderr: sanitizeOutput(error?.message || String(error)),
+        responseCode: null,
+      });
+      return;
+    }
+
+    const client = healthUrl.protocol === 'https:' ? https : http;
+    const req = client.request(healthUrl, { method: 'GET', timeout: timeoutMs, headers: { Accept: 'application/json' } }, (res) => {
+      let body = '';
+      res.setEncoding('utf8');
+      res.on('data', (chunk) => {
+        body += chunk;
+        if (body.length > 4096) body = body.slice(-4096);
+      });
+      res.on('end', () => {
+        resolve({
+          name: 'backend_health_probe',
+          status: res.statusCode && res.statusCode >= 200 && res.statusCode < 500 ? 'PASS' : 'FAIL',
+          command: 'node_http_health_probe REDACTED_URL/health',
+          startedAt,
+          endedAt: new Date().toISOString(),
+          exitCode: res.statusCode && res.statusCode >= 200 && res.statusCode < 500 ? 0 : 1,
+          stdout: sanitizeOutput(body),
+          stderr: '',
+          responseCode: res.statusCode || null,
+        });
+      });
+    });
+    req.on('timeout', () => {
+      req.destroy(new Error('backend health probe timed out'));
+    });
+    req.on('error', (error) => {
+      resolve({
+        name: 'backend_health_probe',
+        status: 'FAIL',
+        command: 'node_http_health_probe REDACTED_URL/health',
+        startedAt,
+        endedAt: new Date().toISOString(),
+        exitCode: 1,
+        stdout: '',
+        stderr: sanitizeOutput(error?.message || String(error)),
+        responseCode: null,
+      });
+    });
+    req.end();
+  });
 }
 
 function which(cmd) {
@@ -179,6 +258,7 @@ function buildLaunchArgs(args) {
   if (args.backendBaseUrl) {
     launchArgs.push('--ps', 'backendBaseUrl', args.backendBaseUrl);
     launchArgs.push('--ps', 'autoHealthCheck', 'true');
+    launchArgs.push('--ps', 'mockDataMode', 'false');
   }
   return launchArgs;
 }
@@ -189,6 +269,10 @@ function collectRuntimeMarkers(steps) {
     entryAbilityOnCreate: combined.includes('EntryAbility onCreate'),
     indexLoaded: combined.includes('pages/Index loaded successfully'),
     appRuntimeBackendCall: combined.includes('HARMONY_RUNTIME_BACKEND_CALL'),
+    localDataTrue: combined.includes('localData=true'),
+    liveModeBackendCall: combined
+      .split(/\r?\n/)
+      .some((line) => line.includes('HARMONY_RUNTIME_BACKEND_CALL') && line.includes('mode=live') && line.includes('localData=false')),
     backendCallLines: combined
       .split(/\r?\n/)
       .filter((line) => line.includes('HARMONY_RUNTIME_BACKEND_CALL'))
@@ -196,7 +280,7 @@ function collectRuntimeMarkers(steps) {
   };
 }
 
-function main() {
+async function main() {
   const args = parseArgs(process.argv.slice(2));
   fs.mkdirSync(path.dirname(args.output), { recursive: true });
   const outputBase = path.basename(args.output).replace(/\.json$/i, '');
@@ -209,8 +293,27 @@ function main() {
   if (!tools.hdc) blockers.push('HDC_NOT_FOUND');
   if (!args.skipBuild && !tools.hvigor) blockers.push('HVIGOR_NOT_FOUND');
   if (!args.backendBaseUrl) blockers.push('BACKEND_BASE_URL_NOT_SET');
+  if (args.backendBaseUrl && isPlaceholderBackendUrl(args.backendBaseUrl)) blockers.push('BACKEND_BASE_URL_PLACEHOLDER_OR_MOCK_ONLY');
 
   const steps = [];
+  if (args.backendBaseUrl && !isPlaceholderBackendUrl(args.backendBaseUrl)) {
+    const healthProbe = args.dryRun
+      ? {
+        name: 'backend_health_probe',
+        status: 'DRY_RUN',
+        command: 'node_http_health_probe REDACTED_URL/health',
+        startedAt: new Date().toISOString(),
+        endedAt: new Date().toISOString(),
+        stdout: '',
+        stderr: '',
+        exitCode: null,
+        responseCode: null,
+      }
+      : await backendHealthProbe(args.backendBaseUrl, Math.min(args.timeoutMs, 10000));
+    steps.push(healthProbe);
+    if (!args.dryRun && healthProbe.status !== 'PASS') blockers.push('BACKEND_HEALTH_PROBE_FAILED');
+  }
+
   if (blockers.length === 0 || args.dryRun) {
     if (!args.skipBuild) {
       steps.push(runStep('hvigor_assemble_hap', tools.hvigor || '<hvigor>', ['assembleHap'], { dryRun: args.dryRun, timeoutMs: args.timeoutMs }));
@@ -237,6 +340,12 @@ function main() {
   if (!args.dryRun && blockers.length === 0 && args.requireBackendMarker && !runtimeMarkers.appRuntimeBackendCall) {
     blockers.push('APP_RUNTIME_BACKEND_MARKER_NOT_FOUND');
   }
+  if (!args.dryRun && runtimeMarkers.localDataTrue) {
+    blockers.push('APP_RUNTIME_LOCAL_DATA_MARKER_DISQUALIFIES_LIVE_PASS');
+  }
+  if (!args.dryRun && blockers.length === 0 && args.requireBackendMarker && !runtimeMarkers.liveModeBackendCall) {
+    blockers.push('APP_RUNTIME_LIVE_MODE_MARKER_NOT_FOUND');
+  }
   const runtimePass = blockers.length === 0 && failedSteps.length === 0 && !args.dryRun;
   const report = {
     artifact_type: 'harmonyos_runtime_evidence_report',
@@ -254,6 +363,7 @@ function main() {
       skipInstall: args.skipInstall,
       dryRun: args.dryRun,
       requireBackendMarker: args.requireBackendMarker,
+      mockDataMode: args.backendBaseUrl ? 'false' : 'not_supplied',
     },
     tool_discovery: {
       sdkHome: tools.sdkHome || 'MISSING',
@@ -274,6 +384,9 @@ function main() {
       emulator_launch: passedSteps.includes('hdc_launch'),
       hot_start: passedSteps.includes('hdc_hot_start_relaunch'),
       app_runtime_backend_call: runtimeMarkers.appRuntimeBackendCall,
+      app_runtime_live_mode_call: runtimeMarkers.liveModeBackendCall,
+      app_runtime_local_data_disqualified: runtimeMarkers.localDataTrue,
+      backend_health_probe: passedSteps.includes('backend_health_probe'),
     },
     next_manual_check: runtimePass
       ? 'Open the app in emulator, exercise student/teacher/admin/auth/widget flows, and inspect NetworkKit/backend logs for real API calls.'
@@ -285,9 +398,7 @@ function main() {
   process.exit(runtimePass ? 0 : 2);
 }
 
-try {
-  main();
-} catch (error) {
+main().catch((error) => {
   console.error(error?.stack || String(error));
   process.exit(1);
-}
+});

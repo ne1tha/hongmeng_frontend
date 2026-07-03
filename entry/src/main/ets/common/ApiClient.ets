@@ -337,12 +337,12 @@ export class ApiClient {
   private accessToken: string | null;
 
   constructor(baseUrl: string = '') {
-    this.baseUrl = baseUrl.length > 0 ? baseUrl : (RuntimeConfig.shouldUseMockData() ? RuntimeConfig.getDefaultBackendBaseUrl() : '');
+    this.baseUrl = baseUrl.trim().length > 0 ? baseUrl.trim() : RuntimeConfig.getBackendBaseUrlForCurrentMode();
     this.accessToken = null;
   }
 
   setBaseUrl(url: string): void {
-    this.baseUrl = url;
+    this.baseUrl = url.trim();
   }
 
   setAccessToken(token: string | null): void {
@@ -356,6 +356,9 @@ export class ApiClient {
   buildUrl(path: string): string {
     if (!this.baseUrl) {
       throw new Error('Base URL not set. Configure backend URL before making requests.');
+    }
+    if (!RuntimeConfig.shouldUseMockData() && RuntimeConfig.isPlaceholderBackendBaseUrl(this.baseUrl)) {
+      throw new Error('Live backend mode requires a non-placeholder backendBaseUrl. api.example.com is mock-only.');
     }
     const base = this.baseUrl.endsWith('/') ? this.baseUrl.slice(0, -1) : this.baseUrl;
     return `${base}${path}`;
@@ -591,11 +594,11 @@ export class ApiClient {
   }
 
   private isReadyRuntimeUrl(url: string): boolean {
-    return RuntimeConfig.shouldUseMockData() && url.startsWith(RuntimeConfig.getDefaultBackendBaseUrl());
+    return RuntimeConfig.shouldUseMockData() && RuntimeConfig.isMockOnlyRuntimeUrl(url);
   }
 
   private pathFromUrl(url: string): string {
-    const base = RuntimeConfig.getDefaultBackendBaseUrl();
+    const base = RuntimeConfig.getMockBackendBaseUrl();
     let path = url.startsWith(base) ? url.slice(base.length) : url;
     const queryIndex = path.indexOf('?');
     if (queryIndex >= 0) {
@@ -705,17 +708,26 @@ export class ApiClient {
       return course;
     }
 
-    const ok: MockRuntimeResponse = { status: 200, body: '{"data":{"id":"operation-ok","message":"操作已完成。"}}' };
-    return ok;
+    const unmapped: MockRuntimeResponse = { status: 404, body: '{"error_code":"MOCK_UNMAPPED_ENDPOINT","message":"Mock runtime has no mapped response for this endpoint."}' };
+    return unmapped;
   }
 
   async sendHttpRequest(method: string, url: string, headers: ApiHeaders, body: Object | null = null): Promise<ApiResponse | null> {
+    if (!RuntimeConfig.shouldUseMockData() && RuntimeConfig.isPlaceholderBackendBaseUrl(url)) {
+      hilog.error(
+        API_CLIENT_DOMAIN,
+        API_CLIENT_TAG,
+        `Live backend request blocked: placeholder backend URL is mock-only path=${this.redactUrlForRuntimeLog(url)}`
+      );
+      return this.networkFailureResponse();
+    }
+
     const localResponse = this.mockRuntimeResponse(method, url);
     if (localResponse !== null) {
       hilog.info(
         API_CLIENT_DOMAIN,
         API_CLIENT_TAG,
-        `${RUNTIME_BACKEND_CALL_MARKER} method=${method} status=${localResponse.status} path=${this.redactUrlForRuntimeLog(url)} localData=true`
+        `${RUNTIME_BACKEND_CALL_MARKER} mode=mock method=${method} status=${localResponse.status} path=${this.redactUrlForRuntimeLog(url)} localData=true`
       );
       return new ApiResponse(localResponse.status, this.parseResponseBody(localResponse.body));
     }
@@ -739,7 +751,7 @@ export class ApiClient {
       hilog.info(
         API_CLIENT_DOMAIN,
         API_CLIENT_TAG,
-        `${RUNTIME_BACKEND_CALL_MARKER} method=${method} status=${response.responseCode} path=${this.redactUrlForRuntimeLog(url)}`
+        `${RUNTIME_BACKEND_CALL_MARKER} mode=live method=${method} status=${response.responseCode} path=${this.redactUrlForRuntimeLog(url)} localData=false`
       );
       return new ApiResponse(response.responseCode, this.parseResponseBody(response.result));
     } catch (error) {

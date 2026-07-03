@@ -8,8 +8,9 @@
 // Real login requires backend runtime + DevEco emulator.
 
 import { AuthClient, TwoFactorState, MeHydrationStatus } from '../../common/AuthClient';
-import { ApiClient, ErrorDisplayTier } from '../../common/ApiClient';
+import { ApiClient, ErrorDisplayTier, StudentDTO } from '../../common/ApiClient';
 import { ErrorMapper, ErrorSource } from '../../common/ErrorMapper';
+import { RuntimeConfig } from '../../common/RuntimeConfig';
 
 // ============================================================================
 // Login page state model
@@ -54,7 +55,7 @@ export struct AuthLoginPage {
 
   // ---- 2FA state machine integration ----
 
-  private handleLoginSubmit(): void {
+  private async handleLoginSubmit(): Promise<void> {
     if (!this.formData.email || !this.formData.password) {
       this.pageState = LoginPageState.ERROR;
       this.errorMessage = 'Please enter email and password.';
@@ -65,22 +66,89 @@ export struct AuthLoginPage {
     this.pageState = LoginPageState.SUBMITTING;
     if (this.authClient) {
       // W0-ARCH v2 §4: beginCredentialSubmission transitions ANONYMOUS → SUBMITTING_CREDENTIALS
-      this.authClient.beginCredentialSubmission(this.formData.email, this.formData.password);
+      try {
+        this.authClient.beginCredentialSubmission(this.formData.email, this.formData.password);
+      } catch (_) {
+        this.authClient.clearSession();
+        this.authClient.beginCredentialSubmission(this.formData.email, this.formData.password);
+      }
     }
 
-    // Local runtime: close the login loop so this page is usable without
-    // a backend. Real backend mode can replace this with buildLoginRequest().
-    const twoFactorState = this.authClient?.getTwoFactorState();
-    if (twoFactorState === TwoFactorState.SUBMITTING_CREDENTIALS) {
-      if (this.formData.email.indexOf('2fa') >= 0) {
+    if (RuntimeConfig.shouldUseMockData()) {
+      // Local runtime: close the login loop so this page is usable without a backend.
+      const twoFactorState = this.authClient?.getTwoFactorState();
+      if (twoFactorState === TwoFactorState.SUBMITTING_CREDENTIALS) {
+        if (this.formData.email.indexOf('2fa') >= 0) {
+          this.pageState = LoginPageState.AWAITING_2FA;
+          this.errorMessage = '';
+          return;
+        }
+      }
+      this.pageState = LoginPageState.SUCCESS;
+      this.errorMessage = '';
+      this.navigationMessage = '登录成功，可返回首页或继续访问学习工作台。';
+      return;
+    }
+
+    await this.submitLiveLogin();
+  }
+
+  private async submitLiveLogin(): Promise<void> {
+    if (!this.apiClient || !this.authClient) {
+      this.pageState = LoginPageState.ERROR;
+      this.errorMessage = 'Authentication client is not ready.';
+      return;
+    }
+
+    try {
+      const req = this.apiClient.buildLoginRequest(this.formData.email, this.formData.password);
+      const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, req.body);
+      if (resp === null) {
+        this.authClient.clearSession();
+        this.pageState = LoginPageState.NETWORK_OFFLINE;
+        this.errorMessage = 'Unable to reach the authentication service.';
+        return;
+      }
+      if (resp.status === 202) {
+        this.authClient.onCredentialsAccepted('server-challenge', 'totp');
         this.pageState = LoginPageState.AWAITING_2FA;
         this.errorMessage = '';
         return;
       }
+      if (resp.status >= 200 && resp.status < 300 && resp.body !== null && resp.body.access_token.length > 0) {
+        this.authClient.onCredentialsAccepted(null, null);
+        const role = resp.body.role.length > 0 ? resp.body.role : 'student';
+        const studentId = resp.body.student_id.length > 0 ? resp.body.student_id : this.formData.email;
+        const student: StudentDTO = {
+          id: studentId,
+          email: this.formData.email,
+          role: role,
+          trust_level: 0,
+          reputation_score: 0,
+          profile_json: {},
+          created_at: new Date().toISOString(),
+        };
+        this.authClient.setSession({
+          accessToken: resp.body.access_token,
+          refreshToken: resp.body.refresh_token,
+          student: student,
+          expiresAt: Math.floor(Date.now() / 1000) + 3600,
+          obtainedAt: Date.now(),
+        });
+        this.pageState = LoginPageState.SUCCESS;
+        this.errorMessage = '';
+        this.navigationMessage = '登录成功，已保存本次 Bearer 会话。';
+        return;
+      }
+      this.authClient.clearSession();
+      this.pageState = LoginPageState.ERROR;
+      this.errorMessage = 'Login failed. Please check your credentials or try again later.';
+      this.errorTier = ErrorDisplayTier.INLINE;
+    } catch (_) {
+      this.authClient.clearSession();
+      this.pageState = LoginPageState.NETWORK_OFFLINE;
+      this.errorMessage = 'Unable to connect to the configured backend.';
     }
-    this.pageState = LoginPageState.SUCCESS;
-    this.errorMessage = '';
-    this.navigationMessage = '登录成功，可返回首页或继续访问学习工作台。';
   }
 
   private handle2faSubmit(): void {

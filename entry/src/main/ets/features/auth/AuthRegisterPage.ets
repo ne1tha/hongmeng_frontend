@@ -8,6 +8,7 @@
 import { AuthClient } from '../../common/AuthClient';
 import { ApiClient, ErrorDisplayTier } from '../../common/ApiClient';
 import { ErrorMapper } from '../../common/ErrorMapper';
+import { RuntimeConfig } from '../../common/RuntimeConfig';
 
 enum RegisterPageState {
   IDLE = 'IDLE',
@@ -51,18 +52,45 @@ export struct AuthRegisterPage {
     return true;
   }
 
-  private handleRegister(): void {
+  private async handleRegister(): Promise<void> {
     if (!this.validate()) {
       this.pageState = RegisterPageState.ERROR;
       return;
     }
 
     this.pageState = RegisterPageState.SUBMITTING;
-    // Local runtime: complete registration locally. Live backend mode can replace
-    // this with buildRegisterRequest() → sendHttpRequest().
+    if (!RuntimeConfig.shouldUseMockData()) {
+      await this.submitLiveRegister();
+      return;
+    }
+
+    // Local runtime: complete registration locally for no-backend UX mode.
     this.pageState = RegisterPageState.SUCCESS;
     this.errorMessage = '';
     this.navigationMessage = '账号已创建，请使用登录页进入学生端。';
+  }
+
+  private async submitLiveRegister(): Promise<void> {
+    if (!this.apiClient) {
+      this.pageState = RegisterPageState.ERROR;
+      this.errorMessage = 'Registration client is not ready.';
+      return;
+    }
+    try {
+      const req = this.apiClient.buildRegisterRequest(this.email, this.password, this.name, 'student');
+      const resp = await this.apiClient.sendHttpRequest('POST', req.url, req.headers, req.body);
+      if (resp !== null && resp.status >= 200 && resp.status < 300) {
+        this.pageState = RegisterPageState.SUCCESS;
+        this.errorMessage = '';
+        this.navigationMessage = '账号已由服务端创建，请登录。';
+        return;
+      }
+      this.pageState = RegisterPageState.ERROR;
+      this.errorMessage = 'Registration failed. Please check the form or try again later.';
+    } catch (_) {
+      this.pageState = RegisterPageState.ERROR;
+      this.errorMessage = 'Unable to connect to the configured backend.';
+    }
   }
 
   build() {
